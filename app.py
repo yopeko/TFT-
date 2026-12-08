@@ -299,6 +299,7 @@ def sec(title: str) -> None:
 
 # ------------------------------------------------------------------ 版面
 
+st.page_link("pages/1_斯米奇九羈絆.py", label="斯米奇 9 羈絆查詢（湊 9 項羈絆解鎖斯米奇）→", icon="🎵")
 left, right = st.columns([1.15, 2], gap="medium")
 
 with left:

@@ -4,7 +4,7 @@
 
 ```powershell
 cd C:\Users\chenp\OneDrive\桌面\站奇教練
-python -m pytest -q                    # 應顯示 71 passed（含面板整局模擬、AI 教練假連線測試）
+python -m pytest -q                    # 應顯示 79 passed（含面板整局模擬、AI 教練假連線測試）
 python demo.py                         # 看範例局面的 Top 3 推薦
 streamlit run app.py                   # 副螢幕面板，瀏覽器開 http://localhost:8501
 
@@ -54,6 +54,15 @@ MetaTFT 的 `comps_stats` 接受和網站相同的 `rank=` 參數（`CHALLENGER,
 3. 重開面板，右欄上方按「🧠 AI 教練解說」。只有按按鈕才會呼叫，省額度；可填回合讓建議更準。
 模型預設 `gemini-flash-latest`，可用環境變數 `GEMINI_MODEL` 換；名稱失效時會自動改用可用的 Flash 模型。
 
+### 斯米奇 9 羈絆查詢（第二頁）
+面板左上「🎵 斯米奇 9 羈絆查詢」或側邊欄切到這頁。Set 19 的斯米奇要啟動 9 項以上非唯一羈絆才會解鎖，這頁幫你找最省事的補牌方案：
+- 合作名單（照遊戲內選 3～6 位，或略過）、貼上遊戲隊伍規劃器的陣容碼（`02…TFTSet19`）匯入場上
+- 場上棋子可 🔒 鎖定（方案一定保留）、K/DA 切換星數、移到備戰席；備戰席優先於商店
+- 等級＋額外人口（旗手冠冕等）、已有紋章（每枚對應羈絆 +1，K/DA +1 星）、已解鎖的需解鎖英雄
+- 角色池可搜尋、依羈絆或費用篩選；右邊列出方案（場上留／備戰上／商店買、省事度成本、買牌金額、差 1 的羈絆），
+  可「套用此方案」、取得方案陣容碼、買到後一鍵放進備戰席；名稱可切英文
+- 邏輯在 `core/smeech.py`（beam search，約 0.5 秒），資料全來自 MetaTFT 圖鑑；上次的局存在 `data/smeech_state.json`
+
 ## 結構
 ```
 data/daily_meta.json        陣容庫（MetaTFT 真實資料，etl/metatft_comps.py 產生）＋合成表
@@ -68,8 +77,10 @@ etl/merge_augment_tags.py   合併 LLM 分類結果
 etl/gemini_classify_augments.py  用 Gemini 自動分類新海克斯
 core/llm_coach.py           AI 教練：to_llm_context → Gemini generateContent（只用標準庫）
 prompts/augment_classify.md 分類提示詞
-tests/                      pytest（71 項；test_app.py 用 Streamlit AppTest 模擬整局點擊）
+tests/                      pytest（79 項；test_app.py 用 Streamlit AppTest 模擬整局點擊）
 demo.py                     範例執行
+core/smeech.py              斯米奇 9 羈絆：羈絆計算、陣容碼、補牌方案搜尋
+pages/1_斯米奇九羈絆.py     斯米奇 9 羈絆查詢頁
 app.py                      Streamlit 副螢幕面板（左欄輸入、右欄 Top 3 推薦；可 📌 鎖定陣容固定在第一個）
 ```
 

@@ -24,3 +24,4 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+data/smeech_state.json
