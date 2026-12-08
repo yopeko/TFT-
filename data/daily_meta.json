@@ -1,0 +1,2148 @@
+{
+  "metadata": {
+    "updated_at": "2026-12-08T05:54:30+00:00",
+    "patch": "rls-19.1.0.6056524.Set19.Shipping.pbe",
+    "set": "TFTSet19",
+    "rank_tier": "MetaTFT queue 1100（積分排位，大師以上）",
+    "rank": "master",
+    "rank_sample": 5560,
+    "source": "MetaTFT comps_data / comps_stats API + MetaTFT 圖鑑（python -m etl.metatft_comps 產生）",
+    "pick_rate_unit": "每場對局（8 人）平均有幾位玩家使用此陣容；>1.3 視為高同行",
+    "pos_convention": "MetaTFT 不提供站位，pos 留空",
+    "assumptions": [
+      "裝備分三類：bis_items / alt_items 為一般裝備（計分用），emblem_items 為徽章、artifact_items 為神器（分開推薦，不計入裝備分）",
+      "一般裝備取此陣容最常見三件套；徽章優先取此陣容三件套裡出現的；神器取該英雄全域熱門（MetaTFT unit_items_processed）",
+      "role / carry_type / 拿裝順序由圖鑑英雄定位推導，見 etl/metatft_comps.py 說明",
+      "bis_augments 為圖鑑中與陣容羈絆關聯的海克斯，不是勝率統計（MetaTFT 本季沒有陣容×海克斯數據）"
+    ]
+  },
+  "components": [
+    "DA_Component_BFSword",
+    "DA_Component_ChainVest",
+    "DA_Component_FryingPan",
+    "DA_Component_GiantsBelt",
+    "DA_Component_NeedlesslyLargeRod",
+    "DA_Component_NegatronCloak",
+    "DA_Component_RecurveBow",
+    "DA_Component_SparringGloves",
+    "DA_Component_Spatula",
+    "DA_Component_TearOfTheGoddess"
+  ],
+  "item_names": {
+    "DA_AdaptiveHelm": "適性神盔",
+    "DA_ArchangelsStaff": "大天使之杖",
+    "DA_Artifact_AegisOfDawn": "黎明聖盾",
+    "DA_Artifact_AegisOfDusk": "黃昏聖盾",
+    "DA_Artifact_BlightingJewel": "枯萎寶石",
+    "DA_Artifact_CappaJuice": "帽帽果汁",
+    "DA_Artifact_Dawncore": "破曉之核",
+    "DA_Artifact_DeathsDefiance": "死亡之蔑",
+    "DA_Artifact_EternalPact": "永恆契約",
+    "DA_Artifact_Fishbones": "惡鯊火箭",
+    "DA_Artifact_ForbiddenIdol": "禁忌之像",
+    "DA_Artifact_GamblersBlade": "賭徒之刀",
+    "DA_Artifact_GoldCollector": "金幣蒐集者",
+    "DA_Artifact_HellfireHatchet": "獄火手斧",
+    "DA_Artifact_HorizonFocus": "視界專注",
+    "DA_Artifact_Hullcrusher": "碎船戰斧",
+    "DA_Artifact_InfinityForce": "無盡之力",
+    "DA_Artifact_LichBane": "巫妖之禍",
+    "DA_Artifact_LightshieldCrest": "光盾之紋",
+    "DA_Artifact_LudensTempest": "盧登驟雨",
+    "DA_Artifact_Manazane": "魔力之蘊",
+    "DA_Artifact_Mittens": "小手套",
+    "DA_Artifact_MogulsMail": "權貴之甲",
+    "DA_Artifact_NavoriFlickerblade": "閃刃",
+    "DA_Artifact_RapidFireCannon": "衝擊火炮",
+    "DA_Artifact_SeekersArmguard": "探索者護腕",
+    "DA_Artifact_SilvermereDawn": "銀織黎明",
+    "DA_Artifact_SnipersFocus": "屏息狙擊",
+    "DA_Artifact_StatikkShiv": "史提克彈簧刀",
+    "DA_Item_Artifact_TalismanOfAscension": "昇華護符",
+    "DA_Artifact_TheIndomitable": "不屈鬥魂",
+    "DA_Artifact_TitanicHydra": "泰坦九頭蛇",
+    "DA_Artifact_VoidGauntlet": "虛空武鬥場",
+    "DA_Artifact_WitsEnd": "智慧末刃",
+    "DA_Artifact_ZhonyasParadox": "中婭悖論之鐘",
+    "DA_Bloodthirster": "嗜血者",
+    "DA_BlueBuff": "藍Buff",
+    "DA_BrambleVest": "刺藤胸甲",
+    "DA_Component_BFSword": "暴風之劍",
+    "DA_Component_ChainVest": "鎖子甲",
+    "DA_Component_FryingPan": "平底鍋",
+    "DA_Component_GiantsBelt": "巨人腰帶",
+    "DA_Component_NeedlesslyLargeRod": "巨型魔棒",
+    "DA_Component_NegatronCloak": "負極斗篷",
+    "DA_Component_RecurveBow": "反曲弓",
+    "DA_Component_SparringGloves": "格鬥手套",
+    "DA_Component_Spatula": "鍋鏟",
+    "DA_Component_TearOfTheGoddess": "女神之淚",
+    "DA_Crownguard": "皇冠守衛",
+    "DA_Deathblade": "死神之刃",
+    "DA_DragonsClaw": "龍之爪",
+    "DA_EdgeOfNight": "夜色緣界",
+    "DA_Evenshroud": "均等法衣",
+    "DA_GargoyleStoneplate": "石像鬼磐核",
+    "DA_GiantSlayer": "巨人殺手",
+    "DA_GuinsoosRageblade": "鬼索的狂暴之刃",
+    "DA_HandOfJustice": "正義手套",
+    "DA_HextechGunblade": "海克斯科技槍刃",
+    "DA_InfinityEdge": "無盡之刃",
+    "DA_IonicSpark": "Ionic Spark",
+    "DA_JeweledGauntlet": "寶石手套",
+    "DA_KrakensFury": "海妖之怒",
+    "DA_LastWhisper": "最後耳語",
+    "DA_Morellonomicon": "黑魔禁書",
+    "DA_NashorsTooth": "納什之牙",
+    "DA_ProtectorsVow": "保衛者之誓",
+    "DA_Quicksilver": "水銀兜帽",
+    "DA_RabadonsDeathcap": "死亡之帽",
+    "DA_RedBuff": "紅Buff",
+    "DA_SpearOfShojin": "精進之矛",
+    "DA_SpiritVisage": "振奮盔甲",
+    "DA_SteadfastHeart": "堅定之心",
+    "DA_SteraksGage": "史特拉克手套",
+    "DA_StrikersFlail": "打手連枷",
+    "DA_SunfireCape": "日炎斗篷",
+    "DA_TacticiansCape": "聯盟棋手披風",
+    "DA_TacticiansCrown": "棋手皇冠",
+    "DA_TacticiansShield": "棋手之盾",
+    "DA_ThiefsGloves": "竊賊手套",
+    "DA_TitansResolve": "泰坦的決意",
+    "DA_VoidStaff": "虛空之杖",
+    "DA_WarmogsArmor": "好戰者鎧甲",
+    "DA_Arcanist19_Emblem": "奧術大師徽章",
+    "DA_Bodyguard19_Emblem": "保鑣徽章",
+    "DA_Choreographer19_Emblem": "編舞者徽章",
+    "DA_DemonVision19_Emblem": "搖滾徽章",
+    "DA_Frontman19_Emblem": "主唱徽章",
+    "DA_GlitterBomb19_Emblem": "超流行徽章",
+    "DA_Heartsteel19_Emblem": "心鋼之聲徽章",
+    "DA_Hitmaker19_Emblem": "金曲製造機徽章",
+    "DA_IllBeats19_Emblem": "ILLBEATS徽章",
+    "DA_IonicSpark19_Emblem": "Ionic Spark徽章",
+    "DA_Jazz19_Emblem": "爵士樂徽章",
+    "DA_Juggernaut19_Emblem": "重裝戰士徽章",
+    "DA_KDA19_Emblem": "K/DA徽章",
+    "DA_Manager19_Emblem": "經紀人徽章",
+    "DA_Mosher19_Emblem": "殺戮者徽章",
+    "DA_Oceansong19_Emblem": "海灘流行樂徽章",
+    "DA_Pentakill19_Emblem": "殺五社徽章",
+    "TFT_Emblem_CHANGEME": "不世之才徽章",
+    "DA_Renegade19_Emblem": "叛徒徽章",
+    "DA_Swiftstriker19_Emblem": "迅捷先鋒徽章",
+    "DA_TrueDamage19_Emblem": "True Damage徽章",
+    "DA_Virtuosos19_Emblem": "古典樂徽章"
+  },
+  "item_recipes": {
+    "DA_AdaptiveHelm": [
+      "DA_Component_TearOfTheGoddess",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_ArchangelsStaff": [
+      "DA_Component_NeedlesslyLargeRod",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_Bloodthirster": [
+      "DA_Component_BFSword",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_BlueBuff": [
+      "DA_Component_TearOfTheGoddess",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_BrambleVest": [
+      "DA_Component_ChainVest",
+      "DA_Component_ChainVest"
+    ],
+    "DA_Crownguard": [
+      "DA_Component_NeedlesslyLargeRod",
+      "DA_Component_ChainVest"
+    ],
+    "DA_Deathblade": [
+      "DA_Component_BFSword",
+      "DA_Component_BFSword"
+    ],
+    "DA_DragonsClaw": [
+      "DA_Component_NegatronCloak",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_EdgeOfNight": [
+      "DA_Component_BFSword",
+      "DA_Component_ChainVest"
+    ],
+    "DA_Evenshroud": [
+      "DA_Component_NegatronCloak",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_GargoyleStoneplate": [
+      "DA_Component_ChainVest",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_GiantSlayer": [
+      "DA_Component_RecurveBow",
+      "DA_Component_BFSword"
+    ],
+    "DA_GuinsoosRageblade": [
+      "DA_Component_RecurveBow",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_HandOfJustice": [
+      "DA_Component_TearOfTheGoddess",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_HextechGunblade": [
+      "DA_Component_BFSword",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_InfinityEdge": [
+      "DA_Component_BFSword",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_IonicSpark": [
+      "DA_Component_NeedlesslyLargeRod",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_JeweledGauntlet": [
+      "DA_Component_SparringGloves",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_KrakensFury": [
+      "DA_Component_RecurveBow",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_LastWhisper": [
+      "DA_Component_RecurveBow",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_Morellonomicon": [
+      "DA_Component_GiantsBelt",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_NashorsTooth": [
+      "DA_Component_RecurveBow",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_ProtectorsVow": [
+      "DA_Component_ChainVest",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_Quicksilver": [
+      "DA_Component_NegatronCloak",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_RabadonsDeathcap": [
+      "DA_Component_NeedlesslyLargeRod",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_RedBuff": [
+      "DA_Component_RecurveBow",
+      "DA_Component_RecurveBow"
+    ],
+    "DA_SpearOfShojin": [
+      "DA_Component_TearOfTheGoddess",
+      "DA_Component_BFSword"
+    ],
+    "DA_SpiritVisage": [
+      "DA_Component_GiantsBelt",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_SteadfastHeart": [
+      "DA_Component_ChainVest",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_SteraksGage": [
+      "DA_Component_BFSword",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_StrikersFlail": [
+      "DA_Component_GiantsBelt",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_SunfireCape": [
+      "DA_Component_ChainVest",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_TacticiansCape": [
+      "DA_Component_Spatula",
+      "DA_Component_FryingPan"
+    ],
+    "DA_TacticiansCrown": [
+      "DA_Component_Spatula",
+      "DA_Component_Spatula"
+    ],
+    "DA_TacticiansShield": [
+      "DA_Component_FryingPan",
+      "DA_Component_FryingPan"
+    ],
+    "DA_ThiefsGloves": [
+      "DA_Component_SparringGloves",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_TitansResolve": [
+      "DA_Component_RecurveBow",
+      "DA_Component_ChainVest"
+    ],
+    "DA_VoidStaff": [
+      "DA_Component_RecurveBow",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_WarmogsArmor": [
+      "DA_Component_GiantsBelt",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_Arcanist19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_Bodyguard19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_ChainVest"
+    ],
+    "DA_DemonVision19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_Frontman19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_Heartsteel19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_ChainVest"
+    ],
+    "DA_Hitmaker19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_BFSword"
+    ],
+    "DA_IllBeats19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_IonicSpark19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_KDA19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_Mosher19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_Oceansong19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_Pentakill19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_BFSword"
+    ],
+    "TFT_Emblem_CHANGEME": [
+      "DA_Component_FryingPan",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_Renegade19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_Swiftstriker19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_RecurveBow"
+    ],
+    "DA_Virtuosos19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_RecurveBow"
+    ]
+  },
+  "comps": [
+    {
+      "comp_id": "metatft_430001",
+      "name": "編舞者 阿璃",
+      "playstyle": "Fast 8",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 1.04,
+        "avg_placement": 4.577,
+        "top4_rate": 0.4675,
+        "games": 723
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_19_Ahri",
+          "name": "阿璃",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_RabadonsDeathcap",
+            "DA_BlueBuff",
+            "DA_NashorsTooth"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 34498,
+          "build_avg": 3.9042
+        },
+        {
+          "unit_id": "DA_Alune19",
+          "name": "亞盧妮",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin",
+            "DA_VoidStaff"
+          ],
+          "alt_items": [
+            "DA_JeweledGauntlet",
+            "DA_RedBuff",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 11795,
+          "build_avg": 3.6382
+        },
+        {
+          "unit_id": "DA_Garen19",
+          "name": "蓋倫",
+          "cost": 4,
+          "role": "tank",
+          "priority": 3,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SteraksGage",
+            "DA_SteraksGage"
+          ],
+          "alt_items": [
+            "DA_WarmogsArmor",
+            "DA_Crownguard",
+            "DA_SpiritVisage"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 38349,
+          "build_avg": 3.7748
+        },
+        {
+          "unit_id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_SpiritVisage",
+            "DA_SunfireCape",
+            "DA_ProtectorsVow"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 2948,
+          "build_avg": 3.9108
+        },
+        {
+          "unit_id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Malzahar19",
+          "name": "馬爾札哈",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Viego19",
+          "name": "維爾戈",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Yone19",
+          "name": "犽凝",
+          "cost": 4,
+          "role": "flex",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_ChoreographerCirclet",
+          "DA_19_ChoreographerCrown",
+          "DA_Choreographer19_DanceParty"
+        ],
+        "synergy_traits": [
+          "DA_Bodyguard19",
+          "DA_Choreographer19",
+          "DA_Heartsteel19",
+          "DA_KDA19",
+          "DA_Manager19",
+          "DA_Mosher19",
+          "DA_Prodigy19"
+        ]
+      }
+    },
+    {
+      "comp_id": "metatft_430002",
+      "name": "重裝戰士 汎",
+      "playstyle": "Fast 8",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.797,
+        "avg_placement": 4.383,
+        "top4_rate": 0.5469,
+        "games": 554
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Vayne19",
+          "name": "汎",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_KrakensFury",
+            "DA_LastWhisper"
+          ],
+          "alt_items": [
+            "DA_InfinityEdge",
+            "DA_Deathblade",
+            "DA_GiantSlayer"
+          ],
+          "emblem_items": [
+            "DA_Renegade19_Emblem"
+          ],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 41442,
+          "build_avg": 4.1106
+        },
+        {
+          "unit_id": "DA_Graves19",
+          "name": "葛雷夫",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_HandOfJustice",
+            "DA_SteraksGage",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_EdgeOfNight",
+            "DA_Bloodthirster",
+            "DA_LastWhisper"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 11269,
+          "build_avg": 3.857
+        },
+        {
+          "unit_id": "DA_Pyke19",
+          "name": "派克",
+          "cost": 5,
+          "role": "secondary_carry",
+          "priority": 3,
+          "bis_items": [
+            "DA_Deathblade",
+            "DA_EdgeOfNight",
+            "DA_HandOfJustice"
+          ],
+          "alt_items": [
+            "DA_ThiefsGloves",
+            "DA_SteraksGage",
+            "DA_Bloodthirster"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 723,
+          "build_avg": 3.0927
+        },
+        {
+          "unit_id": "DA_Zac19",
+          "name": "札克",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_Crownguard",
+            "DA_ProtectorsVow",
+            "DA_SunfireCape"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 10666,
+          "build_avg": 3.9362
+        },
+        {
+          "unit_id": "DA_Gnar19",
+          "name": "吶兒",
+          "cost": 1,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Olaf19",
+          "name": "歐拉夫",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Taric19",
+          "name": "塔里克",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_TwistedFate19",
+          "name": "逆命",
+          "cost": 5,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 4,
+          "role": "tank",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [],
+        "synergy_traits": [
+          "DA_DemonVision19",
+          "DA_Juggernaut19",
+          "DA_OceanSong19",
+          "DA_Pentakill19",
+          "DA_Renegade19",
+          "DA_Trickshot19"
+        ]
+      }
+    },
+    {
+      "comp_id": "metatft_430053",
+      "name": "迅捷先鋒 婕莉",
+      "playstyle": "Fast 9",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.665,
+        "avg_placement": 4.175,
+        "top4_rate": 0.5346,
+        "games": 462
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 9"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Vi19",
+          "name": "菲艾",
+          "cost": 5,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_Bloodthirster",
+            "DA_SteraksGage",
+            "DA_TitansResolve"
+          ],
+          "alt_items": [
+            "DA_ThiefsGloves",
+            "DA_HandOfJustice",
+            "DA_EdgeOfNight"
+          ],
+          "emblem_items": [
+            "DA_Mosher19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 2673,
+          "build_avg": 3.6487
+        },
+        {
+          "unit_id": "DA_Zeri19",
+          "name": "婕莉",
+          "cost": 5,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin",
+            "DA_LastWhisper"
+          ],
+          "alt_items": [
+            "DA_Deathblade",
+            "DA_GuinsoosRageblade",
+            "DA_StrikersFlail"
+          ],
+          "emblem_items": [
+            "DA_Mosher19_Emblem"
+          ],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 1455,
+          "build_avg": 3.1979
+        },
+        {
+          "unit_id": "DA_DrMundo19",
+          "name": "蒙多醫生",
+          "cost": 5,
+          "role": "tank",
+          "priority": 3,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ],
+          "alt_items": [
+            "DA_Crownguard",
+            "DA_SunfireCape",
+            "DA_DragonsClaw"
+          ],
+          "emblem_items": [
+            "DA_Juggernaut19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 491,
+          "build_avg": 2.3462
+        },
+        {
+          "unit_id": "DA_Bard19",
+          "name": "巴德",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Gragas19",
+          "name": "古拉格斯",
+          "cost": 2,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Jax19",
+          "name": "賈克斯",
+          "cost": 2,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Nunu19",
+          "name": "努努和威朗普",
+          "cost": 5,
+          "role": "flex",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_SwiftstrikerCirclet",
+          "DA_19_SwiftstrikerCrown",
+          "DA_Swiftstriker19_DeathByAThousandCuts"
+        ],
+        "synergy_traits": [
+          "DA_Bodyguard19",
+          "DA_EDM19",
+          "DA_Frontman19",
+          "DA_Jazz19",
+          "DA_Juggernaut19",
+          "DA_KDA19",
+          "DA_Manager19",
+          "DA_Swiftstriker19"
+        ]
+      }
+    },
+    {
+      "comp_id": "metatft_430007",
+      "name": "爵士樂 吉茵珂絲",
+      "playstyle": "Fast 8",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.532,
+        "avg_placement": 4.635,
+        "top4_rate": 0.4811,
+        "games": 370
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Mel19",
+          "name": "梅爾",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin",
+            "DA_VoidStaff"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 2335,
+          "build_avg": 3.5045
+        },
+        {
+          "unit_id": "DA_Jinx19",
+          "name": "吉茵珂絲",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_LastWhisper"
+          ],
+          "alt_items": [
+            "DA_Deathblade",
+            "DA_KrakensFury",
+            "DA_GiantSlayer"
+          ],
+          "emblem_items": [
+            "DA_Mosher19_Emblem"
+          ],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 2276,
+          "build_avg": 3.5918
+        },
+        {
+          "unit_id": "DA_Yuumi19",
+          "name": "悠咪",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 3,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [
+            "DA_Oceansong19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 1314,
+          "build_avg": 3.5974
+        },
+        {
+          "unit_id": "DA_Shyvana19",
+          "name": "希瓦娜",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_Crownguard",
+            "DA_ProtectorsVow",
+            "DA_SunfireCape"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 11779,
+          "build_avg": 4.0362
+        },
+        {
+          "unit_id": "DA_Annie19",
+          "name": "安妮",
+          "cost": 2,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Braum19",
+          "name": "布郎姆",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Lucian19",
+          "name": "路西恩",
+          "cost": 2,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Smeech19",
+          "name": "斯米奇",
+          "cost": 7,
+          "role": "flex",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_JazzCirclet",
+          "DA_19_JazzCrown",
+          "DA_Jazz19_DigOnThis"
+        ],
+        "synergy_traits": [
+          "DA_Arcanist19",
+          "DA_Encore19",
+          "DA_Frontman19",
+          "DA_Hitmaker19",
+          "DA_Illbeats19",
+          "DA_IonicSpark19",
+          "DA_Jazz19",
+          "DA_Juggernaut19",
+          "DA_RnB19"
+        ]
+      }
+    },
+    {
+      "comp_id": "metatft_430000",
+      "name": "古典樂 瑟雷西",
+      "playstyle": "Fast 8",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.499,
+        "avg_placement": 4.729,
+        "top4_rate": 0.4294,
+        "games": 347
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Jhin19",
+          "name": "燼",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_InfinityEdge",
+            "DA_LastWhisper",
+            "DA_Deathblade"
+          ],
+          "alt_items": [
+            "DA_GiantSlayer",
+            "DA_GuinsoosRageblade",
+            "DA_StrikersFlail"
+          ],
+          "emblem_items": [
+            "DA_Mosher19_Emblem",
+            "DA_Hitmaker19_Emblem"
+          ],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 8301,
+          "build_avg": 3.0342
+        },
+        {
+          "unit_id": "DA_Vladimir19",
+          "name": "弗拉迪米爾",
+          "cost": 5,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_BlueBuff",
+            "DA_Morellonomicon",
+            "DA_AdaptiveHelm"
+          ],
+          "alt_items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_VoidStaff"
+          ],
+          "emblem_items": [
+            "DA_Mosher19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 3022,
+          "build_avg": 2.5761
+        },
+        {
+          "unit_id": "DA_Mel19",
+          "name": "梅爾",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 3,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin",
+            "DA_VoidStaff"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 2273,
+          "build_avg": 3.8377
+        },
+        {
+          "unit_id": "DA_Thresh19",
+          "name": "瑟雷西",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ],
+          "alt_items": [
+            "DA_WarmogsArmor",
+            "DA_ProtectorsVow",
+            "DA_DragonsClaw"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 73577,
+          "build_avg": 4.0128
+        },
+        {
+          "unit_id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Lucian19",
+          "name": "路西恩",
+          "cost": 2,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Nasus19",
+          "name": "納瑟斯",
+          "cost": 2,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Smeech19",
+          "name": "斯米奇",
+          "cost": 7,
+          "role": "flex",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_VirtuososCirclet",
+          "DA_19_VirtuososCrown",
+          "DA_Classical19_CombatAugment"
+        ],
+        "synergy_traits": [
+          "DA_Arcanist19",
+          "DA_Bodyguard19",
+          "DA_Encore19",
+          "DA_Frontman19",
+          "DA_Heartsteel19",
+          "DA_Jazz19",
+          "DA_RnB19",
+          "DA_Virtuosos19"
+        ]
+      }
+    },
+    {
+      "comp_id": "metatft_430027",
+      "name": "K/DA 古拉格斯",
+      "playstyle": "Reroll (lvl 6)",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.475,
+        "avg_placement": 4.339,
+        "top4_rate": 0.5394,
+        "games": 330
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：lvl 6"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Neeko19",
+          "name": "妮可",
+          "cost": 1,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_RabadonsDeathcap",
+            "DA_VoidStaff",
+            "DA_NashorsTooth"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 21978,
+          "build_avg": 4.229
+        },
+        {
+          "unit_id": "DA_Evelynn19",
+          "name": "伊芙琳",
+          "cost": 3,
+          "role": "secondary_carry",
+          "priority": 3,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_RabadonsDeathcap",
+            "DA_HandOfJustice",
+            "DA_NashorsTooth"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 3554,
+          "build_avg": 3.0957
+        },
+        {
+          "unit_id": "DA_Gragas19",
+          "name": "古拉格斯",
+          "cost": 2,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_SpiritVisage",
+            "DA_SunfireCape",
+            "DA_Evenshroud"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 8781,
+          "build_avg": 3.7327
+        },
+        {
+          "unit_id": "DA_AkaliKDA19",
+          "name": "阿卡莉",
+          "cost": 5,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Ekko19",
+          "name": "艾克",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Kaisa19",
+          "name": "凱莎",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Lillia19",
+          "name": "莉莉亞",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_KDACirclet",
+          "DA_19_KDACrown",
+          "DA_19_KDAPrismaticTour",
+          "DA_19_KDAPrismaticTourPlus",
+          "DA_KDA19_RunningWild",
+          "DA_KDA19_StarPower"
+        ],
+        "synergy_traits": [
+          "DA_Bodyguard19",
+          "DA_Juggernaut19",
+          "DA_KDA19",
+          "DA_Prodigy19"
+        ]
+      }
+    },
+    {
+      "comp_id": "metatft_430037",
+      "name": "叛徒 姬亞娜",
+      "playstyle": "Reroll (lvl 6)",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.414,
+        "avg_placement": 4.503,
+        "top4_rate": 0.5035,
+        "games": 288
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：lvl 6"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Qiyana19",
+          "name": "姬亞娜",
+          "cost": 2,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_EdgeOfNight",
+            "DA_HandOfJustice",
+            "DA_HandOfJustice"
+          ],
+          "alt_items": [
+            "DA_Deathblade",
+            "DA_StrikersFlail",
+            "DA_InfinityEdge"
+          ],
+          "emblem_items": [],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 7102,
+          "build_avg": 4.0459
+        },
+        {
+          "unit_id": "DA_Evelynn19",
+          "name": "伊芙琳",
+          "cost": 3,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_NashorsTooth",
+            "DA_RabadonsDeathcap",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_JeweledGauntlet",
+            "DA_HandOfJustice",
+            "DA_SpearOfShojin"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 1866,
+          "build_avg": 3.4234
+        },
+        {
+          "unit_id": "DA_Gragas19",
+          "name": "古拉格斯",
+          "cost": 2,
+          "role": "tank",
+          "priority": 3,
+          "bis_items": [
+            "DA_Evenshroud",
+            "DA_IonicSpark",
+            "DA_SunfireCape"
+          ],
+          "alt_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 671,
+          "build_avg": 3.0626
+        },
+        {
+          "unit_id": "DA_Ekko19",
+          "name": "艾克",
+          "cost": 3,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_Evenshroud",
+            "DA_IonicSpark",
+            "DA_SunfireCape"
+          ],
+          "alt_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 394,
+          "build_avg": 2.7335
+        },
+        {
+          "unit_id": "DA_Graves19",
+          "name": "葛雷夫",
+          "cost": 4,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Kennen19",
+          "name": "凱能",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_RenegadeCirclet",
+          "DA_19_RenegadeCrown",
+          "DA_Renegade19_HighRolling"
+        ],
+        "synergy_traits": [
+          "DA_Bodyguard19",
+          "DA_Heartsteel19",
+          "DA_Juggernaut19",
+          "DA_KDA19",
+          "DA_Renegade19",
+          "DA_TrueDamage19"
+        ]
+      }
+    },
+    {
+      "comp_id": "metatft_430024",
+      "name": "編舞者 阿璃 梅爾",
+      "playstyle": "Fast 8",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.299,
+        "avg_placement": 4.226,
+        "top4_rate": 0.5625,
+        "games": 208
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Mel19",
+          "name": "梅爾",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_SpearOfShojin"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [
+            "DA_Manager19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 413,
+          "build_avg": 2.9613
+        },
+        {
+          "unit_id": "DA_19_Ahri",
+          "name": "阿璃",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_RabadonsDeathcap"
+          ],
+          "alt_items": [
+            "DA_StrikersFlail",
+            "DA_BlueBuff",
+            "DA_NashorsTooth"
+          ],
+          "emblem_items": [
+            "DA_Mosher19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 365,
+          "build_avg": 3.4027
+        },
+        {
+          "unit_id": "DA_Garen19",
+          "name": "蓋倫",
+          "cost": 4,
+          "role": "tank",
+          "priority": 3,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SteraksGage",
+            "DA_SteraksGage"
+          ],
+          "alt_items": [
+            "DA_WarmogsArmor",
+            "DA_Crownguard",
+            "DA_SpiritVisage"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 3683,
+          "build_avg": 4.095
+        },
+        {
+          "unit_id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_ProtectorsVow"
+          ],
+          "alt_items": [
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage",
+            "DA_SunfireCape"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 393,
+          "build_avg": 3.9059
+        },
+        {
+          "unit_id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Smeech19",
+          "name": "斯米奇",
+          "cost": 7,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Swain19",
+          "name": "斯溫",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Viego19",
+          "name": "維爾戈",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_ChoreographerCirclet",
+          "DA_19_ChoreographerCrown",
+          "DA_Choreographer19_DanceParty"
+        ],
+        "synergy_traits": [
+          "DA_Arcanist19",
+          "DA_Bodyguard19",
+          "DA_Choreographer19",
+          "DA_Frontman19",
+          "DA_Heartsteel19",
+          "DA_Jazz19",
+          "DA_KDA19",
+          "DA_Mosher19",
+          "DA_RnB19"
+        ]
+      }
+    },
+    {
+      "comp_id": "metatft_430010",
+      "name": "保鑣 賈克斯",
+      "playstyle": "Reroll (lvl 6)",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.281,
+        "avg_placement": 4.364,
+        "top4_rate": 0.5333,
+        "games": 195
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：lvl 6"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Jax19",
+          "name": "賈克斯",
+          "cost": 2,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_Bloodthirster",
+            "DA_SpearOfShojin",
+            "DA_TitansResolve"
+          ],
+          "alt_items": [
+            "DA_HandOfJustice",
+            "DA_ThiefsGloves",
+            "DA_JeweledGauntlet"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 26036,
+          "build_avg": 4.1729
+        },
+        {
+          "unit_id": "DA_RenataGlasc19",
+          "name": "睿娜妲．格萊斯克",
+          "cost": 2,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_ArchangelsStaff",
+            "DA_BlueBuff",
+            "DA_HextechGunblade"
+          ],
+          "alt_items": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_SpearOfShojin"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 4722,
+          "build_avg": 4.3132
+        },
+        {
+          "unit_id": "DA_Nasus19",
+          "name": "納瑟斯",
+          "cost": 2,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_Crownguard",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SunfireCape",
+            "DA_IonicSpark"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 2291,
+          "build_avg": 3.7922
+        },
+        {
+          "unit_id": "DA_Garen19",
+          "name": "蓋倫",
+          "cost": 4,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Kennen19",
+          "name": "凱能",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Lillia19",
+          "name": "莉莉亞",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [],
+        "synergy_traits": [
+          "DA_Bodyguard19",
+          "DA_Choreographer19",
+          "DA_Heartsteel19",
+          "DA_KDA19",
+          "DA_Virtuosos19"
+        ]
+      }
+    },
+    {
+      "comp_id": "metatft_430009",
+      "name": "海灘流行樂 札克",
+      "playstyle": "Fast 8",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.23,
+        "avg_placement": 4.787,
+        "top4_rate": 0.4437,
+        "games": 160
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Yuumi19",
+          "name": "悠咪",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_JeweledGauntlet"
+          ],
+          "alt_items": [
+            "DA_SpearOfShojin",
+            "DA_BlueBuff",
+            "DA_RabadonsDeathcap"
+          ],
+          "emblem_items": [
+            "DA_Oceansong19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 4263,
+          "build_avg": 3.7661
+        },
+        {
+          "unit_id": "DA_Taliyah19",
+          "name": "塔莉雅",
+          "cost": 5,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_RabadonsDeathcap",
+            "DA_SpearOfShojin"
+          ],
+          "alt_items": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 3936,
+          "build_avg": 4.217
+        },
+        {
+          "unit_id": "DA_Graves19",
+          "name": "葛雷夫",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 3,
+          "bis_items": [
+            "DA_Deathblade",
+            "DA_EdgeOfNight",
+            "DA_HandOfJustice"
+          ],
+          "alt_items": [
+            "DA_SteraksGage",
+            "DA_StrikersFlail",
+            "DA_Bloodthirster"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 284,
+          "build_avg": 3.9014
+        },
+        {
+          "unit_id": "DA_Zac19",
+          "name": "札克",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ],
+          "alt_items": [
+            "DA_Crownguard",
+            "DA_ProtectorsVow",
+            "DA_SunfireCape"
+          ],
+          "emblem_items": [
+            "DA_Frontman19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 222,
+          "build_avg": 3.3694
+        },
+        {
+          "unit_id": "DA_Illaoi19",
+          "name": "伊羅旖",
+          "cost": 2,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Pyke19",
+          "name": "派克",
+          "cost": 5,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Renekton19",
+          "name": "雷尼克頓",
+          "cost": 2,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Taric19",
+          "name": "塔里克",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Zoe19",
+          "name": "柔依",
+          "cost": 1,
+          "role": "flex",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_OceanSongCirclet",
+          "DA_19_OceanSongCrown",
+          "DA_Oceansong19_EconAugment"
+        ],
+        "synergy_traits": [
+          "DA_Encore19",
+          "DA_Frontman19",
+          "DA_Illbeats19",
+          "DA_Juggernaut19",
+          "DA_OceanSong19",
+          "DA_Renegade19"
+        ]
+      }
+    },
+    {
+      "comp_id": "metatft_430008",
+      "name": "迅捷先鋒 凱爾",
+      "playstyle": "Fast 8",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.22,
+        "avg_placement": 4.203,
+        "top4_rate": 0.549,
+        "games": 153
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Kayle19",
+          "name": "凱爾",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_JeweledGauntlet",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_VoidStaff",
+            "DA_RabadonsDeathcap"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 14619,
+          "build_avg": 4.1295
+        },
+        {
+          "unit_id": "DA_Mel19",
+          "name": "梅爾",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin",
+            "DA_VoidStaff"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 3576,
+          "build_avg": 3.5073
+        },
+        {
+          "unit_id": "DA_Locke19",
+          "name": "洛克",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 3,
+          "bis_items": [
+            "DA_EdgeOfNight",
+            "DA_JeweledGauntlet",
+            "DA_RabadonsDeathcap"
+          ],
+          "alt_items": [
+            "DA_HandOfJustice",
+            "DA_ThiefsGloves",
+            "DA_Bloodthirster"
+          ],
+          "emblem_items": [
+            "DA_Pentakill19_Emblem",
+            "DA_Renegade19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 265,
+          "build_avg": 3.6113
+        },
+        {
+          "unit_id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_ProtectorsVow",
+            "DA_SunfireCape",
+            "DA_Crownguard"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 3659,
+          "build_avg": 3.9136
+        },
+        {
+          "unit_id": "DA_Bard19",
+          "name": "巴德",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Olaf19",
+          "name": "歐拉夫",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Smeech19",
+          "name": "斯米奇",
+          "cost": 7,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Swain19",
+          "name": "斯溫",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_SwiftstrikerCirclet",
+          "DA_19_SwiftstrikerCrown",
+          "DA_Swiftstriker19_DeathByAThousandCuts"
+        ],
+        "synergy_traits": [
+          "DA_Arcanist19",
+          "DA_DemonVision19",
+          "DA_Frontman19",
+          "DA_Jazz19",
+          "DA_Juggernaut19",
+          "DA_Pentakill19",
+          "DA_RnB19",
+          "DA_Swiftstriker19"
+        ]
+      }
+    },
+    {
+      "comp_id": "metatft_430044",
+      "name": "叛徒 歐羅拉",
+      "playstyle": "Fast 8",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.217,
+        "avg_placement": 4.444,
+        "top4_rate": 0.5166,
+        "games": 151
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Aurora19",
+          "name": "歐羅拉",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_RabadonsDeathcap"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 8477,
+          "build_avg": 4.1575
+        },
+        {
+          "unit_id": "DA_Locke19",
+          "name": "洛克",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_EdgeOfNight",
+            "DA_HandOfJustice",
+            "DA_JeweledGauntlet"
+          ],
+          "alt_items": [
+            "DA_ThiefsGloves",
+            "DA_Bloodthirster",
+            "DA_RabadonsDeathcap"
+          ],
+          "emblem_items": [
+            "DA_Pentakill19_Emblem",
+            "DA_Renegade19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 3029,
+          "build_avg": 4.0568
+        },
+        {
+          "unit_id": "DA_Mel19",
+          "name": "梅爾",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 3,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin",
+            "DA_VoidStaff"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 1687,
+          "build_avg": 3.5287
+        },
+        {
+          "unit_id": "DA_Alistar19",
+          "name": "亞歷斯塔",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_ProtectorsVow",
+            "DA_ProtectorsVow",
+            "DA_ProtectorsVow"
+          ],
+          "alt_items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 8146,
+          "build_avg": 3.6134
+        },
+        {
+          "unit_id": "DA_Bard19",
+          "name": "巴德",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Pyke19",
+          "name": "派克",
+          "cost": 5,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Swain19",
+          "name": "斯溫",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_RenegadeCirclet",
+          "DA_19_RenegadeCrown",
+          "DA_Renegade19_HighRolling"
+        ],
+        "synergy_traits": [
+          "DA_Arcanist19",
+          "DA_DemonVision19",
+          "DA_Frontman19",
+          "DA_Jazz19",
+          "DA_Renegade19",
+          "DA_RnB19",
+          "DA_Swiftstriker19"
+        ]
+      }
+    }
+  ]
+}

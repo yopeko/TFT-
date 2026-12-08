@@ -1,0 +1,26 @@
+# 機密：Gemini API 金鑰等（絕不上傳）
+.streamlit/secrets.toml
+secrets.toml
+.env
+.env.*
+*.key
+*.pem
+
+# Python 快取 / 測試快取
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# 日誌
+*.log
+data/update_log.txt
+
+# 系統 / 編輯器檔
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

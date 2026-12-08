@@ -1,0 +1,1114 @@
+{
+  "metadata": {
+    "updated_at": "2026-12-07T20:00:00+08:00",
+    "patch": "MOCK",
+    "rank_tier": "MASTER_PLUS",
+    "window_days": 3,
+    "source": "MOCK：陣容組成與數據參考 OP.GG 2026-12-06 公開陣容頁（全段位），非大師以上；費用、站位、技能定位為手動假設；英雄／裝備／海克斯 ID 已對應 MetaTFT 圖鑑",
+    "set_prefix": "DA_*19",
+    "pick_rate_unit": "每場對局（8 人）平均有幾位玩家使用此陣容；>1.3 視為高同行",
+    "pos_convention": "[row, col]，row 0 = 最前排、row 3 = 最後排；col 0-6 由左到右",
+    "assumptions": [
+      "當前賽季為 TFTSet19，英雄／羈絆／裝備／海克斯 ID 一律用 MetaTFT 圖鑑格式（DA_ 開頭，例 DA_Jhin19、DA_Virtuosos19、DA_InfinityEdge）；CommunityDragon 尚未收錄 Set 19，改用 python -m etl.metatft_lookup --check-meta 驗證",
+      "英雄費用與站位為手動猜測",
+      "羈絆對應（MetaTFT 圖鑑繁中名）：古典=DA_Virtuosos19 古典樂、流行樂=DA_GlitterBomb19 超流行、神射手=DA_Trickshot19 炫技射手、屠戮者=DA_Mosher19 殺戮者、重裝戰士=DA_Juggernaut19 重裝戰士",
+      "裝備、散件、合成表、中文名皆取自 MetaTFT 圖鑑（python -m etl.metatft_lookup --sync-items）；本季沒有的舊裝改成同配方的本季裝備：救贖→振奮盔甲、靈風→均等法衣、力量手套→打手連枷、疾射火炮→紅Buff、不穩定化合物→正義手套",
+      "bis_augments 改用圖鑑內與該羈絆關聯的真實海克斯（徽章之冠／之環等）；炫技射手、重裝戰士圖鑑內沒有專屬海克斯，留空"
+    ]
+  },
+  "components": [
+    "DA_Component_BFSword",
+    "DA_Component_ChainVest",
+    "DA_Component_FryingPan",
+    "DA_Component_GiantsBelt",
+    "DA_Component_NeedlesslyLargeRod",
+    "DA_Component_NegatronCloak",
+    "DA_Component_RecurveBow",
+    "DA_Component_SparringGloves",
+    "DA_Component_Spatula",
+    "DA_Component_TearOfTheGoddess"
+  ],
+  "item_names": {
+    "DA_AdaptiveHelm": "適性神盔",
+    "DA_ArchangelsStaff": "大天使之杖",
+    "DA_Bloodthirster": "嗜血者",
+    "DA_BlueBuff": "藍Buff",
+    "DA_BrambleVest": "刺藤胸甲",
+    "DA_Component_BFSword": "暴風之劍",
+    "DA_Component_ChainVest": "鎖子甲",
+    "DA_Component_FryingPan": "平底鍋",
+    "DA_Component_GiantsBelt": "巨人腰帶",
+    "DA_Component_NeedlesslyLargeRod": "巨型魔棒",
+    "DA_Component_NegatronCloak": "負極斗篷",
+    "DA_Component_RecurveBow": "反曲弓",
+    "DA_Component_SparringGloves": "格鬥手套",
+    "DA_Component_Spatula": "鍋鏟",
+    "DA_Component_TearOfTheGoddess": "女神之淚",
+    "DA_Crownguard": "皇冠守衛",
+    "DA_Deathblade": "死神之刃",
+    "DA_DragonsClaw": "龍之爪",
+    "DA_EdgeOfNight": "夜色緣界",
+    "DA_Evenshroud": "均等法衣",
+    "DA_GargoyleStoneplate": "石像鬼磐核",
+    "DA_GiantSlayer": "巨人殺手",
+    "DA_GuinsoosRageblade": "鬼索的狂暴之刃",
+    "DA_HandOfJustice": "正義手套",
+    "DA_HextechGunblade": "海克斯科技槍刃",
+    "DA_InfinityEdge": "無盡之刃",
+    "DA_IonicSpark": "Ionic Spark",
+    "DA_JeweledGauntlet": "寶石手套",
+    "DA_KrakensFury": "海妖之怒",
+    "DA_LastWhisper": "最後耳語",
+    "DA_Morellonomicon": "黑魔禁書",
+    "DA_NashorsTooth": "納什之牙",
+    "DA_ProtectorsVow": "保衛者之誓",
+    "DA_Quicksilver": "水銀兜帽",
+    "DA_RabadonsDeathcap": "死亡之帽",
+    "DA_RedBuff": "紅Buff",
+    "DA_SpearOfShojin": "精進之矛",
+    "DA_SpiritVisage": "振奮盔甲",
+    "DA_SteadfastHeart": "堅定之心",
+    "DA_SteraksGage": "史特拉克手套",
+    "DA_StrikersFlail": "打手連枷",
+    "DA_SunfireCape": "日炎斗篷",
+    "DA_TacticiansCape": "聯盟棋手披風",
+    "DA_TacticiansCrown": "棋手皇冠",
+    "DA_TacticiansShield": "棋手之盾",
+    "DA_ThiefsGloves": "竊賊手套",
+    "DA_TitansResolve": "泰坦的決意",
+    "DA_VoidStaff": "虛空之杖",
+    "DA_WarmogsArmor": "好戰者鎧甲",
+    "DA_Arcanist19_Emblem": "奧術大師徽章",
+    "DA_Bodyguard19_Emblem": "保鑣徽章",
+    "DA_DemonVision19_Emblem": "搖滾徽章",
+    "DA_Frontman19_Emblem": "主唱徽章",
+    "DA_Heartsteel19_Emblem": "心鋼之聲徽章",
+    "DA_Hitmaker19_Emblem": "金曲製造機徽章",
+    "DA_IllBeats19_Emblem": "ILLBEATS徽章",
+    "DA_IonicSpark19_Emblem": "Ionic Spark徽章",
+    "DA_KDA19_Emblem": "K/DA徽章",
+    "DA_Mosher19_Emblem": "殺戮者徽章",
+    "DA_Oceansong19_Emblem": "海灘流行樂徽章",
+    "DA_Pentakill19_Emblem": "殺五社徽章",
+    "TFT_Emblem_CHANGEME": "不世之才徽章",
+    "DA_Renegade19_Emblem": "叛徒徽章",
+    "DA_Swiftstriker19_Emblem": "迅捷先鋒徽章",
+    "DA_Virtuosos19_Emblem": "古典樂徽章"
+  },
+  "item_recipes": {
+    "DA_AdaptiveHelm": [
+      "DA_Component_TearOfTheGoddess",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_ArchangelsStaff": [
+      "DA_Component_NeedlesslyLargeRod",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_Bloodthirster": [
+      "DA_Component_BFSword",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_BlueBuff": [
+      "DA_Component_TearOfTheGoddess",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_BrambleVest": [
+      "DA_Component_ChainVest",
+      "DA_Component_ChainVest"
+    ],
+    "DA_Crownguard": [
+      "DA_Component_NeedlesslyLargeRod",
+      "DA_Component_ChainVest"
+    ],
+    "DA_Deathblade": [
+      "DA_Component_BFSword",
+      "DA_Component_BFSword"
+    ],
+    "DA_DragonsClaw": [
+      "DA_Component_NegatronCloak",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_EdgeOfNight": [
+      "DA_Component_BFSword",
+      "DA_Component_ChainVest"
+    ],
+    "DA_Evenshroud": [
+      "DA_Component_NegatronCloak",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_GargoyleStoneplate": [
+      "DA_Component_ChainVest",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_GiantSlayer": [
+      "DA_Component_RecurveBow",
+      "DA_Component_BFSword"
+    ],
+    "DA_GuinsoosRageblade": [
+      "DA_Component_RecurveBow",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_HandOfJustice": [
+      "DA_Component_TearOfTheGoddess",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_HextechGunblade": [
+      "DA_Component_BFSword",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_InfinityEdge": [
+      "DA_Component_BFSword",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_IonicSpark": [
+      "DA_Component_NeedlesslyLargeRod",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_JeweledGauntlet": [
+      "DA_Component_SparringGloves",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_KrakensFury": [
+      "DA_Component_RecurveBow",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_LastWhisper": [
+      "DA_Component_RecurveBow",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_Morellonomicon": [
+      "DA_Component_GiantsBelt",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_NashorsTooth": [
+      "DA_Component_RecurveBow",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_ProtectorsVow": [
+      "DA_Component_ChainVest",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_Quicksilver": [
+      "DA_Component_NegatronCloak",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_RabadonsDeathcap": [
+      "DA_Component_NeedlesslyLargeRod",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_RedBuff": [
+      "DA_Component_RecurveBow",
+      "DA_Component_RecurveBow"
+    ],
+    "DA_SpearOfShojin": [
+      "DA_Component_TearOfTheGoddess",
+      "DA_Component_BFSword"
+    ],
+    "DA_SpiritVisage": [
+      "DA_Component_GiantsBelt",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_SteadfastHeart": [
+      "DA_Component_ChainVest",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_SteraksGage": [
+      "DA_Component_BFSword",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_StrikersFlail": [
+      "DA_Component_GiantsBelt",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_SunfireCape": [
+      "DA_Component_ChainVest",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_TacticiansCape": [
+      "DA_Component_Spatula",
+      "DA_Component_FryingPan"
+    ],
+    "DA_TacticiansCrown": [
+      "DA_Component_Spatula",
+      "DA_Component_Spatula"
+    ],
+    "DA_TacticiansShield": [
+      "DA_Component_FryingPan",
+      "DA_Component_FryingPan"
+    ],
+    "DA_ThiefsGloves": [
+      "DA_Component_SparringGloves",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_TitansResolve": [
+      "DA_Component_RecurveBow",
+      "DA_Component_ChainVest"
+    ],
+    "DA_VoidStaff": [
+      "DA_Component_RecurveBow",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_WarmogsArmor": [
+      "DA_Component_GiantsBelt",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_Arcanist19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_Bodyguard19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_ChainVest"
+    ],
+    "DA_DemonVision19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_Frontman19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_Heartsteel19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_ChainVest"
+    ],
+    "DA_Hitmaker19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_BFSword"
+    ],
+    "DA_IllBeats19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_GiantsBelt"
+    ],
+    "DA_IonicSpark19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_KDA19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_NeedlesslyLargeRod"
+    ],
+    "DA_Mosher19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_NegatronCloak"
+    ],
+    "DA_Oceansong19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_Pentakill19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_BFSword"
+    ],
+    "TFT_Emblem_CHANGEME": [
+      "DA_Component_FryingPan",
+      "DA_Component_TearOfTheGoddess"
+    ],
+    "DA_Renegade19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_SparringGloves"
+    ],
+    "DA_Swiftstriker19_Emblem": [
+      "DA_Component_FryingPan",
+      "DA_Component_RecurveBow"
+    ],
+    "DA_Virtuosos19_Emblem": [
+      "DA_Component_Spatula",
+      "DA_Component_RecurveBow"
+    ]
+  },
+  "comps": [
+    {
+      "comp_id": "comp_01",
+      "name": "古典 燼",
+      "playstyle": "Fast 8",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.82,
+        "avg_placement": 4.18,
+        "top4_rate": 0.55
+      },
+      "tempo": {
+        "level_timings": {
+          "lvl_6": "3-2",
+          "lvl_7": "4-1",
+          "lvl_8": "4-2",
+          "lvl_9": "5-1"
+        },
+        "roll_notes": "4-2 升 8 刷燼與瑟雷西兩星，穩血後存錢上 9"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Jhin19",
+          "name": "燼",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "pos": [
+            3,
+            6
+          ],
+          "bis_items": [
+            "DA_InfinityEdge",
+            "DA_LastWhisper",
+            "DA_Deathblade"
+          ],
+          "alt_items": [
+            "DA_EdgeOfNight",
+            "DA_GiantSlayer",
+            "DA_SpearOfShojin"
+          ]
+        },
+        {
+          "unit_id": "DA_Thresh19",
+          "name": "瑟雷西",
+          "cost": 4,
+          "role": "tank",
+          "priority": 2,
+          "pos": [
+            0,
+            3
+          ],
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_Crownguard"
+          ],
+          "alt_items": [
+            "DA_WarmogsArmor",
+            "DA_BrambleVest",
+            "DA_DragonsClaw"
+          ]
+        },
+        {
+          "unit_id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
+          "role": "tank",
+          "priority": 3,
+          "pos": [
+            0,
+            2
+          ],
+          "bis_items": [
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_SpiritVisage",
+            "DA_Evenshroud"
+          ]
+        },
+        {
+          "unit_id": "DA_Mel19",
+          "name": "梅爾",
+          "cost": 3,
+          "role": "secondary_carry",
+          "priority": 4,
+          "pos": [
+            3,
+            0
+          ],
+          "bis_items": [
+            "DA_SpearOfShojin",
+            "DA_JeweledGauntlet"
+          ],
+          "alt_items": [
+            "DA_ArchangelsStaff",
+            "DA_BlueBuff"
+          ]
+        },
+        {
+          "unit_id": "DA_Vladimir19",
+          "name": "弗拉迪米爾",
+          "cost": 2,
+          "role": "flex",
+          "priority": 5,
+          "pos": [
+            1,
+            2
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 4,
+          "role": "flex",
+          "priority": 6,
+          "pos": [
+            0,
+            4
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Nasus19",
+          "name": "納瑟斯",
+          "cost": 3,
+          "role": "flex",
+          "priority": 7,
+          "pos": [
+            0,
+            5
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Lucian19",
+          "name": "路西恩",
+          "cost": 2,
+          "role": "flex",
+          "priority": 8,
+          "pos": [
+            3,
+            5
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Smeech19",
+          "name": "史密奇",
+          "cost": 1,
+          "role": "flex",
+          "priority": 9,
+          "pos": [
+            2,
+            6
+          ],
+          "bis_items": [],
+          "alt_items": []
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_VirtuososCrown",
+          "DA_19_VirtuososCirclet",
+          "DA_Classical19_CombatAugment"
+        ],
+        "synergy_traits": [
+          "DA_Virtuosos19"
+        ]
+      }
+    },
+    {
+      "comp_id": "comp_02",
+      "name": "流行樂 希格斯",
+      "playstyle": "Fast 8",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.46,
+        "avg_placement": 4.27,
+        "top4_rate": 0.53
+      },
+      "tempo": {
+        "level_timings": {
+          "lvl_6": "3-2",
+          "lvl_7": "4-1",
+          "lvl_8": "4-2"
+        },
+        "roll_notes": "4-2 升 8 刷希格斯兩星，柯布可頂前排"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Ziggs19",
+          "name": "希格斯",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "pos": [
+            3,
+            5
+          ],
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_JeweledGauntlet",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_RabadonsDeathcap",
+            "DA_HextechGunblade",
+            "DA_ArchangelsStaff"
+          ]
+        },
+        {
+          "unit_id": "DA_Kobuko19",
+          "name": "柯布可",
+          "cost": 4,
+          "role": "tank",
+          "priority": 2,
+          "pos": [
+            0,
+            3
+          ],
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_DragonsClaw",
+            "DA_BrambleVest",
+            "DA_Evenshroud"
+          ]
+        },
+        {
+          "unit_id": "DA_Seraphine19_Indie",
+          "name": "瑟菈紛",
+          "cost": 3,
+          "role": "secondary_carry",
+          "priority": 3,
+          "pos": [
+            3,
+            1
+          ],
+          "bis_items": [
+            "DA_BlueBuff",
+            "DA_ArchangelsStaff"
+          ],
+          "alt_items": [
+            "DA_SpearOfShojin"
+          ]
+        },
+        {
+          "unit_id": "DA_Garen19",
+          "name": "蓋倫",
+          "cost": 2,
+          "role": "tank",
+          "priority": 4,
+          "pos": [
+            0,
+            2
+          ],
+          "bis_items": [
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_SteraksGage"
+          ]
+        },
+        {
+          "unit_id": "DA_Teemo19",
+          "name": "提摩",
+          "cost": 1,
+          "role": "flex",
+          "priority": 5,
+          "pos": [
+            3,
+            6
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Lulu19",
+          "name": "露璐",
+          "cost": 3,
+          "role": "flex",
+          "priority": 6,
+          "pos": [
+            2,
+            4
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Tristana19",
+          "name": "崔絲塔娜",
+          "cost": 2,
+          "role": "flex",
+          "priority": 7,
+          "pos": [
+            3,
+            0
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Swain19",
+          "name": "斯溫",
+          "cost": 4,
+          "role": "flex",
+          "priority": 8,
+          "pos": [
+            0,
+            4
+          ],
+          "bis_items": [],
+          "alt_items": []
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_Glitterbomb19_RerollExe"
+        ],
+        "synergy_traits": [
+          "DA_GlitterBomb19"
+        ]
+      }
+    },
+    {
+      "comp_id": "comp_03",
+      "name": "神射手 汎",
+      "playstyle": "Reroll",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.18,
+        "avg_placement": 4.14,
+        "top4_rate": 0.56
+      },
+      "tempo": {
+        "level_timings": {
+          "lvl_5": "2-5",
+          "lvl_6": "3-1",
+          "lvl_7": "4-2",
+          "lvl_8": "5-1"
+        },
+        "roll_notes": "3-1 升 6 慢刷汎三星，保持 50 金以上利息"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Vayne19",
+          "name": "汎",
+          "cost": 2,
+          "role": "carry",
+          "priority": 1,
+          "pos": [
+            3,
+            6
+          ],
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_KrakensFury",
+            "DA_InfinityEdge"
+          ],
+          "alt_items": [
+            "DA_LastWhisper",
+            "DA_GiantSlayer",
+            "DA_RedBuff"
+          ]
+        },
+        {
+          "unit_id": "DA_Zac19",
+          "name": "札克",
+          "cost": 3,
+          "role": "tank",
+          "priority": 2,
+          "pos": [
+            0,
+            3
+          ],
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_DragonsClaw",
+            "DA_BrambleVest",
+            "DA_Crownguard"
+          ]
+        },
+        {
+          "unit_id": "DA_TwistedFate19",
+          "name": "逆命",
+          "cost": 2,
+          "role": "secondary_carry",
+          "priority": 3,
+          "pos": [
+            3,
+            0
+          ],
+          "bis_items": [
+            "DA_JeweledGauntlet"
+          ],
+          "alt_items": [
+            "DA_BlueBuff"
+          ]
+        },
+        {
+          "unit_id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 3,
+          "role": "flex",
+          "priority": 4,
+          "pos": [
+            0,
+            2
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Pyke19",
+          "name": "派克",
+          "cost": 2,
+          "role": "flex",
+          "priority": 5,
+          "pos": [
+            0,
+            6
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Draven19",
+          "name": "達瑞文",
+          "cost": 3,
+          "role": "flex",
+          "priority": 6,
+          "pos": [
+            3,
+            5
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Braum19",
+          "name": "布郎姆",
+          "cost": 1,
+          "role": "flex",
+          "priority": 7,
+          "pos": [
+            0,
+            4
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Gnar19",
+          "name": "吶兒",
+          "cost": 2,
+          "role": "flex",
+          "priority": 8,
+          "pos": [
+            1,
+            1
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Olaf19",
+          "name": "歐拉夫",
+          "cost": 1,
+          "role": "flex",
+          "priority": 9,
+          "pos": [
+            0,
+            5
+          ],
+          "bis_items": [],
+          "alt_items": []
+        }
+      ],
+      "augments": {
+        "bis_augments": [],
+        "synergy_traits": [
+          "DA_Trickshot19"
+        ]
+      }
+    },
+    {
+      "comp_id": "comp_04",
+      "name": "屠戮者 維爾戈",
+      "playstyle": "Reroll",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.18,
+        "avg_placement": 4.28,
+        "top4_rate": 0.52
+      },
+      "tempo": {
+        "level_timings": {
+          "lvl_6": "3-2",
+          "lvl_7": "3-5",
+          "lvl_8": "4-5"
+        },
+        "roll_notes": "3-5 升 7 刷維爾戈三星，阿姆姆兩星即可"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Viego19",
+          "name": "維爾戈",
+          "cost": 3,
+          "role": "carry",
+          "priority": 1,
+          "pos": [
+            0,
+            3
+          ],
+          "bis_items": [
+            "DA_InfinityEdge",
+            "DA_HandOfJustice",
+            "DA_EdgeOfNight"
+          ],
+          "alt_items": [
+            "DA_Bloodthirster",
+            "DA_TitansResolve",
+            "DA_SteraksGage"
+          ]
+        },
+        {
+          "unit_id": "DA_Amumu19",
+          "name": "阿姆姆",
+          "cost": 3,
+          "role": "tank",
+          "priority": 2,
+          "pos": [
+            0,
+            2
+          ],
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_Crownguard",
+            "DA_SpiritVisage"
+          ],
+          "alt_items": [
+            "DA_WarmogsArmor",
+            "DA_DragonsClaw",
+            "DA_BrambleVest"
+          ]
+        },
+        {
+          "unit_id": "DA_Briar19",
+          "name": "布萊爾",
+          "cost": 2,
+          "role": "secondary_carry",
+          "priority": 3,
+          "pos": [
+            0,
+            4
+          ],
+          "bis_items": [
+            "DA_Bloodthirster"
+          ],
+          "alt_items": [
+            "DA_TitansResolve"
+          ]
+        },
+        {
+          "unit_id": "DA_Yasuo19",
+          "name": "犽宿",
+          "cost": 2,
+          "role": "flex",
+          "priority": 4,
+          "pos": [
+            0,
+            5
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Yone19",
+          "name": "犽凝",
+          "cost": 4,
+          "role": "flex",
+          "priority": 5,
+          "pos": [
+            0,
+            1
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Camille19",
+          "name": "卡蜜兒",
+          "cost": 2,
+          "role": "flex",
+          "priority": 6,
+          "pos": [
+            1,
+            3
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Kayn19",
+          "name": "慨影",
+          "cost": 4,
+          "role": "flex",
+          "priority": 7,
+          "pos": [
+            1,
+            4
+          ],
+          "bis_items": [],
+          "alt_items": []
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_MosherCrown",
+          "DA_19_MosherCirclet"
+        ],
+        "synergy_traits": [
+          "DA_Mosher19"
+        ]
+      }
+    },
+    {
+      "comp_id": "comp_05",
+      "name": "重裝戰士 艾希",
+      "playstyle": "Fast 8",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.06,
+        "avg_placement": 4.24,
+        "top4_rate": 0.54
+      },
+      "tempo": {
+        "level_timings": {
+          "lvl_6": "3-2",
+          "lvl_7": "4-1",
+          "lvl_8": "4-2"
+        },
+        "roll_notes": "4-2 升 8 刷艾希與塔里克兩星"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Ashe19",
+          "name": "艾希",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "pos": [
+            3,
+            6
+          ],
+          "bis_items": [
+            "DA_InfinityEdge",
+            "DA_LastWhisper",
+            "DA_Deathblade"
+          ],
+          "alt_items": [
+            "DA_GuinsoosRageblade",
+            "DA_GiantSlayer",
+            "DA_KrakensFury"
+          ]
+        },
+        {
+          "unit_id": "DA_Taric19",
+          "name": "塔里克",
+          "cost": 4,
+          "role": "tank",
+          "priority": 2,
+          "pos": [
+            0,
+            3
+          ],
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_RedBuff"
+          ],
+          "alt_items": [
+            "DA_SpiritVisage",
+            "DA_BrambleVest",
+            "DA_DragonsClaw"
+          ]
+        },
+        {
+          "unit_id": "DA_Syndra19",
+          "name": "星朵拉",
+          "cost": 3,
+          "role": "secondary_carry",
+          "priority": 3,
+          "pos": [
+            3,
+            0
+          ],
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff"
+          ],
+          "alt_items": [
+            "DA_ArchangelsStaff"
+          ]
+        },
+        {
+          "unit_id": "DA_Annie19",
+          "name": "安妮",
+          "cost": 2,
+          "role": "flex",
+          "priority": 4,
+          "pos": [
+            1,
+            2
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Lulu19",
+          "name": "露璐",
+          "cost": 3,
+          "role": "flex",
+          "priority": 5,
+          "pos": [
+            2,
+            4
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Zac19",
+          "name": "札克",
+          "cost": 3,
+          "role": "flex",
+          "priority": 6,
+          "pos": [
+            0,
+            2
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Ziggs19",
+          "name": "希格斯",
+          "cost": 4,
+          "role": "flex",
+          "priority": 7,
+          "pos": [
+            3,
+            5
+          ],
+          "bis_items": [],
+          "alt_items": []
+        },
+        {
+          "unit_id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 3,
+          "role": "flex",
+          "priority": 8,
+          "pos": [
+            0,
+            4
+          ],
+          "bis_items": [],
+          "alt_items": []
+        }
+      ],
+      "augments": {
+        "bis_augments": [],
+        "synergy_traits": [
+          "DA_Juggernaut19"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# 面板配色（深色、金色重點，接近遊戲內介面）
+[theme]
+base = "dark"
+primaryColor = "#c8aa6e"
+backgroundColor = "#0d1117"
+secondaryBackgroundColor = "#171d29"
+textColor = "#e6e1d6"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false

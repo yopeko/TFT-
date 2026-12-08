@@ -1,0 +1,202 @@
+[
+ {
+  "id": "DA_Akali_TrueDamage19_UniqueTrait",
+  "name": "自由發揮"
+ },
+ {
+  "id": "DA_Alistar19_UniqueTrait",
+  "name": "鄉村音樂"
+ },
+ {
+  "id": "DA_Amumu19_UniqueTrait",
+  "name": "情緒搖滾"
+ },
+ {
+  "id": "DA_BaronNashor19_UniqueTrait",
+  "name": "一怪樂團"
+ },
+ {
+  "id": "DA_DrMundo19_UniqueTrait",
+  "name": "音樂界巨頭"
+ },
+ {
+  "id": "DA_Garen19_UniqueTrait",
+  "name": "合成波"
+ },
+ {
+  "id": "DA_Gwen19_UniqueTrait",
+  "name": "旋律之心"
+ },
+ {
+  "id": "DA_Janna19_UniqueTrait",
+  "name": "風之女神"
+ },
+ {
+  "id": "DA_Malzahar19_UniqueTrait",
+  "name": "作曲"
+ },
+ {
+  "id": "DA_MissFortune19_UniqueTrait",
+  "name": "8-Bit"
+ },
+ {
+  "id": "DA_Nidalee19_UniqueTrait",
+  "name": "流浪樂手"
+ },
+ {
+  "id": "DA_Nunu19_UniqueTrait",
+  "name": "迪斯可"
+ },
+ {
+  "id": "DA_Rakan19_UniqueTrait",
+  "name": "男團"
+ },
+ {
+  "id": "DA_Rell19_UniqueTrait",
+  "name": "節奏大師"
+ },
+ {
+  "id": "DA_Seraphine19_IndieTrait",
+  "name": "硬地音樂"
+ },
+ {
+  "id": "DA_Seraphine19_RisingStarTrait",
+  "name": "閃耀新星"
+ },
+ {
+  "id": "DA_Seraphine19_SuperstarTrait",
+  "name": "超級巨星"
+ },
+ {
+  "id": "DA_Sona19_UniqueTrait",
+  "name": "製作人"
+ },
+ {
+  "id": "DA_Teemo19_UniqueTrait",
+  "name": "熱潮製造者"
+ },
+ {
+  "id": "DA_TwistedFate19_UniqueTrait",
+  "name": "探戈"
+ },
+ {
+  "id": "DA_Zeri19_UniqueTrait",
+  "name": "哥特"
+ },
+ {
+  "id": "DA_Arcanist19",
+  "name": "奧術大師"
+ },
+ {
+  "id": "DA_Bodyguard19",
+  "name": "保鑣"
+ },
+ {
+  "id": "DA_Choreographer19",
+  "name": "編舞者"
+ },
+ {
+  "id": "DA_Collab19",
+  "name": "合作"
+ },
+ {
+  "id": "DA_DemonVision19",
+  "name": "搖滾樂"
+ },
+ {
+  "id": "DA_EDM19",
+  "name": "電子舞曲"
+ },
+ {
+  "id": "DA_Encore19",
+  "name": "要不要來首安可曲"
+ },
+ {
+  "id": "DA_Frontman19",
+  "name": "主唱"
+ },
+ {
+  "id": "DA_GlitterBomb19",
+  "name": "超流行"
+ },
+ {
+  "id": "DA_Heartsteel19",
+  "name": "心鋼之聲"
+ },
+ {
+  "id": "DA_Heavenscale19",
+  "name": "古風"
+ },
+ {
+  "id": "DA_Hitmaker19",
+  "name": "金曲製造機"
+ },
+ {
+  "id": "DA_Illbeats19",
+  "name": "IllBeats"
+ },
+ {
+  "id": "DA_IonicSpark19",
+  "name": "Ionic Spark"
+ },
+ {
+  "id": "DA_Jazz19",
+  "name": "爵士樂"
+ },
+ {
+  "id": "DA_Juggernaut19",
+  "name": "重裝戰士"
+ },
+ {
+  "id": "DA_KDA19",
+  "name": "K/DA"
+ },
+ {
+  "id": "DA_Manager19",
+  "name": "經紀人"
+ },
+ {
+  "id": "DA_Mosher19",
+  "name": "殺戮者"
+ },
+ {
+  "id": "DA_MysticInstrument19",
+  "name": "神祕樂器"
+ },
+ {
+  "id": "DA_OceanSong19",
+  "name": "海灘流行樂"
+ },
+ {
+  "id": "DA_Pentakill19",
+  "name": "殺五社"
+ },
+ {
+  "id": "DA_Prodigy19",
+  "name": "不世之才"
+ },
+ {
+  "id": "DA_Renegade19",
+  "name": "叛徒"
+ },
+ {
+  "id": "DA_RnB19",
+  "name": "R&B"
+ },
+ {
+  "id": "DA_Swiftstriker19",
+  "name": "迅捷先鋒"
+ },
+ {
+  "id": "DA_Trickshot19",
+  "name": "炫技射手"
+ },
+ {
+  "id": "DA_TrueDamage19",
+  "name": "True Damage"
+ },
+ {
+  "id": "DA_Virtuosos19",
+  "name": "古典樂"
+ }
+]

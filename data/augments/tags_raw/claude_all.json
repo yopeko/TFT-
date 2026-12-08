@@ -1,0 +1,2699 @@
+[
+ {
+  "id": "DA_18_FOURcing",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_18_WeightTheWorth",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_19_AimHigh",
+  "category": "item",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_19_ArcanistCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": [
+   "DA_Arcanist19"
+  ]
+ },
+ {
+  "id": "DA_19_ArcanistCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": [
+   "DA_Arcanist19"
+  ]
+ },
+ {
+  "id": "DA_19_ChoreographerCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Choreographer19"
+  ]
+ },
+ {
+  "id": "DA_19_ChoreographerCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Choreographer19"
+  ]
+ },
+ {
+  "id": "DA_19_DemonVisionCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_DemonVision19"
+  ]
+ },
+ {
+  "id": "DA_19_DemonVisionCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_DemonVision19"
+  ]
+ },
+ {
+  "id": "DA_19_HeartsteelCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Heartsteel19"
+  ]
+ },
+ {
+  "id": "DA_19_HeartsteelCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": [
+   "DA_Heartsteel19"
+  ]
+ },
+ {
+  "id": "DA_19_HeartsteelPrismaticTour",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Heartsteel19"
+  ]
+ },
+ {
+  "id": "DA_19_HeartsteelPrismaticTourPlus",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Heartsteel19"
+  ]
+ },
+ {
+  "id": "DA_19_HitmakerCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": [
+   "DA_Hitmaker19"
+  ]
+ },
+ {
+  "id": "DA_19_HitmakerCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": [
+   "DA_Hitmaker19"
+  ]
+ },
+ {
+  "id": "DA_19_IllBeatsCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Illbeats19"
+  ]
+ },
+ {
+  "id": "DA_19_IllBeatsCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Illbeats19"
+  ]
+ },
+ {
+  "id": "DA_19_IonicSparkCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": [
+   "DA_IonicSpark19"
+  ]
+ },
+ {
+  "id": "DA_19_IonicSparkCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": [
+   "DA_IonicSpark19"
+  ]
+ },
+ {
+  "id": "DA_19_IonicSparkPrismaticTour",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_IonicSpark19"
+  ]
+ },
+ {
+  "id": "DA_19_IonicSparkPrismaticTourPlus",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_IonicSpark19"
+  ]
+ },
+ {
+  "id": "DA_19_JazzCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Jazz19"
+  ]
+ },
+ {
+  "id": "DA_19_JazzCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Jazz19"
+  ]
+ },
+ {
+  "id": "DA_19_KDACirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": [
+   "DA_KDA19"
+  ]
+ },
+ {
+  "id": "DA_19_KDACrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": [
+   "DA_KDA19"
+  ]
+ },
+ {
+  "id": "DA_19_KDAPrismaticTour",
+  "category": "trait",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": [
+   "DA_KDA19"
+  ]
+ },
+ {
+  "id": "DA_19_KDAPrismaticTourPlus",
+  "category": "trait",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": [
+   "DA_KDA19"
+  ]
+ },
+ {
+  "id": "DA_19_MosherCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Mosher19"
+  ]
+ },
+ {
+  "id": "DA_19_MosherCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Mosher19"
+  ]
+ },
+ {
+  "id": "DA_19_OceanSongCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": [
+   "DA_OceanSong19"
+  ]
+ },
+ {
+  "id": "DA_19_OceanSongCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": [
+   "DA_OceanSong19"
+  ]
+ },
+ {
+  "id": "DA_19_PentakillCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Pentakill19"
+  ]
+ },
+ {
+  "id": "DA_19_PentakillCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Pentakill19"
+  ]
+ },
+ {
+  "id": "DA_19_PentakillPrismaticTour",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Pentakill19"
+  ]
+ },
+ {
+  "id": "DA_19_PentakillPrismaticTourPlus",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Pentakill19"
+  ]
+ },
+ {
+  "id": "DA_19_PyramidScheme",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level2",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level3",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level4",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level5",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level6",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level7",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level8",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_19_RareCollection",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_19_RenegadeCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": [
+   "DA_Renegade19"
+  ]
+ },
+ {
+  "id": "DA_19_RenegadeCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": [
+   "DA_Renegade19"
+  ]
+ },
+ {
+  "id": "DA_19_SwiftstrikerCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Swiftstriker19"
+  ]
+ },
+ {
+  "id": "DA_19_SwiftstrikerCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Swiftstriker19"
+  ]
+ },
+ {
+  "id": "DA_19_TrueDamageCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_TrueDamage19"
+  ]
+ },
+ {
+  "id": "DA_19_TrueDamageCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_TrueDamage19"
+  ]
+ },
+ {
+  "id": "DA_19_TrueDamagePrismaticTour",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_TrueDamage19"
+  ]
+ },
+ {
+  "id": "DA_19_VirtuososCirclet",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Virtuosos19"
+  ]
+ },
+ {
+  "id": "DA_19_VirtuososCrown",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Virtuosos19"
+  ]
+ },
+ {
+  "id": "DA_AdvancedLoan",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_AdvancedLoanPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_AllThatShimmers",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_AllThatShimmers+",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Annie19_HeroAugment",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_ArcaneViktory",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ArmedAndGenerous",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ArmorStand",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_Ascension",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Augment19_Heartsteel_BigSolo",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Heartsteel19"
+  ]
+ },
+ {
+  "id": "DA_Augment19_Heartsteel_SmallSquad",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Heartsteel19"
+  ]
+ },
+ {
+  "id": "DA_Augment19_Manager_ManagementTrack",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Manager19"
+  ]
+ },
+ {
+  "id": "DA_Augment19_Manager_ManagementTrackPlus",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Manager19"
+  ]
+ },
+ {
+  "id": "DA_Augment19_Manager_StakeholderMeeting",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Manager19"
+  ]
+ },
+ {
+  "id": "DA_Augment19_Manager_StakeholderMeetingLate",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Manager19"
+  ]
+ },
+ {
+  "id": "DA_AugmentedPower",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BacklineBlueprint",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BackupBows",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_BandOfThieves",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BandOfThievesII",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BandOfThievesIIPlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BandOfThievesIIPlusPlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BaronsLair",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BattleOfTheBands",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BeltOverflow",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_BeltSmith1",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_BeltSmith2",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_BigGrabBag",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BirthdayPresent",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BirthdayReunion",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BodyguardTraining",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_BonusGift",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BonusGiftPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BoosterBox",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BoosterPack",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BoosterPackPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BoosterPackPlusPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BoxingLessons",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_BranchingOut",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BranchingOutPlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BronzeForLifeI",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BronzeForLifeII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BuildABud",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BundleOShrooms",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_BuriedTreasuresIII",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CalculatedLoss",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CallToChaos",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CalledShot",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CapitalGainsI",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CapitalGainsII",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CaretakersAlly",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CaretakersFavor",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CarveAPath",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_CasterApprentice",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_CelestialBlessingI",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CelestialBlessingII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CelestialBlessingIII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ChaliceOfPowerAugment",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_ChallengersGrace",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_ChampDelivery",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ChampDeliveryPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ChampDeliveryPlusPlus",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ChampionAirdrop",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CheatCode",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CheatCodeGold",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CheatCodePrismatic",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Choreographer19_DanceParty",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Choreographer19"
+  ]
+ },
+ {
+  "id": "DA_Classical19_CombatAugment",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Virtuosos19"
+  ]
+ },
+ {
+  "id": "DA_ClearMind",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ClockworkAccelerator",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_Cloning",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ClutteredMind",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CognitiveOverload",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CognitiveTax",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CognitiveTaxPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ComebackStory",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CommerceCore",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ComponentBuffet",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ComponentQuest",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ConstructACompanion",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CookingPot",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_Corrosion",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CraftedCrafting",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CritQuintessence",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_CryMeARiver",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_CursedCrown",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_CyberneticImplants_Gold",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_CyberneticUplink_Gold",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_DangerousDuet",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_DangerousDuetII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_DangerousDuetIII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_DeadlierBlades",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_DeadlierCaps",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_DemonVision19_Deathbringer",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_DemonVision19"
+  ]
+ },
+ {
+  "id": "DA_DemonVision19_RockAllNite",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_DemonVision19"
+  ]
+ },
+ {
+  "id": "DA_DoubleTrouble",
+  "category": "combat",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Dummify",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_DuoQueue",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_DuplicatorDeal",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_EarlyLearnings",
+  "category": "combat",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ElectrochargeI",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_ElectrochargeII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_Elise19_HeroAugment",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_EpicRolldown",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Epoch",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_EpochPlus",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ExclusiveCustomization",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ExpectedUnexpectedness",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Expedition",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ExplosiveGrowth",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ExplosiveGrowthPlus",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ExtraBuckles",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_FeelingLucky",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_FighterApprentice",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_FighterFlight",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_FighterFlightII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_FindYourCenter",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_Flexible",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_FlowingTears",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_FocusedFire",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_ForgeAFriend",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ForgedInStrength",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_FourFourTime",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_FrontlineFoundation",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_FutureFocused",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GainGold",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GiantAndMighty",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_GildedSteel",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GlassCannon_Gold",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GlassCannon_Silver",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Glitterbomb19_RerollExe",
+  "category": "trait",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": [
+   "DA_GlitterBomb19"
+  ]
+ },
+ {
+  "id": "DA_GoingLong",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GoldDestiny",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GoldDestinyPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GoldenEgg",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GoldenGamble",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GoldenGamblePlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GoldenGamblePlusPlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GoodFOURtune",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GoodForSomethingI",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_GroupHugI",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_GroupHugII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_HardBargain",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_HealingOrbsI",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_HealingOrbsII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_HeartOfSteel",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_Heavenscale19_TheImmortalJourney",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Heavenscale19"
+  ]
+ },
+ {
+  "id": "DA_HedgeFund",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_HeroicGrabBag",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_HeroicGrabBagPlus",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_HeroicGrabBagPlusPlus",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_HoldTheLine",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Hustler",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_InfinityProtection",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_InvestedPlus",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_InvestedPlusPlus",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_InvestmentStrategy",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_InvestmentStrategyI",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_IonicSpark19_ForeverBurningBrighter",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_IonicSpark19"
+  ]
+ },
+ {
+  "id": "DA_IonicSpark19_LightUpTheSky",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_IonicSpark19"
+  ]
+ },
+ {
+  "id": "DA_IonicSpark19_OurHeartsAligned",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_IonicSpark19"
+  ]
+ },
+ {
+  "id": "DA_IronAssets",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ItemGrabBag",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ItsMeBaby",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Jazz19_DigOnThis",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Jazz19"
+  ]
+ },
+ {
+  "id": "DA_JeweledLotus_I",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_JeweledLotus_II",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_KDA19_RunningWild",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_KDA19"
+  ]
+ },
+ {
+  "id": "DA_KDA19_StarPower",
+  "category": "trait",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": [
+   "DA_KDA19"
+  ]
+ },
+ {
+  "id": "DA_Kennen19_HeroAugment",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_KickStart",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Kingslayer",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_KnowYourEnemy",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_KnowledgeDownload",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_LateGameScaling",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_LateGameSpecialist",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_LatentForge",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_LegionOfThrees",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_LevelUp",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Lillia19_HeroAugment",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_LivingForge",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_LoadedDice",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_LuckyGloves",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_LuckyGlovesPlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_LuxurySubscription",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_MadScience",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_MagicRoll",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_MakeshiftArmorI",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_MakeshiftArmorII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_MaliciousMonetization",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_MarksmanApprentice",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_MaxBuild",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Min_Max",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_MissedConnections",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_MoneyHungryPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_MoneyHungry_NotBroken",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_MoneyMonsoon",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_NestingAnvils",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_NestingAnvilsPlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_NoScoutNoPivot",
+  "category": "combat",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Oceansong19_EconAugment",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_OceanSong19"
+  ]
+ },
+ {
+  "id": "DA_Olaf19_HeroAugment",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_Omelas",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_OneBuffTwoBuff",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_OneTwoFive",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_OneTwosThree",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PandorasBench",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PandorasBox",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PandorasItemsI",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PandorasItemsIII",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PandorasItemsIIMinus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PandorasItemsIIPlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PandorasItemsIIPlusPlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PartialAscension",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PatienceIsAVirtue",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PatientStudy",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Pentakill19_GatheringStorm",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_Pentakill19"
+  ]
+ },
+ {
+  "id": "DA_Pilfer",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Pinata",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PlotArmor",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_PortableForge",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PrismaticDestiny",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PrismaticDestinyPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PrismaticTicket",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_PromisedProtection",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_QuickStreaks",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_RadiantRascal",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_RadiantRelic",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_RanduinsOmenAugment",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_Recombobulator",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Renegade19_HighRolling",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": [
+   "DA_Renegade19"
+  ]
+ },
+ {
+  "id": "DA_Renekton19_HeroAugment",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_Replication",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Retribution",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_ReunionShowI",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ReunionShowII",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_RollingForDays",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Royalties",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SalvageBin",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SalvageBinPlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SeraphimsStaff",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_Sett19_HeroAugment",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_ShimmerscaleEssence",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ShoppingSpree",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SilverDestiny",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SilverDestinyPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SilverDestinyPlusPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SilverSpoon",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Slammin",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SlamminPlus",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SliceOfLife",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SlightlyMagicRoll",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SmallGrabBag",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SoloLeveling",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SoloPlate",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_SoulAwakening",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SpeedyDoubleKill",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_SpiritOfRedemption",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_SpreadingRoots",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SpreadingRootsPlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_StaffSmith1",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_Staffsmith",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_StandUnited",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_StarOfTheShow",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_StatsOnStats",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_StatsOnStatsII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Steamroll",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SubmitToThePit",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_SweetTreats",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": [
+   "DA_Swiftstriker19"
+  ]
+ },
+ {
+  "id": "DA_SwordOverflow",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_SwordSmith1",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_Swordsmith",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_TacticiansKitchen",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TankApprentice",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_TeamBuilding",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ThatsThatEspresso",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
+  "id": "DA_TheDrop",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TheDropGold",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TheGoldenDragon",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TheTower",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TheTraitTree",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TheTraitTreePlus",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ThreeFourTime",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ThreeStepsAhead",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TimeSkip",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TonsOfStatsI",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TonsOfStatsII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TradeSector",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TradeSectorPlus",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TraitLadder",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_TrueDamage19_PainIntoPassion",
+  "category": "trait",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": [
+   "DA_TrueDamage19"
+  ]
+ },
+ {
+  "id": "DA_TwinGuardians",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "tank",
+  "traits": []
+ },
+ {
+  "id": "DA_URF",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_UpwardMobility",
+  "category": "tempo",
+  "comp_style": "fast8",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_UrfsGrabBag",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_VIPAccess",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_VIPAccessII",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_VIPAccessIIPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_VIPAccessPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_VIPAccessPlusPlus",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_VerticalityI",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_VerticalityII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_VerticalityIII",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_WandOverflow",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_Warpath",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_WeStickTogether",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_WorldTour",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_WorththeWait",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_WorththeWaitII",
+  "category": "tempo",
+  "comp_style": "reroll",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_WovenMagic",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AP",
+  "traits": []
+ },
+ {
+  "id": "DA_YoungAndWildAndFree",
+  "category": "tempo",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ZZRotAugment",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "any",
+  "traits": []
+ },
+ {
+  "id": "DA_ZekesHeraldAugment",
+  "category": "item",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ }
+]

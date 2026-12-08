@@ -1,0 +1,6631 @@
+[
+ {
+  "id": "DA_18_FOURcing",
+  "name": "四之力",
+  "desc": "獲得1名隨機4費英雄。該英雄每裝備1件道具，你的戰隊就會獲得100生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "FOURcing",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_18_WeightTheWorth",
+  "name": "衡量價值",
+  "desc": "首次將英雄升到3星後，接下來每回合都會獲得1個該英雄的複製體，持續到這場遊戲結束。再次將同一名英雄升到3星後，獲得額外複製體。獲得1件初級英雄複製裝置。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Weight The Worth",
+  "auto": {
+   "comp_style": "reroll",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_AimHigh",
+  "name": "志存高遠",
+  "desc": "前2次購買可解鎖的獨特5費英雄時，都會獲得1件該英雄的推薦道具。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Aim High",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_ArcanistCirclet",
+  "name": "奧術大師之環",
+  "desc": "獲得1枚奧術大師徽章、1滴女神之淚及1個斯溫。",
+  "trait_ids": [
+   "DA_Arcanist19"
+  ],
+  "traits": [
+   "奧術大師"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Arcanist Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_ArcanistCrown",
+  "name": "奧術大師之冠",
+  "desc": "獲得1枚奧術大師徽章、1副寶石手套及1個斯溫。",
+  "trait_ids": [
+   "DA_Arcanist19"
+  ],
+  "traits": [
+   "奧術大師"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Arcanist Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_ChoreographerCirclet",
+  "name": "編舞者之環",
+  "desc": "獲得1枚編舞者徽章、1條巨人腰帶及1個蓋倫。",
+  "trait_ids": [
+   "DA_Choreographer19"
+  ],
+  "traits": [
+   "編舞者"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Choreographer Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_ChoreographerCrown",
+  "name": "編舞者之冠",
+  "desc": "獲得1枚編舞者徽章、1頂適性神盔及1個星朵拉。",
+  "trait_ids": [
+   "DA_Choreographer19"
+  ],
+  "traits": [
+   "編舞者"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Choreographer Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_DemonVisionCirclet",
+  "name": "搖滾樂之環",
+  "desc": "獲得1枚搖滾樂徽章、1把巨型魔棒及1個斯溫。",
+  "trait_ids": [
+   "DA_DemonVision19"
+  ],
+  "traits": [
+   "搖滾樂"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Rock Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_DemonVisionCrown",
+  "name": "搖滾樂之冠",
+  "desc": "獲得1枚搖滾樂徽章、1副正義手套及1個卡蜜兒。",
+  "trait_ids": [
+   "DA_DemonVision19"
+  ],
+  "traits": [
+   "搖滾樂"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Rock Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_HeartsteelCirclet",
+  "name": "心鋼之聲之環",
+  "desc": "獲得1枚心鋼之聲徽章、1副格鬥手套及1個卡桑帝。",
+  "trait_ids": [
+   "DA_Heartsteel19"
+  ],
+  "traits": [
+   "心鋼之聲"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Heartsteel Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_HeartsteelCrown",
+  "name": "心鋼之聲之冠",
+  "desc": "獲得1枚心鋼之聲徽章、1個堅定之心及1個卡桑帝。",
+  "trait_ids": [
+   "DA_Heartsteel19"
+  ],
+  "traits": [
+   "心鋼之聲"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Heartsteel Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_HeartsteelPrismaticTour",
+  "name": "心鋼之聲稜鏡巡演",
+  "desc": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、1個幸運道具寶箱及7金錢。 啟動(7)心鋼之聲時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！",
+  "trait_ids": [
+   "DA_Heartsteel19"
+  ],
+  "traits": [
+   "心鋼之聲"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Heartsteel Prismatic Tour",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_HeartsteelPrismaticTourPlus",
+  "name": "心鋼之聲稜鏡巡演+",
+  "desc": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、3個組件及2金錢。 啟動(7)心鋼之聲時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！",
+  "trait_ids": [
+   "DA_Heartsteel19"
+  ],
+  "traits": [
+   "心鋼之聲"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Heartsteel Prismatic Tour+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_HitmakerCirclet",
+  "name": "金曲製造機之環",
+  "desc": "獲得1枚金曲製造機徽章、1把暴風之劍及1個姍娜。",
+  "trait_ids": [
+   "DA_Hitmaker19"
+  ],
+  "traits": [
+   "金曲製造機"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Hitmaker Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_HitmakerCrown",
+  "name": "金曲製造機之冠",
+  "desc": "獲得1枚金曲製造機徽章、1把無盡之刃及1個姍娜。",
+  "trait_ids": [
+   "DA_Hitmaker19"
+  ],
+  "traits": [
+   "金曲製造機"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Hitmaker Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_IllBeatsCirclet",
+  "name": "Illbeats之環",
+  "desc": "獲得1枚Illbeats徽章、1個女神之淚及1個達瑞文。",
+  "trait_ids": [
+   "DA_Illbeats19"
+  ],
+  "traits": [
+   "IllBeats"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Illbeats Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_IllBeatsCrown",
+  "name": "Illbeats之冠",
+  "desc": "獲得1枚Illbeats徽章、1把精進之矛及1個達瑞文。",
+  "trait_ids": [
+   "DA_Illbeats19"
+  ],
+  "traits": [
+   "IllBeats"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Illbeats Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_IonicSparkCirclet",
+  "name": "Ionic Spark之環",
+  "desc": "獲得1枚Ionic Spark徽章、1把巨型魔棒及1個布蕾爾。",
+  "trait_ids": [
+   "DA_IonicSpark19"
+  ],
+  "traits": [
+   "Ionic Spark"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Ionic Spark Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_IonicSparkCrown",
+  "name": "Ionic Spark之冠",
+  "desc": "獲得1枚Ionic Spark徽章、1件負極斗篷及1個伊莉絲。",
+  "trait_ids": [
+   "DA_IonicSpark19"
+  ],
+  "traits": [
+   "Ionic Spark"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Ionic Spark Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_IonicSparkPrismaticTour",
+  "name": "Ionic Spark稜鏡巡演",
+  "desc": "獲得離子星火稜鏡任務、3名離子星火英雄、1個幸運道具寶箱與7金錢。 啟動(7)離子星火時，持續10回合收集專輯簽名，然後部署(10)離子星火！",
+  "trait_ids": [
+   "DA_IonicSpark19"
+  ],
+  "traits": [
+   "Ionic Spark"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Ionic Spark Prismatic Tour",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_IonicSparkPrismaticTourPlus",
+  "name": "Ionic Spark稜鏡巡演+",
+  "desc": "獲得Ionic Spark稜鏡任務、3名Ionic Spark英雄、2個組件與10金錢。 啟用7 Ionic Spark時，持續10回合收集專輯簽名，然後部署10個Ionic Spark！",
+  "trait_ids": [
+   "DA_IonicSpark19"
+  ],
+  "traits": [
+   "Ionic Spark"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Ionic Spark Prismatic Tour+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_JazzCirclet",
+  "name": "爵士樂之環",
+  "desc": "獲得1枚爵士樂徽章、1把反曲弓及1個巴德。",
+  "trait_ids": [
+   "DA_Jazz19"
+  ],
+  "traits": [
+   "爵士樂"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Jazz Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_JazzCrown",
+  "name": "爵士樂之冠",
+  "desc": "獲得1枚爵士樂徽章、1副振奮盔甲及1個加里歐。",
+  "trait_ids": [
+   "DA_Jazz19"
+  ],
+  "traits": [
+   "爵士樂"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Jazz Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_KDACirclet",
+  "name": "K/DA之環",
+  "desc": "獲得1枚K/DA徽章、1把巨型魔棒及1個凱莎。",
+  "trait_ids": [
+   "DA_KDA19"
+  ],
+  "traits": [
+   "K/DA"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "K/DA Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_KDACrown",
+  "name": "K/DA之冠",
+  "desc": "獲得1枚K/DA徽章、1把巨型魔棒及1個妮可。",
+  "trait_ids": [
+   "DA_KDA19"
+  ],
+  "traits": [
+   "K/DA"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "K/DA Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_KDAPrismaticTour",
+  "name": "K/DA 稜鏡巡演",
+  "desc": "獲得K/DA稜鏡任務、3名K/DA英雄、2個小小複製裝置、1個初級英雄複製裝置及10金錢。 K/DA英雄總星等達到21！",
+  "trait_ids": [
+   "DA_KDA19"
+  ],
+  "traits": [
+   "K/DA"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "K/DA Prismatic Tour",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_KDAPrismaticTourPlus",
+  "name": "K/DA稜鏡巡演+",
+  "desc": "獲得K/DA稜鏡任務、3名K/DA英雄、1個小小複製裝置、1個初級英雄複製裝置及6次免費重抽。 K/DA英雄總星等達到21！",
+  "trait_ids": [
+   "DA_KDA19"
+  ],
+  "traits": [
+   "K/DA"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "K/DA Prismatic Tour+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_MosherCirclet",
+  "name": "殺戮者之環",
+  "desc": "獲得1枚殺戮者徽章、1件鎖子甲及1個布蕾爾。",
+  "trait_ids": [
+   "DA_Mosher19"
+  ],
+  "traits": [
+   "殺戮者"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Slayer Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_MosherCrown",
+  "name": "殺戮者之冠",
+  "desc": "獲得1枚殺戮者徽章、1個泰坦的決意及1個卡蜜兒。",
+  "trait_ids": [
+   "DA_Mosher19"
+  ],
+  "traits": [
+   "殺戮者"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Slayer Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_OceanSongCirclet",
+  "name": "海灘流行樂之環",
+  "desc": "獲得1枚海灘流行樂徽章、1副格鬥手套及1個星朵拉。",
+  "trait_ids": [
+   "DA_OceanSong19"
+  ],
+  "traits": [
+   "海灘流行樂"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Beach Pop Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_OceanSongCrown",
+  "name": "海灘流行樂之冠",
+  "desc": "獲得1枚海灘流行樂徽章、1個藍Buff及1個星朵拉。",
+  "trait_ids": [
+   "DA_OceanSong19"
+  ],
+  "traits": [
+   "海灘流行樂"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Beach Pop Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PentakillCirclet",
+  "name": "殺五社之環",
+  "desc": "獲得1枚殺五社徽章、1件負極斗篷及1個維爾戈。",
+  "trait_ids": [
+   "DA_Pentakill19"
+  ],
+  "traits": [
+   "殺五社"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Pentakill Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PentakillCrown",
+  "name": "殺五社之冠",
+  "desc": "獲得1枚殺五社徽章、1把反曲弓及1個吶兒。",
+  "trait_ids": [
+   "DA_Pentakill19"
+  ],
+  "traits": [
+   "殺五社"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Pentakill Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PentakillPrismaticTour",
+  "name": "殺五社稜鏡巡演",
+  "desc": "獲得殺五社稜鏡任務、3名殺五社英雄、1個幸運道具寶箱及7金錢。 啟動7殺五社特性時，讓光之使者取得多次擊殺並達到等級10！",
+  "trait_ids": [
+   "DA_Pentakill19"
+  ],
+  "traits": [
+   "殺五社"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Pentakill Prismatic Tour",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PentakillPrismaticTourPlus",
+  "name": "殺五社稜鏡巡演+",
+  "desc": "獲得殺五社稜鏡任務、3名殺五社英雄、2個組件及10金錢。 啟動7殺五社特性時，讓光之使者取得多次擊殺並達到等級10！",
+  "trait_ids": [
+   "DA_Pentakill19"
+  ],
+  "traits": [
+   "殺五社"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Pentakill Prismatic Tour+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PyramidScheme",
+  "name": "金字塔計畫",
+  "desc": "和尚未加入金字塔計畫的對手對戰，就從他身上偷取3金錢，並給予對手此增幅裝置的弱化版本。 回合開始：計畫中每多一個玩家就可獲得1金錢，如所有玩家都在計劃中則可獲得10金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Pyramid Scheme",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level2",
+  "name": "金字塔計畫，等級2",
+  "desc": "戰鬥開始：如果你的對手尚未加入金字塔計畫，就會從對手身上偷取2金錢，並給予對手此增幅裝置的弱化版本。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [],
+  "en_name": "Pyramid Scheme, Level 2",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level3",
+  "name": "金字塔計畫，等級3",
+  "desc": "戰鬥開始：如果對手尚未加入金字塔計畫，就從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [],
+  "en_name": "Pyramid Scheme, Level 3",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level4",
+  "name": "金字塔計畫，等級4",
+  "desc": "戰鬥開始：如果對手尚未加入金字塔計畫，就從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [],
+  "en_name": "Pyramid Scheme, Level 4",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level5",
+  "name": "金字塔計畫，等級5",
+  "desc": "戰鬥開始：如果對手尚未加入金字塔計畫，就從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [],
+  "en_name": "Pyramid Scheme, Level 5",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level6",
+  "name": "金字塔計畫，等級6",
+  "desc": "戰鬥開始：如果對手尚未加入金字塔計畫，就從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [],
+  "en_name": "Pyramid Scheme, Level 6",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level7",
+  "name": "金字塔計畫，等級7",
+  "desc": "戰鬥開始：如果對手尚未加入金字塔計畫，就從對手身上偷取[GoldStolen]金錢，並給予對手此增幅裝置的弱化版本。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [],
+  "en_name": "Pyramid Scheme, Level 7",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_PyramidScheme_Level8",
+  "name": "金字塔計畫，等級8",
+  "desc": "戰鬥開始：如果對手尚未加入金字塔計畫，就從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [],
+  "en_name": "Pyramid Scheme, Level 8",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_RareCollection",
+  "name": "稀有收藏",
+  "desc": "每部署一名不同的可解鎖英雄，我方隊伍獲得40生命及3%攻速。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Rare Collection",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_RenegadeCirclet",
+  "name": "叛徒之環",
+  "desc": "獲得1枚叛徒徽章、1副格鬥手套及1個2星姬亞娜。",
+  "trait_ids": [
+   "DA_Renegade19"
+  ],
+  "traits": [
+   "叛徒"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Renegade Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_RenegadeCrown",
+  "name": "叛徒之冠",
+  "desc": "獲得1枚叛徒徽章、1副正義手套及1個姬亞娜。",
+  "trait_ids": [
+   "DA_Renegade19"
+  ],
+  "traits": [
+   "叛徒"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Renegade Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_SwiftstrikerCirclet",
+  "name": "迅捷先鋒之環",
+  "desc": "獲得1枚迅捷先鋒徽章、1把反曲弓及1個巴德。",
+  "trait_ids": [
+   "DA_Swiftstriker19"
+  ],
+  "traits": [
+   "迅捷先鋒"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Swiftstriker Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_SwiftstrikerCrown",
+  "name": "迅捷先鋒之冠",
+  "desc": "獲得1枚迅捷先鋒徽章、1頂死亡之帽及1個巴德。",
+  "trait_ids": [
+   "DA_Swiftstriker19"
+  ],
+  "traits": [
+   "迅捷先鋒"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Swiftstriker Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_TrueDamageCirclet",
+  "name": "True Damage之環",
+  "desc": "獲得1枚True Damage徽章、1條巨人腰帶及1個艾克。",
+  "trait_ids": [
+   "DA_TrueDamage19"
+  ],
+  "traits": [
+   "True Damage"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "True Damage Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_TrueDamageCrown",
+  "name": "True Damage之冠",
+  "desc": "獲得1枚True Damage徽章、1把無盡之刃及1個姍娜。",
+  "trait_ids": [
+   "DA_TrueDamage19"
+  ],
+  "traits": [
+   "True Damage"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "True Damage Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_TrueDamagePrismaticTour",
+  "name": "True Damage稜鏡巡演",
+  "desc": "獲得True Damage稜鏡任務、3名True Damage英雄、3個組件和2金錢。 在5名True Damage成員位於隊伍中時，達成正確的勝負順序！",
+  "trait_ids": [
+   "DA_TrueDamage19"
+  ],
+  "traits": [
+   "True Damage"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "True Damage Prismatic Tour",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_VirtuososCirclet",
+  "name": "古典樂之環",
+  "desc": "獲得1枚經典徽章、1滴女神之淚及1個2星睿娜妲。",
+  "trait_ids": [
+   "DA_Virtuosos19"
+  ],
+  "traits": [
+   "古典樂"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Classical Circlet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_VirtuososCrown",
+  "name": "古典樂之冠",
+  "desc": "獲得1枚古典樂徽章、1個石像鬼磐核及1個納瑟斯。",
+  "trait_ids": [
+   "DA_Virtuosos19"
+  ],
+  "traits": [
+   "古典樂"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Classical Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_AdvancedLoan",
+  "name": "進階貸款",
+  "desc": "獲得24金錢。我方下一件增幅裝置降低一級。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Advanced Loan",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_AdvancedLoanPlus",
+  "name": "進階貸款+",
+  "desc": "獲得33金錢。我方下一件增幅裝置降低一級。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Advanced Loan+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_AllThatShimmers",
+  "name": "鱗光四射",
+  "desc": "選擇1件能產生金錢的神器。獲得1台磁性卸除器。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "All That Shimmers",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_AllThatShimmers+",
+  "name": "鱗光四射+",
+  "desc": "選擇一件能產生金錢的神器。獲得一台磁性卸除器與4金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "All That Shimmers+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Annie19_HeroAugment",
+  "name": "泰貝爾！我看不到舞台",
+  "desc": "獲得1個安妮並解鎖泰貝爾。我方最強大的安妮變成魔攻法師，在戰鬥開始時跳到我方最強大的泰貝爾身上。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Tibbers! I Can't See the Stage",
+  "auto": {
+   "comp_style": "any",
+   "units": [
+    "DA_Annie19"
+   ]
+  }
+ },
+ {
+  "id": "DA_ArcaneViktory",
+  "name": "奧術：維克特必勝",
+  "desc": "戰鬥開始8秒後，暈眩敵方隊伍1.5秒。戰鬥開始18秒後重複一次。 2024《聯盟戰棋》澳門公開賽",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Arcane Viktor-y",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ArmedAndGenerous",
+  "name": "全副武裝慷慨大方",
+  "desc": "獲得1把海克斯科技槍刃。你的槍刃對友軍的治療效果現在會以75%的效果額外作用於第二個目標。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Armed and Generous",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ArmorStand",
+  "name": "護甲立架",
+  "desc": "獲得1個裝備竊賊手套的訓練假人。它總是會隨機出坦型道具。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Armor Stand",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Ascension",
+  "name": "飛昇",
+  "desc": "戰鬥開始12秒後，我方單位獲得35%傷害增幅。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Ascension",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Augment19_Heartsteel_BigSolo",
+  "name": "單打獨鬥",
+  "desc": "我方心鋼之聲本命英雄額外獲得150%所有已啟用的心鋼之聲加成。獲得1個賽特、1個慨影及1個伊澤瑞爾。",
+  "trait_ids": [
+   "DA_Heartsteel19"
+  ],
+  "traits": [
+   "心鋼之聲"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Big Solo",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Augment19_Heartsteel_SmallSquad",
+  "name": "小分隊",
+  "desc": "部署3名以下心鋼之聲英雄時，其加成會提升125%。獲得1個賽特及1個伊澤瑞爾。",
+  "trait_ids": [
+   "DA_Heartsteel19"
+  ],
+  "traits": [
+   "心鋼之聲"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Small Squad",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Augment19_Manager_ManagementTrack",
+  "name": "管理進度",
+  "desc": "獲得1枚經紀人徽章及1個雷歐娜。英雄透過經紀人獲得加成時，有50%機率獲得1金錢。 透過經紀人特性獲得35金錢後，獲得1個蒙多醫生和1件好戰者鎧甲。",
+  "trait_ids": [
+   "DA_Manager19"
+  ],
+  "traits": [
+   "經紀人"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Management Track",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Augment19_Manager_ManagementTrackPlus",
+  "name": "管理進度+",
+  "desc": "獲得1枚經紀人徽章及1個雷歐娜。當英雄從經紀人獲得加成時，有50%機率獲得1金錢。 從經紀人特性取得25金錢後，獲得1個蒙多醫生和1件好戰者鎧甲。",
+  "trait_ids": [
+   "DA_Manager19"
+  ],
+  "traits": [
+   "經紀人"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Management Track+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Augment19_Manager_StakeholderMeeting",
+  "name": "相關人員管理",
+  "desc": "獲得2個額外的經紀人棋格。放置在經紀人棋格上的經紀人會獲得1.1最大生命，並額外獲得1.5棋格加成。4回合後，獲得1個雷歐娜和2個不世之才英雄。",
+  "trait_ids": [
+   "DA_Manager19"
+  ],
+  "traits": [
+   "經紀人"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Stakeholder Management",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Augment19_Manager_StakeholderMeetingLate",
+  "name": "相關人員管理+",
+  "desc": "獲得2個額外的經紀人棋格。放置在經紀人棋格上的經紀人會獲得1.1最大生命，並額外獲得1.5棋格加成。獲得1個雷歐娜及2個不世之才英雄。",
+  "trait_ids": [
+   "DA_Manager19"
+  ],
+  "traits": [
+   "經紀人"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Stakeholder Management+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_AugmentedPower",
+  "name": "增幅之力",
+  "desc": "我方下一件增幅裝置提高一級。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Augmented Power",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BacklineBlueprint",
+  "name": "後排藍圖",
+  "desc": "獲得1個3費非坦克英雄，以及1枚對應其職業的徽章。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Backline Blueprint",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BackupBows",
+  "name": "備用弓箭",
+  "desc": "獲得1把反曲弓。英雄普攻1000次後，再獲得2個。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Backup Bows",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BandOfThieves",
+  "name": "神偷軍團",
+  "desc": "獲得1副竊賊手套。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Band of Thieves",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BandOfThievesII",
+  "name": "神偷軍團II",
+  "desc": "獲得2副竊賊手套。5場玩家戰鬥後，再獲得1副。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Band of Thieves II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BandOfThievesIIPlus",
+  "name": "神偷軍團II+",
+  "desc": "獲得2副竊賊手套。5場玩家戰鬥後，再獲得1副。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Band of Thieves II+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BandOfThievesIIPlusPlus",
+  "name": "神偷軍團II++",
+  "desc": "獲得2副竊賊手套。3場玩家戰鬥後，再獲得1副。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Band of Thieves II++",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BaronsLair",
+  "name": "巴龍巢穴",
+  "desc": "獲得1件隨機坦克道具。戰鬥開始8秒後，我方隊伍每秒增加4%額外物攻和魔攻，持續到戰鬥結束。 2025《聯盟戰棋》巴黎公開賽",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Baron's Lair",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BattleOfTheBands",
+  "name": "樂團爭霸",
+  "desc": "如果你有2個或更多啟動中的樂團，我方隊伍獲得 18%物攻和魔攻。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Battle of the Bands",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BeltOverflow",
+  "name": "腰帶多多",
+  "desc": "獲得4個巨人腰帶。你的巨人腰帶會賦予+85額外生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Belt Overflow",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BeltSmith1",
+  "name": "皮帶匠",
+  "desc": "獲得1件由巨人腰帶合成的隨機完整道具。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Beltsmith",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BeltSmith2",
+  "name": "皮帶匠II",
+  "desc": "立即獲得1件由巨人腰帶合成的隨機完整道具，且1回合後再獲得1件。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Beltsmith II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BigGrabBag",
+  "name": "大禮包",
+  "desc": "獲得3個隨機組件、2金錢及1台重鑄器。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Big Grab Bag",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BirthdayPresent",
+  "name": "生日禮物",
+  "desc": "每次升級時，獲得1名2星英雄與1金錢。英雄的費用層級等同你的等級減4 (最高：5費)。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Birthday Present",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BirthdayReunion",
+  "name": "生日團聚",
+  "desc": "隨機獲得1名2星2費英雄。等級6時，隨機獲得1個道具組件。等級9時，隨機獲得一名2星5費英雄。 2024《聯盟戰棋：彩墨書話》Tactician's Crown",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Birthday Reunion",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BodyguardTraining",
+  "name": "保鑣訓練",
+  "desc": "友軍獲得15雙防，每有一個玩家等級，可再增加2。 2022《新發明 & 酷玩意》冠軍賽",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Bodyguard Training",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BonusGift",
+  "name": "額外禮物",
+  "desc": "開啟戰利品晶球時，有0.35機率獲得1顆灰色戰利品晶球。獲得1顆灰色戰利品晶球。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Bonus Gifts",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BonusGiftPlus",
+  "name": "額外禮物+",
+  "desc": "開啟戰利品晶球時，有0.35機率獲得1顆灰色戰利品晶球。獲得2顆灰色戰利品晶球。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Bonus Gifts+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BoosterBox",
+  "name": "強化箱",
+  "desc": "現在及下2個階段開始時，獲得多位英雄。(保證至少獲得1名全像造型英雄！)",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Booster Box",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BoosterPack",
+  "name": "強化包",
+  "desc": "獲得總計12費的隨機英雄。(保證獲得至少1個3費！)",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Booster Pack",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BoosterPackPlus",
+  "name": "強化包+",
+  "desc": "獲得總計18金錢的隨機英雄。(保證獲得至少1個4費！)",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Booster Pack+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BoosterPackPlusPlus",
+  "name": "強化包++",
+  "desc": "獲得總計26費的隨機英雄。(保證獲得至少1個5費！)",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Booster Pack++",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BoxingLessons",
+  "name": "拳擊訓練",
+  "desc": "戰鬥開始時，前排每有一名友軍，我方隊伍增加30生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Boxing Lessons",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BranchingOut",
+  "name": "斜槓英雄",
+  "desc": "獲得1枚隨機徽章。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Branching Out",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BranchingOutPlus",
+  "name": "斜槓英雄+",
+  "desc": "獲得1枚隨機徽章及1台重鑄器。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Branching Out+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BronzeForLifeI",
+  "name": "銅級之命",
+  "desc": "每啟動1項銅級特性，我方隊伍獲得2.5%傷害增幅。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Bronze For Life",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BronzeForLifeII",
+  "name": "銅級之命II",
+  "desc": "每啟動1項銅級特性，我方隊伍獲得2.5%傷害增幅與2.5雙防。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Bronze For Life II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BuildABud",
+  "name": "開局新手包",
+  "desc": "隨機獲得一名3星1費英雄。獲得9金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Build A Bud",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BundleOShrooms",
+  "name": "蘑菇大禮包II",
+  "desc": "獲得11朵蘑菇，每朵蘑菇提供1次重抽、2經驗值，或3聯盟棋手生命。 蘑菇有小機率變成超大蘑菇，給予雙倍戰利品",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Bundle o' Shrooms II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_BuriedTreasuresIII",
+  "name": "地底寶藏III",
+  "desc": "現在及接下來6個回合開始時，各獲得1個隨機道具組件。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Buried Treasures III",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CalculatedLoss",
+  "name": "這次戰敗也在計算之中",
+  "desc": "在你的戰鬥落敗後，獲得2金錢與一次免費的商店刷新。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Calculated Loss",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CallToChaos",
+  "name": "混沌召喚",
+  "desc": "獲得1個強大的隨機獎勵。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Call To Chaos",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CalledShot",
+  "name": "打擊宣言",
+  "desc": "將連勝數設為+4。獲得4金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Called Shot",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CapitalGainsI",
+  "name": "資本利得",
+  "desc": "儲存相當於你所獲利息的金錢。3-3階段時，獲得所存金錢100%的金錢。立即獲得1金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Capital Gains",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CapitalGainsII",
+  "name": "資本利得II",
+  "desc": "儲存相當於你所獲利息的金錢。3-3階段時，獲得所存金錢125%的金錢。立即獲得3金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Capital Gains II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CaretakersAlly",
+  "name": "守望者之友",
+  "desc": "立即獲得1名隨機2費英雄。每次升級時，都會獲得同一名英雄。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Caretaker's Ally",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CaretakersFavor",
+  "name": "守望者眷顧",
+  "desc": "達到等級5、6、7和8時，各獲得1個組件鐵砧。 組件鐵砧提供4種選擇。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Caretaker's Favor",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CarveAPath",
+  "name": "殺出血路",
+  "desc": "獲得1把暴風之劍。我方英雄造成65000物理傷害後，再獲得2把。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Carve a Path",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CasterApprentice",
+  "name": "法師弟子",
+  "desc": "獲得1滴女神之淚。3場玩家戰鬥後，獲得1把巨型魔棒。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Caster Apprentice",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CelestialBlessingI",
+  "name": "天賜聖典",
+  "desc": "我方隊伍獲得12%全能吸血。溢補的治療量將轉變為護盾，護盾量上限為200生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Celestial Blessing",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CelestialBlessingII",
+  "name": "天賜聖典II",
+  "desc": "我方隊伍獲得18%全能吸血。溢補的治療量將轉變為護盾，護盾量上限為400生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Celestial Blessing II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CelestialBlessingIII",
+  "name": "天賜聖典III",
+  "desc": "我方隊伍獲得25%全能吸血。溢補的治療量將轉變為護盾，護盾量上限為1000生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Celestial Blessing III",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ChaliceOfPowerAugment",
+  "name": "力量聖杯",
+  "desc": "獲得1個力量聖杯，此道具會賦予裝備者和同一排2格內的友軍25%魔攻和魔力回復1。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Chalice of Power",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ChallengersGrace",
+  "name": "挑戰者恩惠",
+  "desc": "戰鬥開始時，友軍獲得1.3攻速，持續4秒。參與擊殺時，友軍衝向下一個目標並再次獲得此增益效果。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Challenger's Grace",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ChampDelivery",
+  "name": "英雄外送",
+  "desc": "獲得3名2費英雄。6回合後，再獲得3個。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Champ Delivery",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ChampDeliveryPlus",
+  "name": "英雄外送+",
+  "desc": "獲得3位3費英雄。6回合後，再獲得3個。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Champ Delivery+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ChampDeliveryPlusPlus",
+  "name": "英雄外送++",
+  "desc": "獲得3名4費英雄。6回合後，再獲得3個。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Champ Delivery++",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ChampionAirdrop",
+  "name": "英雄空投",
+  "desc": "立即獲得3名2費英雄，5回合後再獲得3名。每次空投後，回合延遲和英雄數量增加1。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Champion Airdrop",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CheatCode",
+  "name": "作弊密碼",
+  "desc": "現在及每個階段開始時，都會獲得一組新的作弊碼。第一次完全依照順序完成動作時，獲得獎勵。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Cheat Code",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CheatCodeGold",
+  "name": "作弊密碼II",
+  "desc": "現在及每個階段開始時，都會獲得一組新的作弊碼。第一次依照指定順序完成完全相同的動作時，即可獲得獎勵。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Cheat Code II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CheatCodePrismatic",
+  "name": "作弊密碼 III",
+  "desc": "現在及每個階段開始時，都會獲得一組新的作弊碼。第一次完全依照順序完成動作時，獲得獎勵。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Cheat Code III",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Choreographer19_DanceParty",
+  "name": "舞蹈派對",
+  "desc": "當你贏得戰鬥時，每位存活的英雄都有5%機率掉落1金錢。每有一名編舞者在場，機率就會提升15%。獲得2名編舞者。",
+  "trait_ids": [
+   "DA_Choreographer19"
+  ],
+  "traits": [
+   "編舞者"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Dance Party",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Classical19_CombatAugment",
+  "name": "劇場傳奇",
+  "desc": "每次戰鬥中，前3名陣亡的友軍會變成雕像。雕像死亡時，會迷倒相鄰敵軍，持續4秒。獲得1個卡特蓮娜及1個睿娜妲．格萊斯克。",
+  "trait_ids": [
+   "DA_Virtuosos19"
+  ],
+  "traits": [
+   "古典樂"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Immortalized in Theater",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ClearMind",
+  "name": "思緒清晰",
+  "desc": "玩家戰鬥結束時，若我方備戰區沒有任何英雄，則獲得3經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Clear Mind",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ClockworkAccelerator",
+  "name": "發條加速器",
+  "desc": "我方隊伍在戰鬥中每3秒增加1.12攻速。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Clockwork Accelerator",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Cloning",
+  "name": "複製",
+  "desc": "每場玩家戰鬥後，獲得盤面上隨機一名英雄的複製體。 若你擁有的不重複英雄少於3名，可以改為獲得金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Cloning",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ClutteredMind",
+  "name": "思緒雜亂",
+  "desc": "獲得4位1費英雄。在玩家戰鬥結束時，若我方備戰區已經全滿，則獲得3經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Cluttered Mind",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CognitiveOverload",
+  "name": "認知超載",
+  "desc": "獲得7金錢、1個2星1費英雄、1個2費英雄、2個3費英雄、1經驗值，以及1次商店重抽機會。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Cognitive Overload",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CognitiveTax",
+  "name": "智商稅",
+  "desc": "獲得8金錢和1經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Cognitive Tax",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CognitiveTaxPlus",
+  "name": "智商稅+",
+  "desc": "獲得12金錢和3經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Cognitive Tax+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ComebackStory",
+  "name": "逆轉佳話",
+  "desc": "玩家每失去1點生命，我方隊伍獲得4生命及0.4%攻速。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Comeback Story",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CommerceCore",
+  "name": "貿易核心",
+  "desc": "立即獲得16次免費商店重抽，且每回合再獲得3次，持續到遊戲結束。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Commerce Core",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ComponentBuffet",
+  "name": "組件自助餐",
+  "desc": "獲得組件時，改為獲得組件鐵砧。獲得1個隨機組件。此鐵砧提供4個選擇。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [],
+  "en_name": "Component Buffet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ComponentQuest",
+  "name": "組件任務",
+  "desc": "獲得1個隨機組件和1金錢。接下來7場玩家戰鬥勝場，每場獲得1個不同的隨機組件。最後再獲得1金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Component Quest",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ConstructACompanion",
+  "name": "打造夥伴",
+  "desc": "我方購買的下一位1費英雄為3星。獲得2金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Construct a Companion",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CookingPot",
+  "name": "烹飪鍋",
+  "desc": "每回合開始時，所有裝備平底鍋或鍋鏟道具的友軍，會賦予最靠近的英雄70永久生命。獲得1個平底鍋。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Cooking Pot",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Corrosion",
+  "name": "腐蝕",
+  "desc": "前兩排敵軍每2秒失去3雙防。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Corrosion",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CraftedCrafting",
+  "name": "精心製作",
+  "desc": "每合成一件完整道具，獲得2次重抽機會。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Crafted Crafting",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CritQuintessence",
+  "name": "暴擊符文",
+  "desc": "獲得8金錢。我方隊伍增加1%暴擊率。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Crit Rune",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CryMeARiver",
+  "name": "淚如泉湧",
+  "desc": "獲得1滴女神之淚。我方隊伍獲得1魔力回復。戰鬥開始12秒後，提升至3。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Cry Me A River",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CursedCrown",
+  "name": "詛咒之冠",
+  "desc": "最大隊伍規模+2，但輸掉玩家戰鬥時受到雙倍玩家傷害。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Cursed Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CyberneticImplants_Gold",
+  "name": "模控機械移植",
+  "desc": "我方英雄只要裝備道具，便獲得100生命與15%物攻。獲得1把暴風之劍。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Cybernetic Implants",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_CyberneticUplink_Gold",
+  "name": "模控機械上鏈",
+  "desc": "裝備道具的我方英雄增加100生命，並獲得2魔力回復。獲得1滴女神之淚。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Cybernetic Uplink",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_DangerousDuet",
+  "name": "奇異二重唱",
+  "desc": "戰鬥開始時，成對孤立的友軍獲得[IncomingDamage]續戰力和[DamageAmp]傷害增幅。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Strange Duet",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_DangerousDuetII",
+  "name": "奇異二重唱II",
+  "desc": "戰鬥開始時，成對孤立的友軍獲得[IncomingDamage]續戰力和[DamageAmp]傷害增幅。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Strange Duet II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_DangerousDuetIII",
+  "name": "奇異二重唱III",
+  "desc": "戰鬥開始時，成對孤立的友軍獲得[IncomingDamage]續戰力和[DamageAmp]傷害增幅。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Strange Duet III",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_DeadlierBlades",
+  "name": "更致命之刃",
+  "desc": "獲得1把死神之刃。裝備死神之刃的單位參與擊殺時，永久獲得1%物攻。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Deadlier Blades",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_DeadlierCaps",
+  "name": "致死之帽",
+  "desc": "獲得1頂死亡之帽。裝備死亡之帽的單位參與擊殺時，賦予1魔力回復並永久獲得1%魔攻。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Deadlier Caps",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_DemonVision19_Deathbringer",
+  "name": "冥使威壓",
+  "desc": "搖滾樂英雄或煉獄偶像每參與擊殺2次，永久獲得15生命和2%物攻與魔攻。獲得1個法洛士、1個歐拉夫及1個卡蜜兒。",
+  "trait_ids": [
+   "DA_DemonVision19"
+  ],
+  "traits": [
+   "搖滾樂"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Deathbringer",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_DemonVision19_RockAllNite",
+  "name": "徹夜搖滾",
+  "desc": "搖滾樂英雄增加10%物攻和魔攻。煉獄偶像每存活2秒，再增加1%。獲得1個法洛士、1個歐拉夫及1個卡蜜兒。",
+  "trait_ids": [
+   "DA_DemonVision19"
+  ],
+  "traits": [
+   "搖滾樂"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Rock All Nite",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_DoubleTrouble",
+  "name": "雙胞胎",
+  "desc": "部署正好2名相同英雄時，兩者都獲得30%物攻和魔攻，以及30雙防。將其升至3星時，獲得1名2星的複製體。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Double Trouble",
+  "auto": {
+   "comp_style": "reroll",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Dummify",
+  "name": "鈍化",
+  "desc": "失去我方盤面和備戰區中所有英雄。獲得1個訓練假人，生命為所有英雄生命總和的60%。假人在每個階段都會獲得1150生命。獲得1名隨機非坦克的2星2費英雄。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Dummify",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_DuoQueue",
+  "name": "雙排",
+  "desc": "獲得2個隨機5費英雄及2個相同的隨機組件。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Duo Queue",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_DuplicatorDeal",
+  "name": "複製裝置交易",
+  "desc": "獲得3件英雄複製器。你無法再將英雄升到三星。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Duplicator Deal",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_EarlyLearnings",
+  "name": "早期教育",
+  "desc": "我方隊伍獲得3%物攻與魔攻。此數值在每有一場玩家戰鬥後提升1%。1費英雄獲得雙倍效果。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Early Learnings",
+  "auto": {
+   "comp_style": "reroll",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ElectrochargeI",
+  "name": "電光反擊",
+  "desc": "每次一名友軍受到4次普攻，會對鄰近敵軍造成25-25(依當前階段而定)魔法傷害(1秒冷卻)。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Electrocharge",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ElectrochargeII",
+  "name": "電光反擊II",
+  "desc": "每次一名友軍受到4次攻擊，會對鄰近敵軍造成55-55(依當前階段而定)魔法傷害(1秒冷卻)。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Electrocharge II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Elise19_HeroAugment",
+  "name": "咬痕",
+  "desc": "獲得1個伊莉絲。我方最強大的伊莉絲變成魔攻刺客，她的撕咬攻擊擊殺殘血敵軍後即可再次使用。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Bite Marks",
+  "auto": {
+   "comp_style": "any",
+   "units": [
+    "DA_Elise19"
+   ]
+  }
+ },
+ {
+  "id": "DA_EpicRolldown",
+  "name": "史詩重抽",
+  "desc": "升至等級8時，獲得20次商店重抽。 2023《符文大地重鑄新生》冠軍賽",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Epic Rolldown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Epoch",
+  "name": "紀元",
+  "desc": "現在以及每個階段開始時，獲得4經驗值與2次免費重抽。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Epoch",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_EpochPlus",
+  "name": "紀元+",
+  "desc": "現在以及每個階段開始時獲得8經驗值與2次免費重抽機會。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Epoch+",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ExclusiveCustomization",
+  "name": "量身訂做",
+  "desc": "獲得1個幸運道具寶箱、1台磁性卸除器與7金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Exclusive Customization",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ExpectedUnexpectedness",
+  "name": "預料中的意外",
+  "desc": "現在及下2個階段開始時，擲骰3次。根據總數獲得不同獎勵。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Expected Unexpectedness",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Expedition",
+  "name": "遠征",
+  "desc": "每回合開始時，失去位於備戰區最右一格的英雄。以此方式失去總計33金錢的英雄後，獲得一項強力獎勵。立刻獲得1個3費英雄。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Expedition",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ExplosiveGrowth",
+  "name": "爆炸性成長",
+  "desc": "現在及接下來3個回合開始時，各獲得7經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Explosive Growth",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ExplosiveGrowthPlus",
+  "name": "爆炸性成長+",
+  "desc": "現在及接下來3個回合開始時，各獲得9經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Explosive Growth+",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ExtraBuckles",
+  "name": "額外扣環",
+  "desc": "獲得1條巨人腰帶。我方英雄受到75000傷害後，再獲得2條。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Extra Buckles",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_FeelingLucky",
+  "name": "鴻運當頭",
+  "desc": "獲得12金錢，接著擲金幣。正面的話，再獲得4金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Feeling Lucky",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_FighterApprentice",
+  "name": "鬥士弟子",
+  "desc": "獲得格鬥手套。3場玩家戰鬥後，獲得1件鎖子甲。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Fighter Apprentice",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_FighterFlight",
+  "name": "或戰或跑",
+  "desc": "我方鬥士和刺客移動速度加快，並獲得10%攻速。生命低於50%時，這些加成會加倍。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Fighter Flight",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_FighterFlightII",
+  "name": "或戰或跑II",
+  "desc": "我方鬥士和刺客移動速度加快，並獲得18%攻速。生命低於50%時，這些加成會加倍。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Fighter Flight II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_FindYourCenter",
+  "name": "中堅自強",
+  "desc": "在前排中央開始戰鬥的我方英雄獲得15%傷害增幅和1.25最大生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Find Your Center",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Flexible",
+  "name": "靈活變通",
+  "desc": "獲得1枚隨機徽章。每個階段開始時，隨機獲得1枚徽章。我方隊伍每持有1枚徽章，增加18生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Flexible",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_FlowingTears",
+  "name": "淚光閃閃",
+  "desc": "獲得1滴女神之淚。我方英雄消耗7000魔力後，再獲得2滴。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Flowing Tears",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_FocusedFire",
+  "name": "集中火力",
+  "desc": "我方隊伍增加10%物攻，每過5秒再增加4%。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Focused Fire",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ForgeAFriend",
+  "name": "鑄造朋友",
+  "desc": "我方購買的下一位1費英雄為3星。獲得5金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Forge A Friend",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ForgedInStrength",
+  "name": "力量鍛造",
+  "desc": "獲得1件隨機神器。生命低於35時，額外獲得1件隨機神器、1件隨機完整道具與3個隨機組件。 2023「音樂大亂鬥」冠軍賽",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Forged In Strength",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_FourFourTime",
+  "name": "4/4拍",
+  "desc": "獲得4金錢、4玩家生命和4次重抽機會，並在4回合後隨機獲得1名4費英雄。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "4/4 Time",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_FrontlineFoundation",
+  "name": "前線基礎",
+  "desc": "獲得1個2星1費坦克英雄，以及1枚對應其職業的徽章。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Frontline Foundation",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_FutureFocused",
+  "name": "著眼未來",
+  "desc": "失去20棋手生命，經過5個玩家戰鬥回合後，獲得3名4費英雄和5金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Future Focused",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GainGold",
+  "name": "獲得21金錢",
+  "desc": "獲得21金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Gain 21 Gold",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GiantAndMighty",
+  "name": "巨大強悍",
+  "desc": "我方隊伍體型變大，增加225生命與1.1最大生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Giant and Mighty",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GildedSteel",
+  "name": "不破金鋼",
+  "desc": "獲得2個5費英雄。部署至少一個5費英雄後，我方1至4費英雄增加8%續戰力。 2025《K.O.競技場》Tactician's Crown",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Gilded Steel",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GlassCannon_Gold",
+  "name": "玻璃大砲II",
+  "desc": "戰鬥開始時，後排友軍以80%生命開場，但獲得25%傷害增幅。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Glass Cannon II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GlassCannon_Silver",
+  "name": "玻璃大砲",
+  "desc": "戰鬥開始時，後排友軍以80%生命開場，但獲得16%傷害增幅。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Glass Cannon",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Glitterbomb19_RerollExe",
+  "name": "reroll.exe",
+  "desc": "包括此階段在內的所有階段開始時，獲得2次免費重抽，且每有250點超流行熱潮，額外加1次。獲得1個2星希格斯。",
+  "trait_ids": [
+   "DA_GlitterBomb19"
+  ],
+  "traits": [
+   "超流行"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "reroll.exe",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GoingLong",
+  "name": "長久之計",
+  "desc": "你不再獲得利息。立即獲得10金錢。每場玩家戰鬥後獲得4經驗值。 利息是指每存10金錢可獲得的額外金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Going Long",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GoldDestiny",
+  "name": "金色命運",
+  "desc": "獲得1件隨機金級增幅裝置與3金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Gold Destiny",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GoldDestinyPlus",
+  "name": "金色命運+",
+  "desc": "獲得1件隨機金級增幅裝置與5金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Gold Destiny+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GoldenEgg",
+  "name": "黃金蛋",
+  "desc": "獲得一顆黃金蛋，11回合後孵化出大量戰利品。贏得玩家戰鬥可使孵化速度加快1回合。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "The Golden Egg",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GoldenGamble",
+  "name": "黃金豪賭",
+  "desc": "獲得2金錢並擲硬幣。若為正面，獲得1個聖光幸運道具寶箱。若為反面，獲得2個完整道具鐵砧。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Golden Gamble",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GoldenGamblePlus",
+  "name": "黃金豪賭+",
+  "desc": "獲得3金錢並擲硬幣。若為正面，獲得1個聖光幸運道具寶箱。若為反面，獲得2個完整道具鐵砧。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Golden Gamble+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GoldenGamblePlusPlus",
+  "name": "黃金豪賭++",
+  "desc": "獲得6金錢並擲硬幣。若為正面，獲得1個聖光幸運道具寶箱。若為反面，獲得2個完整道具鐵砧。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Golden Gamble++",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GoodFOURtune",
+  "name": "「四四」如意",
+  "desc": "開啟一輪有2星4費英雄的商店。只能購買1個英雄。獲得16金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Good FOURtune",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GoodForSomethingI",
+  "name": "死得有價值",
+  "desc": "未持有道具的英雄死亡時，有45%機率掉落1金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Good For Something",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GroupHugI",
+  "name": "大家來抱抱",
+  "desc": "戰鬥開始：友軍會賦予其他相鄰友軍7雙防。此效果可累加。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Group Hug",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_GroupHugII",
+  "name": "大家來抱抱II",
+  "desc": "戰鬥開始：友軍會賦予其他相鄰友軍10雙防。此效果可累加。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Group Hug II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_HardBargain",
+  "name": "討價還價",
+  "desc": "你無法選擇聯合徵召獎勵。每次聯合徵召回合，獲得額外6玩家生命與8金錢。 未選擇聯合徵召獎勵時，獲得一位尚未被選取的英雄，以及該英雄攜帶的道具",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Hard Bargain",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_HealingOrbsI",
+  "name": "治癒靈球",
+  "desc": "敵軍陣亡後，1名鄰近友軍回復250生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Healing Orbs",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_HealingOrbsII",
+  "name": "治癒靈球II",
+  "desc": "敵軍陣亡後，1名鄰近友軍回復575生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Healing Orbs II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_HeartOfSteel",
+  "name": "心之抗防",
+  "desc": "獲得1個堅定之心。裝備者在戰鬥中每存活10秒，堅定之心獲得額外18永久最大生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Heart of Steel",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Heavenscale19_TheImmortalJourney",
+  "name": "無盡旅程",
+  "desc": "獲得1個剎雅、1把精進之矛及10金錢。",
+  "trait_ids": [
+   "DA_Heavenscale19"
+  ],
+  "traits": [
+   "古風"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "The Immortal Journey",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_HedgeFund",
+  "name": "避險基金",
+  "desc": "獲得22金錢。利息上限提升至10。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Hedge Fund",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_HeroicGrabBag",
+  "name": "英雄禮包",
+  "desc": "獲得2件初級英雄複製裝置。獲得6金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Heroic Grab Bag",
+  "auto": {
+   "comp_style": "reroll",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_HeroicGrabBagPlus",
+  "name": "英雄禮包+",
+  "desc": "獲得2件初級英雄複製裝置。獲得8金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Heroic Grab Bag+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_HeroicGrabBagPlusPlus",
+  "name": "英雄禮包++",
+  "desc": "獲得2件初級英雄複製裝置。獲得14金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Heroic Grab Bag++",
+  "auto": {
+   "comp_style": "reroll",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_HoldTheLine",
+  "name": "堅守前線",
+  "desc": "戰鬥開始時，我方前排每有1名友軍，後2排的友軍獲得11%魔攻和11%物攻。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Hold the Line",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Hustler",
+  "name": "私房錢",
+  "desc": "你不會獲得利息，但每個玩家戰鬥回合開始時獲得3金錢。立即獲得3金錢。 利息是指每存10金錢可獲得的額外金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Hustler",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_InfinityProtection",
+  "name": "無限守護",
+  "desc": "立即獲得5金錢。在3-7階段，獲得1個無盡之力。「無盡之力」會賦予同一排的友軍等同15%生命的護盾。 2023《怪物來襲！》冠軍賽",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Infinity Protection",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_InvestedPlus",
+  "name": "投資+",
+  "desc": "獲得26金錢。每回合開始時，超過50金錢後每有10金錢(最多採計至80金錢)，獲得1次商店重抽機會。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Invested+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_InvestedPlusPlus",
+  "name": "投資++",
+  "desc": "獲得45金錢。每回合開始時，超過50金錢後每有10金錢(最多採計至80金錢)，便獲得1次商店重抽機會。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Invested++",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_InvestmentStrategy",
+  "name": "投資策略II",
+  "desc": "每賺取1點利息，我方英雄永久獲得10最大生命。利息上限提升2。立即獲得6金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Investment Strategy II",
+  "auto": {
+   "comp_style": "reroll",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_InvestmentStrategyI",
+  "name": "投資策略",
+  "desc": "每賺取1點利息，我方英雄永久獲得8最大生命。立即獲得3金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Investment Strategy",
+  "auto": {
+   "comp_style": "reroll",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_IonicSpark19_ForeverBurningBrighter",
+  "name": "永遠熾亮燃燒",
+  "desc": "我方Ionic Spark英雄增加5%物攻和魔攻，粉絲每贈送50份禮物，該加成永久提升1%。獲得1個伊莉絲、1個尤娜拉及1個安妮。",
+  "trait_ids": [
+   "DA_IonicSpark19"
+  ],
+  "traits": [
+   "Ionic Spark"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Forever Burning Brighter",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_IonicSpark19_LightUpTheSky",
+  "name": "點亮星空",
+  "desc": "每3秒，生命值最高的3名敵軍會受到0.05最大生命的魔法傷害，場上每有一位Ionic Spark英雄，傷害增加0.01。獲得1個伊莉絲、1個尤娜拉及1個安妮。",
+  "trait_ids": [
+   "DA_IonicSpark19"
+  ],
+  "traits": [
+   "Ionic Spark"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Light up the Sky",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_IonicSpark19_OurHeartsAligned",
+  "name": "我們心心相印",
+  "desc": "每當Ionic Spark英雄總共消耗650魔力，他們會獲得一個0.1最大生命的護盾，持續6秒。獲得1個伊莉絲、1個尤娜拉及1個安妮。",
+  "trait_ids": [
+   "DA_IonicSpark19"
+  ],
+  "traits": [
+   "Ionic Spark"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Our Hearts Aligned",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_IronAssets",
+  "name": "鋼鐵素材",
+  "desc": "獲得1個組件鐵砧及3金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Iron Assets",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ItemGrabBag",
+  "name": "道具組合包",
+  "desc": "獲得1件隨機完整道具。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Item Grab Bag",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ItsMeBaby",
+  "name": "是我，寶貝",
+  "desc": "右下角獲得1個冠軍賽棋格。聚光燈下的英雄獲得15%傷害增幅和1.15攻速，且每參與擊殺5次，掉落1金錢。 2026「英雄棋譚」Tactician's Crown",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "It's Me, Baby",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Jazz19_DigOnThis",
+  "name": "全心享受",
+  "desc": "我方爵士樂英雄透過爵士樂特性獲得1.5額外生命和傷害增幅。獲得1個路西恩及1個加里歐。",
+  "trait_ids": [
+   "DA_Jazz19"
+  ],
+  "traits": [
+   "爵士樂"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Dig on This",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_JeweledLotus_I",
+  "name": "珠光蓮花",
+  "desc": "我方隊伍增加15%暴擊率並獲得精準。 精準：技能傷害可以暴擊。額外精準會賦予10%暴擊傷害。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Jeweled Lotus",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_JeweledLotus_II",
+  "name": "珠光蓮花II",
+  "desc": "我方隊伍增加25%暴擊率、10%暴擊傷害，並獲得精準。 精準：技能傷害可以暴擊。額外精準會賦予10%暴擊傷害。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Jeweled Lotus II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_KDA19_RunningWild",
+  "name": "猛禽走獸",
+  "desc": "戰鬥開始時，我方最強大且沒有3道具的2名K/DA英雄，會暫時獲得一個推薦道具及30生命。獲得1個妮可及1個莉莉亞。",
+  "trait_ids": [
+   "DA_KDA19"
+  ],
+  "traits": [
+   "K/DA"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Running Wild",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_KDA19_StarPower",
+  "name": "星光力量",
+  "desc": "當你將一名K/DA英雄升到2星時，獲得一名免費的K/DA英雄。獲得1個莉莉亞及1個妮可。",
+  "trait_ids": [
+   "DA_KDA19"
+  ],
+  "traits": [
+   "K/DA"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Star Power",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Kennen19_HeroAugment",
+  "name": "他是閃電使者",
+  "desc": "獲得1個凱能。我方最強大的凱能變成魔攻刺客，每次擊殺都會使其技能永久增加真實傷害。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "He's Electric",
+  "auto": {
+   "comp_style": "any",
+   "units": [
+    "DA_Kennen19"
+   ]
+  }
+ },
+ {
+  "id": "DA_KickStart",
+  "name": "加速開始",
+  "desc": "隨機獲得一名2星2費英雄和1金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Kick Start",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Kingslayer",
+  "name": "弒君之道",
+  "desc": "贏得玩家戰鬥後，獲得1金錢。若該玩家生命比你多，則改為獲得6金錢。獲得1金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Kingslayer",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_KnowYourEnemy",
+  "name": "知己知彼",
+  "desc": "可以得知下一場即將對戰的對手。我方隊伍獲得8%傷害增幅，若我方與對手啟動任何相同的特性，改為獲得15%傷害增幅。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [],
+  "en_name": "Know Your Enemy",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_KnowledgeDownload",
+  "name": "下載知識",
+  "desc": "獲得20經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Knowledge Download",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_LateGameScaling",
+  "name": "大器晚成",
+  "desc": "玩家戰鬥回合開始時，獲得2經驗值。我方5費英雄獲得1.12生命與1.12攻速。 2025「機動魔都」Tactician's Crown",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Late Game Scaling",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_LateGameSpecialist",
+  "name": "專打後期",
+  "desc": "達到9級時，獲得27金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Late Game Specialist",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_LatentForge",
+  "name": "潛在火爐",
+  "desc": "在8個玩家戰鬥回合後，獲得1個神器鐵砧。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Latent Forge",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_LegionOfThrees",
+  "name": "「三」之軍團",
+  "desc": "獲得1枚隨機徽章。我方3費英雄及所有裝備徽章的友軍獲得150生命及1.12攻速。 2021《最終審判》冠軍賽",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Legion Of Threes",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_LevelUp",
+  "name": "升級！",
+  "desc": "購買經驗值時，額外獲得2經驗值。立即獲得10經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Level Up!",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Lillia19_HeroAugment",
+  "name": "舞動炫步",
+  "desc": "獲得1個莉莉亞。我方最強大的的莉莉亞變成魔攻鬥士，在盤面上輕盈穿梭，並持續造成疊加的魔法傷害。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Dancin' n' Prancin'",
+  "auto": {
+   "comp_style": "any",
+   "units": [
+    "DA_Lillia19"
+   ]
+  }
+ },
+ {
+  "id": "DA_LivingForge",
+  "name": "活火爐",
+  "desc": "立即獲得1個神器鐵砧，且每打10場玩家戰鬥可獲得1個神器鐵砧。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Living Forge",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_LoadedDice",
+  "name": "灌鉛骰子",
+  "desc": "你的骰子和硬幣變得更幸運。 擲骰子，獲得等同於擲出點數的金錢。接著擲硬幣，若擲出正面，獲得1金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Loaded Dice",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_LuckyGloves",
+  "name": "好運手套",
+  "desc": "竊賊手套必定給予我方英雄理想的道具。獲得2副格鬥手套和4金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Lucky Gloves",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_LuckyGlovesPlus",
+  "name": "好運手套+",
+  "desc": "竊賊手套必定給予我方英雄理想的道具。立即獲得2副格鬥手套，4場玩家戰鬥後再獲得一副。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Lucky Gloves+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_LuxurySubscription",
+  "name": "訂購奢侈品",
+  "desc": "獲得1個組合包，內含1名5費英雄，1名2星1費英雄及5金錢。 接下來2個階段開始時，再次獲得組合包。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Luxury Subscription",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_MadScience",
+  "name": "瘋狂科學",
+  "desc": "每個友軍會隨機變大或變小。 巨大單位獲得1.12最大生命與20%物攻和魔攻。迷你單位獲得0.89續戰力與1.2攻速",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Mad Science",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_MagicRoll",
+  "name": "魔法擲骰",
+  "desc": "擲3顆骰子。根據總數獲得獎勵。 {Augment.Variant.MagicRoll.Reward}",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Magic Roll",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_MakeshiftArmorI",
+  "name": "臨時戰甲",
+  "desc": "未裝備道具的英雄增加30雙防。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Makeshift Armor",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_MakeshiftArmorII",
+  "name": "臨時戰甲II",
+  "desc": "未裝備道具的英雄增加50雙防。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Makeshift Armor II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_MaliciousMonetization",
+  "name": "惡性經營",
+  "desc": "獲得6金錢。接下來2個回合，敵方英雄死亡時會掉落2金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Malicious Monetization",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_MarksmanApprentice",
+  "name": "射手弟子",
+  "desc": "獲得1把反曲弓。3場玩家戰鬥後，獲得1把暴風之劍。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Marksman Apprentice",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_MaxBuild",
+  "name": "頂裝",
+  "desc": "獲得10次免費商店重抽機會。升至等級9時，獲得3次免費商店重抽以及1件英雄複製裝置。 2020「浩瀚星河」冠軍賽",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Max Build",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Min_Max",
+  "name": "最大最小化",
+  "desc": "獲得1台黃金裝備移除器、4個隨機組件及4金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Min-Max",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_MissedConnections",
+  "name": "就差你一個",
+  "desc": "獲得所有1費英雄的複製體。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Missed Connections",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_MoneyHungryPlus",
+  "name": "貪財+",
+  "desc": "立即獲得13金錢，並在每階段開始時獲得7金錢。撿起金錢會讓我方聯盟棋手變大。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Money Hungry+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_MoneyHungry_NotBroken",
+  "name": "貪財",
+  "desc": "立即獲得7金錢，並在每階段開始時獲得7金錢。撿起金錢會讓我方聯盟棋手變大。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Money Hungry",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_MoneyMonsoon",
+  "name": "天外橫財",
+  "desc": "現在與每個回合獲得7金錢，持續到遊戲結束。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Money Monsoon",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_NestingAnvils",
+  "name": "套娃鐵砧",
+  "desc": "獲得1個神器鐵砧。開啟時，獲得1個組件鐵砧。開啟時，獲得6金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Nesting Anvils",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_NestingAnvilsPlus",
+  "name": "套娃鐵砧+",
+  "desc": "獲得1個神器鐵砧。開啟時，獲得1個組件鐵砧。開啟時，獲得8金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Nesting Anvils+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_NoScoutNoPivot",
+  "name": "不偵察不換陣容",
+  "desc": "上場戰鬥的英雄無法放回備戰區也無法出售。經過玩家戰鬥後，你的英雄獲得1%生命、1%物攻及魔攻。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "NO SCOUT NO PIVOT",
+  "auto": {
+   "comp_style": "reroll",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Oceansong19_EconAugment",
+  "name": "出土寶藏",
+  "desc": "在玩家戰鬥結束後，每種受到海灘流行樂器強化的海灘流行樂英雄都有機會發現一些戰利品！獲得1個塔里克、1個柔依及1個雷尼克頓。",
+  "trait_ids": [
+   "DA_OceanSong19"
+  ],
+  "traits": [
+   "海灘流行樂"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Unearthed Treasure",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Olaf19_HeroAugment",
+  "name": "斧勢漸強",
+  "desc": "獲得1個歐拉夫。我方最強大的歐拉夫變成遠程普攻射手，擁有單體技能，且每次施放都會變得更強。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Axe Crescendo",
+  "auto": {
+   "comp_style": "any",
+   "units": [
+    "DA_Olaf19"
+   ]
+  }
+ },
+ {
+  "id": "DA_Omelas",
+  "name": "獻祭假人",
+  "desc": "獲得1個具有0.4續戰力的訓練假人。只要假人在場，我方英雄將受到的所有傷害都會轉移到假人身上。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Sacrificial Dummy",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_OneBuffTwoBuff",
+  "name": "一個Buff，兩個Buff",
+  "desc": "獲得1個紅Buff、1個藍Buff及1件英雄複製裝置。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "One Buff Two Buff",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_OneTwoFive",
+  "name": "一、二、五！",
+  "desc": "獲得1個隨機組件、2金錢及1名隨機5費英雄。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "One, Two, Five!",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_OneTwosThree",
+  "name": "一、二、三",
+  "desc": "獲得2名1費英雄、2名2費英雄及1名3費英雄。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "One Twos Three",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PandorasBench",
+  "name": "潘朵拉的備戰區",
+  "desc": "在每回合開始時，在備戰區最右邊3格的英雄將隨機幻化為同費英雄。獲得1金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Pandora's Bench",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PandorasBox",
+  "name": "潘朵拉的寶盒",
+  "desc": "我方盤面上的英雄永久變成高1費的隨機英雄(上限為5費)。隨後重鑄所有道具，獲得一個隨機金級增幅裝置，並獲得一個隨機完整道具。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Pandora's Box",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PandorasItemsI",
+  "name": "潘朵拉的道具",
+  "desc": "回合開始：我方備戰區中的道具將隨機變化。 獲得1個隨機組件。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Pandora's Items",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PandorasItemsIII",
+  "name": "潘朵拉的道具III",
+  "desc": "回合開始：我方備戰區中的道具將隨機變化。 獲得1件聖光道具。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Pandora's Items III",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PandorasItemsIIMinus",
+  "name": "潘朵拉的道具 II",
+  "desc": "回合開始：我方備戰區中的道具將隨機變化。 獲得2個隨機組件和1金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Pandora's Items II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PandorasItemsIIPlus",
+  "name": "潘朵拉的道具II+",
+  "desc": "回合開始：我方備戰區中的道具將隨機變化。 獲得2個隨機組件和4金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Pandora's Items II+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PandorasItemsIIPlusPlus",
+  "name": "潘朵拉的道具II++",
+  "desc": "回合開始：我方備戰區中的道具將隨機變化。 獲得2個隨機組件和7金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Pandora's Items II++",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PartialAscension",
+  "name": "不完全飛昇",
+  "desc": "戰鬥開始12秒後，我方單位獲得20%傷害增幅。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Partial Ascension",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PatienceIsAVirtue",
+  "name": "耐心是美德",
+  "desc": "立刻獲得5次重抽。若上一回合沒有購買英雄，則下一回合可獲得1次免費重抽。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Patience Is A Virtue",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PatientStudy",
+  "name": "耐心學習",
+  "desc": "玩家戰鬥勝利時獲得2經驗值，落敗獲得3經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Patient Study",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Pentakill19_GatheringStorm",
+  "name": "天寒地凍",
+  "desc": "每次殺五社特性處決敵軍，我方殺五社英雄永久增加8生命。獲得1個歐拉夫、1個吶兒及1個卡爾瑟斯。",
+  "trait_ids": [
+   "DA_Pentakill19"
+  ],
+  "traits": [
+   "殺五社"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Gathering Storm",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Pilfer",
+  "name": "盜取",
+  "desc": "每回合，獲得1個上次戰鬥擊殺的第一位英雄的1星複製體。以此方式首次獲得價值21金錢的英雄時，獲得1副竊賊手套。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Pilfer",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Pinata",
+  "name": "皮納塔",
+  "desc": "獲得1個裝備3條巨人腰帶的訓練假人。我方訓練假人每受到700點傷害，掉落1金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Piñata",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PlotArmor",
+  "name": "主角威能",
+  "desc": "我方隊伍增加10雙防。生命低於0.5時，此加成提高至40，持續到戰鬥結束。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Plot Armor",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PortableForge",
+  "name": "攜帶型打鐵舖",
+  "desc": "從4個神器中選擇1個。神器是擁有獨特效果的強大道具。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Portable Forge",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PrismaticDestiny",
+  "name": "稜鏡命運",
+  "desc": "獲得1件隨機稜鏡增幅裝置與[Gold ]金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Prismatic Destiny",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PrismaticDestinyPlus",
+  "name": "稜鏡命運+",
+  "desc": "獲得1件隨機稜鏡增幅裝置與7金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Prismatic Destiny+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PrismaticTicket",
+  "name": "稜鏡票券",
+  "desc": "每次刷新商店，有45%機率獲得1次免費刷新。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Prismatic Ticket",
+  "auto": {
+   "comp_style": "reroll",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_PromisedProtection",
+  "name": "誓言守護",
+  "desc": "獲得1個保衛者之誓。保衛者之誓的裝備者從所有來源額外獲得20%魔力和175最大生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Promised Protection",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_QuickStreaks",
+  "name": "接二連三",
+  "desc": "你獲得的連勝和連敗進度加倍。獲得2金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Quick Streaks",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_RadiantRascal",
+  "name": "聖光無賴",
+  "desc": "獲得1副聖光竊賊手套。此道具每回合會隨機裝備2件聖光道具。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Radiant Rascal",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_RadiantRelic",
+  "name": "聖物抉擇",
+  "desc": "從5件聖光道具中擇1。獲得1台磁性卸除器。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Radiant Relics",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_RanduinsOmenAugment",
+  "name": "蘭頓之兆",
+  "desc": "獲得蘭頓之兆，這個道具會賦予裝備者以及1格內的友軍33雙防。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Randuin's Omen",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Recombobulator",
+  "name": "重整裝置",
+  "desc": "我方盤面上的英雄永久變成高1費的隨機英雄(上限為5費)。獲得2台磁性卸除器和3次免費重抽。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Recombobulator",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Renegade19_HighRolling",
+  "name": "豪賭一把",
+  "desc": "叛徒造成擊殺時有機率掉落戰利品，掉落率會隨暴擊率提升。戰利品的價值也能觸發暴擊，進而賦予更多戰利品。獲得1個姬亞娜。",
+  "trait_ids": [
+   "DA_Renegade19"
+  ],
+  "traits": [
+   "叛徒"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "High Rolling",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Renekton19_HeroAugment",
+  "name": "救生員值勤中",
+  "desc": "獲得1個雷尼克頓。我方最強大的雷尼克頓變成物攻鬥士，戰鬥開始時會先日光浴，當友軍陷入危險時才會衝入戰場。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Lifeguard on Duty",
+  "auto": {
+   "comp_style": "any",
+   "units": [
+    "DA_Renekton19"
+   ]
+  }
+ },
+ {
+  "id": "DA_Replication",
+  "name": "複製",
+  "desc": "從3個組件中選擇1個。接下來2回合，獲得該組件的1個複製品。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Replication",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Retribution",
+  "name": "復仇",
+  "desc": "獲得2副正義手套。裝備正義手套的友軍會獲得精準和15%暴擊率。 精準：技能傷害可以暴擊。額外精準會賦予10%暴擊傷害。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Retribution",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ReunionShowI",
+  "name": "重聚演出",
+  "desc": "獲得總價值10金錢且具有共同特性的英雄。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Reunion Show",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ReunionShowII",
+  "name": "重聚演出 II",
+  "desc": "獲得總價值16金錢且具有共同特性的英雄。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Reunion Show II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_RollingForDays",
+  "name": "抽好抽滿",
+  "desc": "獲得10次免費商店重抽機會。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Rolling For Days",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Royalties",
+  "name": "版稅",
+  "desc": "獲得1頂棋手皇冠和2金錢。每個回合獲得2金錢，持續到遊戲結束。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Royalties",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SalvageBin",
+  "name": "回收再利用",
+  "desc": "立即獲得1件隨機的完整道具，並在經歷8場玩家戰鬥後，獲得1個組件。將英雄賣出時，會將他們身上的完整道具分解為組件(棋手道具和徽章除外)。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Salvage Bin",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SalvageBinPlus",
+  "name": "回收再利用+",
+  "desc": "立即獲得1件隨機的完整道具，並在4場玩家戰鬥後，獲得1個組件。將英雄賣出時，會將他們身上的完整道具分解為組件(棋手道具和徽章除外)。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Salvage Bin+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SeraphimsStaff",
+  "name": "熾天使之杖",
+  "desc": "獲得1把大天使之杖。若裝備者擁有2.1以上魔攻，大天使之杖將賦予2額外魔力回復。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Seraphim's Staff",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Sett19_HeroAugment",
+  "name": "關鍵句",
+  "desc": "獲得1個賽特。我方最強大的賽特變成物攻鬥士，能夠揮舞重拳處決敵軍，並將其擊飛。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Punch Line",
+  "auto": {
+   "comp_style": "any",
+   "units": [
+    "DA_Sett19"
+   ]
+  }
+ },
+ {
+  "id": "DA_ShimmerscaleEssence",
+  "name": "微光龍鱗精粹",
+  "desc": "獲得一把賭徒之刀。6場玩家戰鬥後，獲得1件權貴之甲。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Shimmerscale Essence",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ShoppingSpree",
+  "name": "賺錢不手軟",
+  "desc": "升級時，獲得等同於等級數字+1的商店刷新次數。獲得7金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Shopping Spree",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SilverDestiny",
+  "name": "銀色命運",
+  "desc": "獲得1件隨機銀級增幅裝置與2金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Silver Destiny",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SilverDestinyPlus",
+  "name": "銀色命運+",
+  "desc": "獲得1件隨機銀級增幅裝置與4金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Silver Destiny+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SilverDestinyPlusPlus",
+  "name": "銀色命運++",
+  "desc": "獲得1件隨機銀級增幅裝置與7金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Silver Destiny++",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SilverSpoon",
+  "name": "銀湯匙",
+  "desc": "獲得10經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Silver Spoon",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Slammin",
+  "name": "砸起來",
+  "desc": "獲得3金錢。每場玩家戰鬥結束後，若備戰區沒有任何道具(消耗品除外)，獲得2經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Slammin'",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SlamminPlus",
+  "name": "砸起來+",
+  "desc": "立即獲得4金錢和10經驗值。每場玩家戰鬥結束後，若備戰區沒有任何道具(消耗品除外)，獲得2經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Slammin'+",
+  "auto": {
+   "comp_style": "fast8",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SliceOfLife",
+  "name": "循序漸進",
+  "desc": "每個階段兩次，隨機獲得1位英雄，其費用將隨每個階段提升。此效果在獲得1位5費英雄時結束。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Slice of Life",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SlightlyMagicRoll",
+  "name": "一點點重抽魔法",
+  "desc": "擲一顆骰子。根據擲出點數獲得獎勵。 {Augment.Variant.SlightlyMagicRoll.Reward}",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Slightly Magic Roll",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SmallGrabBag",
+  "name": "小型禮包",
+  "desc": "獲得2個隨機道具組件。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Small Grab Bag",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SoloLeveling",
+  "name": "獨自升等",
+  "desc": "接下來5場戰鬥，你的隊伍大小為1，但部署之英雄的能力值將大幅提升。每次取得擊殺，獲得1經驗值。接著，獲得2個道具組件。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Solo Leveling",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SoloPlate",
+  "name": "單人磐核",
+  "desc": "獲得1件石像鬼磐核。戰鬥開始時，若裝備石像鬼磐核的友軍是該排的唯一單位，獲得1.17最大生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Solo Plate",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SoulAwakening",
+  "name": "魂力覺醒",
+  "desc": "戰鬥開始：我方隊伍每秒增加1.5%物攻和魔攻，持續10秒。滿層時會造成10%額外真實傷害。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Soul Awakening",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SpeedyDoubleKill",
+  "name": "疾速雙殺",
+  "desc": "獲得1把鬼索的狂暴之刃。在2名玩家淘汰後，獲得40金錢。 2021《命運》冠軍賽",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Speedy Double Kill",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SpiritOfRedemption",
+  "name": "靈魂救贖",
+  "desc": "獲得1件振奮盔甲。每5秒，振奮盔甲會治療1格內的友軍，治療量等同於其已損失生命的8%。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Spirit Of Redemption",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SpreadingRoots",
+  "name": "荊棘蔓延",
+  "desc": "獲得1枚隨機徽章。3場戰鬥後，再獲得1枚。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Spreading Roots",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SpreadingRootsPlus",
+  "name": "荊棘蔓延+",
+  "desc": "獲得2枚隨機徽章及2金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Spreading Roots+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_StaffSmith1",
+  "name": "杖匠",
+  "desc": "獲得1件由巨型魔棒合成的隨機完整道具。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Staffsmith",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Staffsmith",
+  "name": "杖匠II",
+  "desc": "立即獲得1件由巨型魔棒合成的隨機完整道具，並於1回合後再獲得1件。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Staffsmith II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_StandUnited",
+  "name": "並肩作戰",
+  "desc": "每啟動一個非唯一特性，我方隊伍增加1.5%物攻與1.5%魔攻。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Stand United",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_StarOfTheShow",
+  "name": "全場焦點",
+  "desc": "獲得1個2星1費非坦克英雄，以及1枚對應其特性的徽章。在階段3-1時，獲得6個該英雄的複製體。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Star of the Show",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_StatsOnStats",
+  "name": "能力值堆起來",
+  "desc": "現在和每經過5回合後，獲得2個提升能力值的消耗品。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Stats On Stats",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_StatsOnStatsII",
+  "name": "能力值堆起來II",
+  "desc": "現在和每經過5回合後，獲得3個提升能力值的消耗品。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Stats On Stats II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Steamroll",
+  "name": "掌握節拍",
+  "desc": "贏得玩家戰鬥後，獲得1次免費商店重抽。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Keeping Tempo",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SubmitToThePit",
+  "name": "進入衝撞區",
+  "desc": "你和對手的前兩排是衝撞區。友軍位於衝撞區時，每秒獲得3%物攻與魔攻。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Submit to the Pit",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SweetTreats",
+  "name": "美味甜點",
+  "desc": "獲得1個神器鐵砧。我方英雄每裝備1件道具，我方隊伍獲得16生命。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Sweet Treats",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+  "name": "千刀萬剮",
+  "desc": "經過250與1000次迅捷先鋒普攻後，獲得1個完整道具鐵砧及12金錢。獲得1個希格斯及1個尤娜拉。",
+  "trait_ids": [
+   "DA_Swiftstriker19"
+  ],
+  "traits": [
+   "迅捷先鋒"
+  ],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Death by a Thousand Cuts",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SwordOverflow",
+  "name": "刀劍湧流",
+  "desc": "獲得4把暴風之劍。我方暴風之劍給予4%攻速。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Sword Overflow",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_SwordSmith1",
+  "name": "劍匠",
+  "desc": "獲得1件由暴風之劍合成的隨機完整道具。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Swordsmith",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Swordsmith",
+  "name": "劍匠II",
+  "desc": "立即獲得1件由暴風之劍合成的隨機完整道具，並於1回合後再獲得1件。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Swordsmith II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TacticiansKitchen",
+  "name": "棋手廚房",
+  "desc": "獲得1枚隨機徽章。3回合後，獲得1件棋手披風。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Tactician's Kitchen",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TankApprentice",
+  "name": "坦克弟子",
+  "desc": "獲得1條巨人腰帶。3場玩家戰鬥後，獲得1件負極斗篷。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Tank Apprentice",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TeamBuilding",
+  "name": "建立團隊",
+  "desc": "獲得1件初級英雄複製裝置；5場玩家戰鬥後再獲得1件。 此道具可用來複製一個3費以下的英雄。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1",
+   "3-2"
+  ],
+  "en_name": "Team Building",
+  "auto": {
+   "comp_style": "reroll",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ThatsThatEspresso",
+  "name": "濃縮咖啡",
+  "desc": "獲得1把反曲弓。我方隊伍增加1.1攻速。進入戰鬥12秒後，提升至1.3。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Espresso",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TheDrop",
+  "name": "電音高潮",
+  "desc": "戰鬥開始12秒後，我方隊伍回復12%最大生命，且敵軍受到8%最大生命的真實傷害。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "The Drop",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TheDropGold",
+  "name": "電音高潮II",
+  "desc": "戰鬥開始12秒後，我方隊伍回復16%最大生命，且敵軍受到12%最大生命的真實傷害。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "The Drop II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TheGoldenDragon",
+  "name": "黃金巨龍",
+  "desc": "獲得1件權貴之甲。持有權貴之甲的英雄會占用1個隊伍人口，但會增加600生命與15%續戰力。 權貴之甲會賦予金錢及戰鬥力。 2022「龍之國度」冠軍賽",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "The Golden Dragon",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TheTower",
+  "name": "防禦高塔",
+  "desc": "獲得1個巨型訓練假人。每4秒，電擊最靠近的3名敵軍，造成5%最大生命的真實傷害。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "The Tower",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TheTraitTree",
+  "name": "特性神木",
+  "desc": "獲得3枚隨機徽章及2金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "The Trait Tree",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TheTraitTreePlus",
+  "name": "特性神木+",
+  "desc": "獲得3枚隨機徽章、1台重鑄器，以及4金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "The Trait Tree+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ThreeFourTime",
+  "name": "3/4拍",
+  "desc": "獲得3金錢、3玩家生命和3次重抽，並在4回合後隨機獲得1名3費英雄。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "3/4 Time",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ThreeStepsAhead",
+  "name": "領先三步",
+  "desc": "接下來3次在玩家戰鬥中落敗時，獲得1位5費英雄與2個組件 2026「星穹神話」Tactician's Crown",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Three Steps Ahead",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TimeSkip",
+  "name": "時光跳躍",
+  "desc": "在接下來3個回合中關閉你的商店。接著獲得32經驗值。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Time Skip",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TonsOfStatsI",
+  "name": "能力值大補包",
+  "desc": "我方隊伍獲得44生命、4%物攻、4%魔攻、4物防、4魔防、1.04攻速及4魔力。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Tons of Stats!",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TonsOfStatsII",
+  "name": "能力值大補包",
+  "desc": "我方隊伍獲得88生命、8%物攻、8%魔攻、8物防、8魔防、1.08攻速及8魔力。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "TONS of Stats!",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TradeSector",
+  "name": "交易之星",
+  "desc": "每個回合獲得一次商店刷新。獲得2金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Trade Sector",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TradeSectorPlus",
+  "name": "交易之星+",
+  "desc": "每個回合獲得一次商店刷新。獲得8金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Trade Sector+",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TraitLadder",
+  "name": "特性階梯",
+  "desc": "獲得1枚隨機徽章。在一場玩家戰鬥中部署2項非唯一特性後，獲得獎勵。然後提高所需特性數量和獎勵規模。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Trait Ladder",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TrueDamage19_PainIntoPassion",
+  "name": "化苦痛為熱情",
+  "desc": "在A面，每收集30閃光，True Damage英雄增加1%攻速和10生命。在B面，輸掉戰鬥會獲得3金錢。 獲得1個凱能、1個姬亞娜及1個姍娜。",
+  "trait_ids": [
+   "DA_TrueDamage19"
+  ],
+  "traits": [
+   "True Damage"
+  ],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Pain into Passion",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_TwinGuardians",
+  "name": "雙生守衛",
+  "desc": "若第一排剛好有2名友軍，賦予他們100生命、35物防與35魔防。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Twin Guardians",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_URF",
+  "name": "阿福快打",
+  "desc": "獲得1把鍋鏟。鍋鏟和平底鍋道具增加20%攻速和3魔力回復。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "U.R.F",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_UpwardMobility",
+  "name": "向上流動",
+  "desc": "購買經驗值費用減1。每次升級時，獲得2生命和2次商店重抽。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Upward Mobility",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_UrfsGrabBag",
+  "name": "阿福大禮包",
+  "desc": "獲得1把鍋鏟、3個隨機組件，以及5金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Urf's Grab Bag",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_VIPAccess",
+  "name": "盲盒",
+  "desc": "獲得一件隨機金級增幅裝置，但會失去5金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Blind Box",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_VIPAccessII",
+  "name": "盲盒II",
+  "desc": "獲得一件隨機稜鏡增幅裝置，但會損失8金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Blind Box II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_VIPAccessIIPlus",
+  "name": "盲盒II",
+  "desc": "獲得一件隨機稜鏡增幅裝置，但損失12金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Blind Box II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_VIPAccessPlus",
+  "name": "盲盒",
+  "desc": "獲得一件隨機金色增幅裝置，但會失去8金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "Blind Box",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_VIPAccessPlusPlus",
+  "name": "盲盒",
+  "desc": "獲得一件隨機金級增幅裝置，但會失去14金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "4-2"
+  ],
+  "en_name": "Blind Box",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_VerticalityI",
+  "name": "特性參天",
+  "desc": "每有1名擁有相同特性的友軍，英雄就會增加1%物攻、1%魔攻、1.5物防和1.5魔防。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Verticality",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_VerticalityII",
+  "name": "特性參天 II",
+  "desc": "每有1名擁有相同特性的友軍，英雄就會增加2%物攻、2%魔攻、2物防和2魔防。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Verticality II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_VerticalityIII",
+  "name": "特性參天 III",
+  "desc": "每有1名擁有相同特性的友軍，英雄就會增加3.5%物攻、3.5%魔攻、3物防和3魔防。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Verticality III",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_WandOverflow",
+  "name": "魔杖湧流",
+  "desc": "獲得4支巨型魔棒。我方巨型魔棒給予5%攻速。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Wand Overflow",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_Warpath",
+  "name": "刃馬合一",
+  "desc": "獲得1位2星2費英雄。造成80玩家傷害後，獲得高費英雄和道具的寶箱。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Warpath",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_WeStickTogether",
+  "name": "攜手同行",
+  "desc": "獲得一枚隨機特性徽章和一個完整道具鐵砧。擁有該特性的友軍獲得1.25攻速。 {Augment.Variant.WeStickTogether.Tooltip} {Augment.Variant.WeStickTogether.Trait} 2025「追尋奧術」Tactician's Crown",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "We Stick Together",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_WorldTour",
+  "name": "世界巡迴",
+  "desc": "每7場玩家戰鬥後，獲得1個完整道具鐵砧。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "World Tour",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_WorththeWait",
+  "name": "值得等待",
+  "desc": "獲得1名隨機1費英雄。回合開始時再獲得1個其複製體，持續到這場遊戲結束。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Worth the Wait",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_WorththeWaitII",
+  "name": "值得等待II",
+  "desc": "獲得隨機2費英雄的2個複製體。回合開始時再獲得1個其複製體，持續到這場遊戲結束。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Prismatic",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Worth the Wait II",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_WovenMagic",
+  "name": "魔力編織",
+  "desc": "獲得1個隨機道具組件。我方英雄每消耗2200魔力，額外獲得1個組件(上限：/3)。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Woven Magic",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_YoungAndWildAndFree",
+  "name": "自由奔放",
+  "desc": "我方可在每個聯合徵召回合自由移動。獲得5金錢。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Silver",
+  "rounds": [
+   "2-1"
+  ],
+  "en_name": "Young and Wild and Free",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ZZRotAugment",
+  "name": "虛空之門",
+  "desc": "獲得一道虛空之門，能召喚1隻巨型虛空蟲。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Zz'Rot Portal",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_ZekesHeraldAugment",
+  "name": "錫柯的號角",
+  "desc": "獲得1支錫柯的號角，此道具會賦予裝備者和同一排2格內的友軍1.33攻速。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2",
+   "4-2"
+  ],
+  "en_name": "Zeke's Herald",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ }
+]

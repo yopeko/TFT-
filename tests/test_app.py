@@ -1,0 +1,206 @@
+"""面板整局模擬：用 Streamlit AppTest 實際點按鈕，確認每一步都不報錯、狀態正確。
+
+需要 data/daily_meta.json（python -m etl.metatft_comps 產生）；沒有就跳過。
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+pytest.importorskip("streamlit")
+if not (ROOT / "data/daily_meta.json").exists():
+    pytest.skip("沒有 data/daily_meta.json", allow_module_level=True)
+
+from streamlit.testing.v1 import AppTest  # noqa: E402
+from streamlit.testing.v1 import element_tree as et  # noqa: E402
+
+from core.models import MetaDB, item_kind  # noqa: E402
+
+BF, GLOVES, SPATULA, PAN = ("DA_Component_BFSword", "DA_Component_SparringGloves",
+                            "DA_Component_Spatula", "DA_Component_FryingPan")
+
+
+def _raw_options() -> dict[str, list[str]]:
+    """和 app.py 相同的選項順序（AppTest 只看得到 format_func 之後的文字，要自己對回原始 ID）。"""
+    db = MetaDB.load(ROOT / "data/daily_meta.json", ROOT / "data/augment_tags.json",
+                     ROOT / "data/augment_tiers.json", ROOT / "data/augments/augments_all.json")
+    items = sorted(db.item_recipes, key=lambda i: (item_kind(i) != "normal", db.name_of(i)))
+    items += sorted((i for i in db.item_names if item_kind(i) != "normal" and i not in db.item_recipes),
+                    key=db.name_of)
+    return {"augments": sorted(db.augment_names, key=db.augment_name_of), "search_item": items}
+
+
+@pytest.fixture(autouse=True)
+def _apptest_format_func_workaround(monkeypatch):
+    """Streamlit 1.32 AppTest 的已知限制：有 format_func 的選單，回傳狀態時會用顯示文字找索引而失敗。"""
+    raw = _raw_options()
+    monkeypatch.setattr(et.Multiselect, "indices",
+                        property(lambda self: [raw[self.key].index(v) for v in self.value]))
+    monkeypatch.setattr(et.Selectbox, "index", property(
+        lambda self: None if self.value is None else raw[self.key].index(self.value)))
+
+
+def start() -> AppTest:
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    assert not at.exception
+    return at
+
+
+def btn(at: AppTest, key: str):
+    return next(b for b in at.button if b.key == key)
+
+
+def btns(at: AppTest, prefix: str):
+    return [b for b in at.button if (b.key or "").startswith(prefix)]
+
+
+def click(at: AppTest, b) -> AppTest:
+    b.click()
+    at.run()
+    assert not at.exception, at.exception
+    return at
+
+
+def test_component_plus_minus():
+    at = start()
+    click(at, btn(at, f"add_{BF}"))
+    click(at, btn(at, f"add_{BF}"))
+    click(at, btn(at, f"sub_{BF}"))
+    assert at.session_state.loose[BF] == 1
+    click(at, btn(at, f"sub_{BF}"))
+    assert at.session_state.loose[BF] == 0
+    assert btn(at, f"sub_{BF}").disabled          # 0 個時 − 不能按
+
+
+def test_slam_consumes_and_remove_refunds():
+    at = start()
+    for c in (BF, BF, GLOVES, GLOVES):
+        click(at, btn(at, f"add_{c}"))
+    slams = btns(at, "slam_")
+    assert slams, "有兩組散件時應該有可合成按鈕"
+    item = slams[0].key.split("_DA_", 1)[1]
+    click(at, slams[0])
+    ss = at.session_state
+    assert ss.completed == ["DA_" + item]
+    assert sum(ss.loose.values()) == 2
+    click(at, btn(at, f"rm_DA_{item}"))          # 點錯了 → 移除並退回散件
+    assert at.session_state.completed == [] and sum(at.session_state.loose.values()) == 4
+
+
+def test_direct_pickup_does_not_consume_and_duplicates_allowed():
+    at = start()
+    click(at, btn(at, f"add_{BF}"))
+    q = btns(at, "qi_")[0]
+    click(at, q)
+    click(at, btns(at, "qi_")[0])
+    item = q.key[3:]
+    assert at.session_state.completed == [item, item]
+    assert at.session_state.loose[BF] == 1        # 直接拿到的成裝不扣散件
+    click(at, btn(at, f"rm_{item}"))
+    assert at.session_state.completed == [item] and at.session_state.loose[BF] == 1
+
+
+def test_search_box_with_craft_mode_consumes():
+    at = start()
+    for c in (BF, GLOVES):
+        click(at, btn(at, f"add_{c}"))
+    at.toggle(key="craft_mode").set_value(True).run()
+    at.selectbox(key="search_item").set_value("DA_InfinityEdge").run()
+    assert not at.exception
+    ss = at.session_state
+    assert ss.completed == ["DA_InfinityEdge"] and sum(ss.loose.values()) == 0
+    assert ss.search_item is None                 # 搜尋框清空，方便選下一件
+
+
+def test_three_augments_hide_quick_buttons():
+    at = start()
+    for _ in range(3):
+        click(at, btns(at, "qa_")[0])
+    assert len(at.session_state.augments) == 3
+    assert btns(at, "qa_") == []
+
+
+def test_spatula_pan_emblem_flow():
+    at = start()
+    for c in (SPATULA, PAN):
+        click(at, btn(at, f"add_{c}"))
+    assert not at.exception
+    emb = btns(at, "emb_")
+    if emb:                                        # 前三名陣容有推薦這兩個散件合得出的徽章
+        click(at, emb[0])
+        assert len(at.session_state.completed) == 1
+
+
+def test_lock_comp_survives_ranking_and_top_k():
+    at = start()
+    with_lock = btns(at, "lock2_")
+    assert with_lock, "其他陣容排名要有鎖定按鈕"
+    target = with_lock[-1].key[len("lock2_"):]
+    click(at, with_lock[-1])
+    assert at.session_state.lock == target
+    assert at.tabs[0].label.startswith("📌")
+    at.slider[0].set_value(3).run()               # 只看前 3 大，鎖定的仍然顯示
+    assert not at.exception and at.tabs[0].label.startswith("📌")
+    click(at, btn(at, f"unlock_{target}"))
+    assert at.session_state.lock is None
+
+
+def test_switch_data_source_and_back():
+    at = start()
+    click(at, btn(at, f"add_{BF}"))
+    click(at, btns(at, "qa_")[0])
+    at.radio[0].set_value(at.radio[0].options[1]).run()
+    assert not at.exception
+    at.radio[0].set_value(at.radio[0].options[0]).run()
+    assert not at.exception and at.session_state.loose[BF] == 1
+
+
+def test_new_game_resets_everything():
+    at = start()
+    click(at, btn(at, f"add_{BF}"))
+    click(at, btns(at, "qi_")[0])
+    click(at, btns(at, "qa_")[0])
+    click(at, btns(at, "lock2_")[0])
+    click(at, next(b for b in at.button if b.label == "🔄 新對局"))
+    ss = at.session_state
+    assert (sum(ss.loose.values()), ss.completed, ss.augments, ss.lock) == (0, [], [], None)
+
+
+def test_callback_on_fresh_session_does_not_crash():
+    """伺服器重啟後在舊分頁點按鈕：callback 會比主程式先跑，不能因為沒初始化就當掉。"""
+    at = start()
+    b = btns(at, "qi_")[0]
+    for k in ("loose", "completed", "consumed", "lock"):   # augments 是元件 key，AppTest 刪了會壞，略過
+        del at.session_state[k]
+    click(at, b)
+    assert at.session_state.completed == [b.key[3:]]
+
+
+def test_ai_coach_without_key_shows_setup_hint(monkeypatch):
+    import core.llm_coach as lc
+    monkeypatch.setattr(lc, "find_api_key", lambda *a, **k: None)   # 不受本機 secrets.toml 影響
+    at = start()
+    assert any("GEMINI_API_KEY" in c.value for c in at.caption)
+
+
+def test_ai_coach_button_calls_gemini(monkeypatch):
+    import core.llm_coach as lc
+    seen = {}
+
+    def fake_explain(self, ctx):
+        seen["ctx"] = ctx
+        return "走第一名，先合無盡之刃"
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(lc.GeminiCoach, "explain", fake_explain)
+    at = start()
+    click(at, btn(at, f"add_{BF}"))
+    at.text_input(key="stage").set_value("3-2").run()
+    click(at, btn(at, "ask_ai"))
+    assert any("無盡之刃" in x.value for x in at.markdown)
+    assert any(c.value.startswith("模型：") for c in at.caption)
+    assert seen["ctx"]["player"]["stage"] == "3-2" and seen["ctx"]["recommendations"]
+    click(at, btn(at, f"add_{BF}"))                    # 局勢變了 → 提示更新
+    assert any("局勢已經變了" in c.value for c in at.caption)

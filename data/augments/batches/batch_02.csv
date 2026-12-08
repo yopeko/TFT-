@@ -1,0 +1,51 @@
+﻿id,name,desc,traits,trait_ids
+DA_19_TrueDamagePrismaticTour,True Damage稜鏡巡演,獲得True Damage稜鏡任務、3名True Damage英雄、3個組件和2金錢。 在5名True Damage成員位於隊伍中時，達成正確的勝負順序！,True Damage,DA_TrueDamage19
+DA_19_VirtuososCirclet,古典樂之環,獲得1枚經典徽章、1滴女神之淚及1個2星睿娜妲。,古典樂,DA_Virtuosos19
+DA_19_VirtuososCrown,古典樂之冠,獲得1枚古典樂徽章、1個石像鬼磐核及1個納瑟斯。,古典樂,DA_Virtuosos19
+DA_AdvancedLoan,進階貸款,獲得24金錢。我方下一件增幅裝置降低一級。,,
+DA_AdvancedLoanPlus,進階貸款+,獲得33金錢。我方下一件增幅裝置降低一級。,,
+DA_AllThatShimmers,鱗光四射,選擇1件能產生金錢的神器。獲得1台磁性卸除器。,,
+DA_AllThatShimmers+,鱗光四射+,選擇一件能產生金錢的神器。獲得一台磁性卸除器與4金錢。,,
+DA_Annie19_HeroAugment,泰貝爾！我看不到舞台,獲得1個安妮並解鎖泰貝爾。我方最強大的安妮變成魔攻法師，在戰鬥開始時跳到我方最強大的泰貝爾身上。,,
+DA_ArcaneViktory,奧術：維克特必勝,戰鬥開始8秒後，暈眩敵方隊伍1.5秒。戰鬥開始18秒後重複一次。 2024《聯盟戰棋》澳門公開賽,,
+DA_ArmedAndGenerous,全副武裝慷慨大方,獲得1把海克斯科技槍刃。你的槍刃對友軍的治療效果現在會以75%的效果額外作用於第二個目標。,,
+DA_ArmorStand,護甲立架,獲得1個裝備竊賊手套的訓練假人。它總是會隨機出坦型道具。,,
+DA_Ascension,飛昇,戰鬥開始12秒後，我方單位獲得35%傷害增幅。,,
+DA_Augment19_Heartsteel_BigSolo,單打獨鬥,我方心鋼之聲本命英雄額外獲得150%所有已啟用的心鋼之聲加成。獲得1個賽特、1個慨影及1個伊澤瑞爾。,心鋼之聲,DA_Heartsteel19
+DA_Augment19_Heartsteel_SmallSquad,小分隊,部署3名以下心鋼之聲英雄時，其加成會提升125%。獲得1個賽特及1個伊澤瑞爾。,心鋼之聲,DA_Heartsteel19
+DA_Augment19_Manager_ManagementTrack,管理進度,獲得1枚經紀人徽章及1個雷歐娜。英雄透過經紀人獲得加成時，有50%機率獲得1金錢。 透過經紀人特性獲得35金錢後，獲得1個蒙多醫生和1件好戰者鎧甲。,經紀人,DA_Manager19
+DA_Augment19_Manager_ManagementTrackPlus,管理進度+,獲得1枚經紀人徽章及1個雷歐娜。當英雄從經紀人獲得加成時，有50%機率獲得1金錢。 從經紀人特性取得25金錢後，獲得1個蒙多醫生和1件好戰者鎧甲。,經紀人,DA_Manager19
+DA_Augment19_Manager_StakeholderMeeting,相關人員管理,獲得2個額外的經紀人棋格。放置在經紀人棋格上的經紀人會獲得1.1最大生命，並額外獲得1.5棋格加成。4回合後，獲得1個雷歐娜和2個不世之才英雄。,經紀人,DA_Manager19
+DA_Augment19_Manager_StakeholderMeetingLate,相關人員管理+,獲得2個額外的經紀人棋格。放置在經紀人棋格上的經紀人會獲得1.1最大生命，並額外獲得1.5棋格加成。獲得1個雷歐娜及2個不世之才英雄。,經紀人,DA_Manager19
+DA_AugmentedPower,增幅之力,我方下一件增幅裝置提高一級。,,
+DA_BacklineBlueprint,後排藍圖,獲得1個3費非坦克英雄，以及1枚對應其職業的徽章。,,
+DA_BackupBows,備用弓箭,獲得1把反曲弓。英雄普攻1000次後，再獲得2個。,,
+DA_BandOfThieves,神偷軍團,獲得1副竊賊手套。,,
+DA_BandOfThievesII,神偷軍團II,獲得2副竊賊手套。5場玩家戰鬥後，再獲得1副。,,
+DA_BandOfThievesIIPlus,神偷軍團II+,獲得2副竊賊手套。5場玩家戰鬥後，再獲得1副。,,
+DA_BandOfThievesIIPlusPlus,神偷軍團II++,獲得2副竊賊手套。3場玩家戰鬥後，再獲得1副。,,
+DA_BaronsLair,巴龍巢穴,獲得1件隨機坦克道具。戰鬥開始8秒後，我方隊伍每秒增加4%額外物攻和魔攻，持續到戰鬥結束。 2025《聯盟戰棋》巴黎公開賽,,
+DA_BattleOfTheBands,樂團爭霸,如果你有2個或更多啟動中的樂團，我方隊伍獲得 18%物攻和魔攻。,,
+DA_BeltOverflow,腰帶多多,獲得4個巨人腰帶。你的巨人腰帶會賦予+85額外生命。,,
+DA_BeltSmith1,皮帶匠,獲得1件由巨人腰帶合成的隨機完整道具。,,
+DA_BeltSmith2,皮帶匠II,立即獲得1件由巨人腰帶合成的隨機完整道具，且1回合後再獲得1件。,,
+DA_BigGrabBag,大禮包,獲得3個隨機組件、2金錢及1台重鑄器。,,
+DA_BirthdayPresent,生日禮物,每次升級時，獲得1名2星英雄與1金錢。英雄的費用層級等同你的等級減4 (最高：5費)。,,
+DA_BirthdayReunion,生日團聚,隨機獲得1名2星2費英雄。等級6時，隨機獲得1個道具組件。等級9時，隨機獲得一名2星5費英雄。 2024《聯盟戰棋：彩墨書話》Tactician's Crown,,
+DA_BodyguardTraining,保鑣訓練,友軍獲得15雙防，每有一個玩家等級，可再增加2。 2022《新發明 & 酷玩意》冠軍賽,,
+DA_BonusGift,額外禮物,開啟戰利品晶球時，有0.35機率獲得1顆灰色戰利品晶球。獲得1顆灰色戰利品晶球。,,
+DA_BonusGiftPlus,額外禮物+,開啟戰利品晶球時，有0.35機率獲得1顆灰色戰利品晶球。獲得2顆灰色戰利品晶球。,,
+DA_BoosterBox,強化箱,現在及下2個階段開始時，獲得多位英雄。(保證至少獲得1名全像造型英雄！),,
+DA_BoosterPack,強化包,獲得總計12費的隨機英雄。(保證獲得至少1個3費！),,
+DA_BoosterPackPlus,強化包+,獲得總計18金錢的隨機英雄。(保證獲得至少1個4費！),,
+DA_BoosterPackPlusPlus,強化包++,獲得總計26費的隨機英雄。(保證獲得至少1個5費！),,
+DA_BoxingLessons,拳擊訓練,戰鬥開始時，前排每有一名友軍，我方隊伍增加30生命。,,
+DA_BranchingOut,斜槓英雄,獲得1枚隨機徽章。,,
+DA_BranchingOutPlus,斜槓英雄+,獲得1枚隨機徽章及1台重鑄器。,,
+DA_BronzeForLifeI,銅級之命,每啟動1項銅級特性，我方隊伍獲得2.5%傷害增幅。,,
+DA_BronzeForLifeII,銅級之命II,每啟動1項銅級特性，我方隊伍獲得2.5%傷害增幅與2.5雙防。,,
+DA_BuildABud,開局新手包,隨機獲得一名3星1費英雄。獲得9金錢。,,
+DA_BundleOShrooms,蘑菇大禮包II,獲得11朵蘑菇，每朵蘑菇提供1次重抽、2經驗值，或3聯盟棋手生命。 蘑菇有小機率變成超大蘑菇，給予雙倍戰利品,,
+DA_BuriedTreasuresIII,地底寶藏III,現在及接下來6個回合開始時，各獲得1個隨機道具組件。,,
+DA_CalculatedLoss,這次戰敗也在計算之中,在你的戰鬥落敗後，獲得2金錢與一次免費的商店刷新。,,
+DA_CallToChaos,混沌召喚,獲得1個強大的隨機獎勵。,,
