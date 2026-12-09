@@ -1,4 +1,7 @@
-"""加權契合度計分引擎。
+"""計分引擎：契合度（裝備／海克斯／版本）＋三段式預估名次。
+
+排名依「預估名次」（core/forecast.py：到得了嗎 × 到了多強 × 撐得到嗎），越小越好。
+下面的契合度分數照舊計算，裝備分與海克斯分會換算成名次併入「到了多強」。
 
 Total = w_item * S_item + w_aug * S_augment + w_meta * S_meta   （各分數 0~100，預設 0.70 / 0.20 / 0.10）
 
@@ -11,7 +14,9 @@ S_item（裝備契合）
   3. 散件依英雄優先順序分配：先分給「兩個散件都湊得齊」的欄位（可立即合成），
      剩下的再補進半成品欄位。每個散件只會用一次，所以同名散件溢位自然被截斷。
   4. 欄位得分：已有成裝 = 1（alt 為 alt_credit），否則 = 已分配散件數 / 2。
-     S_item = Σ(權重 × 欄位得分) / Σ(權重 × 欄位數) × 100
+     S_item = Σ(權重 × 欄位得分) / 滿編權重 × 100
+     滿編權重固定是「max_item_units 位英雄 × 每位 3 件」，所以同一個欄位在每套陣容值一樣多的分；
+     只有 3 位英雄要裝備的陣容，全部湊齊是 88 分左右，不會因為分母小而每個散件比較值錢。
 
 S_augment（海克斯契合）：見 AugmentScorer。沒選海克斯時所有陣容同為 neutral 分，不影響排名。
 
@@ -25,6 +30,8 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Protocol
 
+from .forecast import (BOARD_ZH, ForecastConfig, base_placement, expected_placement, forecast_config, plan,
+                       stage_round)
 from .models import (AugmentTag, Comp, CompMatchResult, MetaDB, PlayerState, SlotPlan, item_kind,
                      UnitItemPlan)
 
@@ -42,8 +49,9 @@ class ScoringConfig:
     top4_range: tuple[float, float] = (0.40, 0.65)      # (0 分, 100 分)
     placement_share: float = 0.6
     contest_threshold: float = 1.3                       # pick_rate（每場使用人數）
+    slots_per_unit: int = 3                              # 滿編時每位英雄算幾件裝備（S_item 的固定分母）
     stage_penalty_max: float = 30.0                      # 賭陣時機完全過了扣幾分（總分 0~100）
-    # 賭陣（playstyle 含 lvl N）開始變晚 → 完全過時的回合（4-1 記成 4.1）
+    # 賭陣（playstyle 含 lvl N）最後一個不扣分的回合 → 完全過時的回合（4-1 記成 4.1）；中間依回合數等比例扣
     reroll_windows: dict = field(default_factory=lambda: {5: (3.5, 4.1), 6: (4.1, 4.5), 7: (4.5, 5.1)})
 
 
@@ -82,10 +90,11 @@ class TagAugmentScorer:
           carry_type: AD/AP/tank 與陣容主 C 類型相同 100，否則 20
         都是 any（泛用型）→ generic_score
       - 沒標籤 → neutral
-      - 有 OP.GG 評級（augment_tiers.json）時，再與強度混合：
-          分數 = fit_share × 契合分 + (1 − fit_share) × tier_points[評級]
-        bis_augments 仍固定 100。
-    陣容分數 = 已選海克斯的平均。
+      - 有 OP.GG 評級（augment_tiers.json）時，評級決定「推多用力」，不改變方向：
+          分數 = neutral + (契合分 − neutral) × [fit_share + (1 − fit_share) × tier_points[評級] / 100]
+        評級越高，離中性分越遠（S 級之冠比 C 級之冠更用力把你推向那套）。推薦海克斯也一樣。
+    陣容分數 = 「有表態」的海克斯的平均。泛用型與沒標籤的對每套陣容都一樣，不參與平均，
+    所以選了之冠之後再拿泛用海克斯，不會把之冠沖淡；全部都是泛用型 → neutral。
     """
     tags: dict[str, AugmentTag] = field(default_factory=dict)
     neutral: float = 50.0
@@ -100,22 +109,28 @@ class TagAugmentScorer:
         tier = self.tiers.get(aid)
         if tier is None or tier not in self.tier_points:
             return fit, note
-        score = self.fit_share * fit + (1 - self.fit_share) * self.tier_points[tier]
-        return round(score, 2), f"{note}（OP.GG {tier} 級）"
+        pull = self.fit_share + (1 - self.fit_share) * self.tier_points[tier] / 100
+        return round(self.neutral + (fit - self.neutral) * pull, 2), f"{note}（OP.GG {tier} 級）"
 
     def _n(self, aid: str) -> str:
         return self.name_of(aid) if self.name_of else aid
 
     def score_one(self, comp: Comp, aid: str) -> tuple[float, str]:
-        if aid in comp.bis_augments:
-            return 100.0, f"{self._n(aid)}：本陣容推薦海克斯"
-        fit, note = self._fit(comp, aid)
-        return self._with_tier(aid, fit, note)
+        return self._score_one(comp, aid)[:2]
 
-    def _fit(self, comp: Comp, aid: str) -> tuple[float, str]:
+    def _score_one(self, comp: Comp, aid: str) -> tuple[float, str, bool]:
+        """(分數, 說明, 有沒有表態)。泛用型與沒標籤的不算表態。"""
+        if aid in comp.bis_augments:
+            return (*self._with_tier(aid, 100.0, f"{self._n(aid)}：本陣容推薦海克斯"), True)
+        fit, note, directional = self._fit(comp, aid)
+        if not directional:
+            return fit, note, False
+        return (*self._with_tier(aid, fit, note), True)
+
+    def _fit(self, comp: Comp, aid: str) -> tuple[float, str, bool]:
         tag = self.tags.get(aid)
         if tag is None:
-            return self.neutral, f"{self._n(aid)}：尚無分類，給中性分"
+            return self.neutral, f"{self._n(aid)}：尚無分類，給中性分", False
         parts, notes = [], []
         if tag.units:
             hit = bool(set(tag.units) & {u.unit_id for u in comp.units})
@@ -134,14 +149,15 @@ class TagAugmentScorer:
             parts.append(100.0 if hit else self.mismatch_score)
             notes.append(f"主C類型{'相符' if hit else '不符'}({tag.carry_type})")
         if not parts:
-            return self.generic_score, f"{self._n(aid)}：泛用型"
-        return sum(parts) / len(parts), f"{self._n(aid)}：" + "、".join(notes)
+            return self.generic_score, f"{self._n(aid)}：泛用型", False
+        return sum(parts) / len(parts), f"{self._n(aid)}：" + "、".join(notes), True
 
     def score(self, comp: Comp, augments: list[str]) -> tuple[float, list[str]]:
         if not augments:
             return self.neutral, []
-        res = [self.score_one(comp, a) for a in augments]
-        return round(sum(s for s, _ in res) / len(res), 2), [n for _, n in res]
+        res = [self._score_one(comp, a) for a in augments]
+        told = [s for s, _, directional in res if directional]
+        return (round(sum(told) / len(told), 2) if told else self.neutral), [n for _, n, _ in res]
 
 
 # ====================================================================== S_item
@@ -224,8 +240,10 @@ def score_items(comp: Comp, state: PlayerState, db: MetaDB, cfg: ScoringConfig) 
 
     # --- 3. 計分與輸出
     total_w = sum(weights[s.unit_idx] for s in slots)
+    full_w = cfg.slots_per_unit * sum(cfg.rank_weights[min(i, len(cfg.rank_weights) - 1)]
+                                      for i in range(cfg.max_item_units))
     got = sum(weights[s.unit_idx] * s.value() for s in slots)
-    s_item = round(100 * got / total_w, 2) if total_w else 0.0
+    s_item = round(100 * got / max(total_w, full_w), 2) if total_w else 0.0
 
     plans, slammable, missing, order = [], [], Counter(), []
     for i, u in enumerate(units):
@@ -310,19 +328,23 @@ def stage_penalty(comp: Comp, stage: str | None, cfg: ScoringConfig) -> tuple[fl
     if st is None or not m or int(m.group(1)) not in cfg.reroll_windows:
         return 0.0, ""
     lvl = int(m.group(1))
-    start, full = cfg.reroll_windows[lvl]
-    if st < start:
+    # 用「第幾回合」內插：4.1 − 3.7 在數字上差 0.4，其實只隔一回合
+    start, full, now = (stage_round(f"{int(x)}-{round(x * 10) % 10}") for x in (*cfg.reroll_windows[lvl], st))
+    if now <= start:
         return 0.0, ""
-    frac = min(1.0, (st - start) / (full - start)) if full > start else 1.0
-    pen = round(cfg.stage_penalty_max * max(frac, 0.3), 2)
+    frac = min(1.0, (now - start) / (full - start)) if full > start else 1.0
+    pen = round(cfg.stage_penalty_max * frac, 2)
     return pen, f"{REROLL_COST[lvl]}賭陣時機已過（{stage}），除非場上已有 2 星主力，否則別轉"
 
 
 # ====================================================================== 總分
 
 def match_comp(comp: Comp, state: PlayerState, db: MetaDB, cfg: ScoringConfig | None = None,
-               aug_scorer: AugmentScorer | None = None) -> CompMatchResult:
+               aug_scorer: AugmentScorer | None = None, fcfg: ForecastConfig | None = None,
+               _memo: dict | None = None) -> CompMatchResult:
+    """單一陣容的契合度與預估。單獨呼叫時裝備／海克斯優勢為 0；陣容之間的消長由 rank_comps 補上。"""
     cfg = cfg or ScoringConfig()
+    fcfg = fcfg or forecast_config(db)
     aug_scorer = aug_scorer or TagAugmentScorer(db.augment_tags, neutral=cfg.neutral_augment,
                                                 tiers=db.augment_tiers, name_of=db.augment_name_of)
     it = score_items(comp, state, db, cfg)
@@ -353,7 +375,20 @@ def match_comp(comp: Comp, state: PlayerState, db: MetaDB, cfg: ScoringConfig | 
     if contest:
         reasons.append(f"高同行警示：平均每場 {comp.stats.pick_rate} 人使用，建議提前半階段（如 4-1）開始刷牌")
 
+    base = base_placement(comp, fcfg)
+    rc, sv = plan(comp, state, db, fcfg, base, _memo)
+    if rc:                                  # 有到位率：時機已算在裡面，只剩晚刷多掉血的代價
+        late = rc["late_places"]
+    else:                                   # 沒填等級金幣：沿用舊的回合規則
+        late = fcfg.late_reroll_places * pen / cfg.stage_penalty_max if cfg.stage_penalty_max else 0.0
+    p_reach, p_ref, p_surv = (rc or {}).get("p"), (rc or {}).get("ref"), (sv or {}).get("p")
+    places = (rc or {}).get("places")
+    strength, exp = expected_placement(base, it["s_item"], s_aug, it["s_item"], s_aug, places, p_surv, late, fcfg)
+
     return CompMatchResult(
+        expected_placement=exp, strength=strength, base_placement=round(base, 3), p_reach=p_reach,
+        p_reach_ref=p_ref, reach_places=places, p_survive=p_surv, late_places=round(late, 3),
+        forecast={k: v for k, v in (("reach", rc), ("survive", sv)) if v},
         comp_id=comp.comp_id, name=comp.name, playstyle=comp.playstyle, total_score=total,
         s_item=it["s_item"], s_augment=s_aug, s_meta=s_meta,
         stats=dict(pick_rate=comp.stats.pick_rate, avg_placement=comp.stats.avg_placement,
@@ -368,9 +403,43 @@ def match_comp(comp: Comp, state: PlayerState, db: MetaDB, cfg: ScoringConfig | 
 
 
 def rank_comps(db: MetaDB, state: PlayerState, cfg: ScoringConfig | None = None,
-               aug_scorer: AugmentScorer | None = None) -> list[CompMatchResult]:
-    res = [match_comp(c, state, db, cfg, aug_scorer) for c in db.comps]
-    return sorted(res, key=lambda r: (r.total_score, r.s_meta), reverse=True)
+               aug_scorer: AugmentScorer | None = None, fcfg: ForecastConfig | None = None) -> list[CompMatchResult]:
+    """依預估名次由好到壞排序；同名次時契合度高的在前。"""
+    fcfg = fcfg or forecast_config(db)
+    memo: dict = {}
+    res = [match_comp(c, state, db, cfg, aug_scorer, fcfg, memo) for c in db.comps]
+    if res:
+        ref_item = sum(r.s_item for r in res) / len(res)        # 裝備／海克斯只算相對優勢：
+        ref_aug = sum(r.s_augment for r in res) / len(res)      # 你的東西比較適合哪一套
+        for r in res:
+            r.strength, r.expected_placement = expected_placement(
+                r.base_placement, r.s_item, r.s_augment, ref_item, ref_aug,
+                r.reach_places, r.p_survive, r.late_places, fcfg)
+    return sorted(res, key=lambda r: (r.expected_placement, -r.total_score, -r.s_meta))
+
+
+def reach_note(r: CompMatchResult) -> str:
+    """到得了嗎的一句話說明（面板與 AI 教練共用）。"""
+    rc = r.forecast.get("reach")
+    if not rc:
+        return ""
+    late = f"（比表定 {rc['spike']} 晚，多掉的血 +{rc['late_places']:.1f} 名）" if rc["delay"] else ""
+    when = f"存到 {rc['when']} 再刷{late}，" if rc["when"] else "現在刷，"
+    units = "、".join(f"{u['unit']} {u['star']}★ " + ("已到位" if not u["need"] else f"差 {u['need']} 張 {u['p']:.0%}")
+                      for u in rc["units"])
+    held = "" if rc["units_entered"] else "；沒填張數的以一般情況估"
+    return f"{when}{rc['level']} 等約 {rc['roll_gold']} 金可刷 {rc['shops']} 次：{units}{held}"
+
+
+def survive_note(r: CompMatchResult) -> str:
+    sv = r.forecast.get("survive")
+    if not sv:
+        return ""
+    after = f"只估到刷完後 {sv['buffer']} 場"
+    if not sv["fights"]:
+        return f"現在刷，{after}"
+    return (f"到 {sv['when']} 前還有 {sv['fights']} 場，場上{BOARD_ZH[sv['board']]}，"
+            f"到時約剩 {sv['hp_then']} 血；{after}")
 
 
 STATUS_ZH = {"owned": "已持有", "craftable": "可立即合成", "need": "缺散件", "wanted": "可遇不可求"}
@@ -386,7 +455,15 @@ def to_llm_context(db: MetaDB, state: PlayerState, results: Iterable[CompMatchRe
                    "loose_components_zh": {name(k): v for k, v in state.loose_components.items() if v},
                    "completed_items_zh": [name(i) for i in state.completed_items]},
         "recommendations": [{
-            "rank": i + 1, "comp": r.name, "playstyle": r.playstyle, "score": r.total_score,
+            "rank": i + 1, "comp": r.name, "playstyle": r.playstyle,
+            "expected_placement": round(r.expected_placement, 1),
+            "forecast": {
+                "strength_placement": round(r.strength, 1),
+                "reach": None if r.p_reach is None else {
+                    "p": r.p_reach, "typical_p": r.p_reach_ref, "note": reach_note(r)},
+                "survive": None if r.p_survive is None else {"p": r.p_survive, "note": survive_note(r)},
+            },
+            "score": r.total_score,
             "breakdown": {"item": r.s_item, "augment": r.s_augment, "meta": r.s_meta},
             "slammable_now": [f"{s['item_name']}→{s['unit']}" for s in r.slammable_now],
             "missing_components": {name(k): v for k, v in r.missing_components.items()},

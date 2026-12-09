@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from core.matcher import STATUS_ZH, rank_comps, to_llm_context
+from core.matcher import STATUS_ZH, rank_comps, reach_note, survive_note, to_llm_context
 from core.models import MetaDB, PlayerState
 
 ROOT = Path(__file__).parent
@@ -21,7 +21,12 @@ state = PlayerState(
 )
 results = rank_comps(db, state)
 for r in results[:3]:
-    print(f"{r.name:<12} 總分 {r.total_score:6.2f} | 裝備 {r.s_item:6.2f} 海克斯 {r.s_augment:5.1f} 版本 {r.s_meta:5.1f}")
+    pct = lambda p: "—" if p is None else f"{p:.0%}"
+    print(f"{r.name:<12} 預估 {r.expected_placement:.1f} 名 | 到得了 {pct(r.p_reach)}（一般 {pct(r.p_reach_ref)}）"
+          f" 到位後 {r.strength:.1f} 名 撐得到 {pct(r.p_survive)} | 契合：裝備 {r.s_item:.0f} 海克斯 {r.s_augment:.0f}")
+    for note in (reach_note(r), survive_note(r)):
+        if note:
+            print(f"    {note}")
     for s in r.slammable_now:
         print(f"    可立即合成：{s['item_name']} → {s['unit']}")
     print("    缺件：", {db.name_of(k): v for k, v in r.missing_components.items()})

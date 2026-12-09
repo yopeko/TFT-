@@ -36,6 +36,7 @@ class Unit:
     alt_items: tuple[str, ...] = ()
     emblem_items: tuple[str, ...] = ()       # 推薦徽章（分開推薦，不佔一般裝備欄位）
     artifact_items: tuple[str, ...] = ()     # 推薦神器（分開推薦，不佔一般裝備欄位）
+    unlock: bool = False                     # 要先解鎖才會進商店（影響同費牌池大小）
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Unit":
@@ -45,6 +46,7 @@ class Unit:
             pos=tuple(d["pos"]) if d.get("pos") else None,
             bis_items=tuple(d.get("bis_items", [])), alt_items=tuple(d.get("alt_items", [])),
             emblem_items=tuple(d.get("emblem_items", [])), artifact_items=tuple(d.get("artifact_items", [])),
+            unlock=bool(d.get("unlock", False)),
         )
 
 
@@ -53,6 +55,7 @@ class CompStats:
     pick_rate: float        # 每場（8 人）平均使用人數
     avg_placement: float    # 1~8
     top4_rate: float        # 0~1
+    games: int = 0          # 樣本場數（0 = 不知道，名次不做樣本收縮）
 
 
 @dataclass(frozen=True)
@@ -67,6 +70,7 @@ class Comp:
     units: tuple[Unit, ...]
     bis_augments: tuple[str, ...]
     synergy_traits: tuple[str, ...]
+    calib: dict[str, Any] = field(default_factory=dict, compare=False)   # 對局資料整理出的一般打法（沒有 = 用規則常數）
 
     @property
     def style(self) -> str:
@@ -93,10 +97,11 @@ class Comp:
             comp_id=d["comp_id"], name=d.get("name", d["comp_id"]), playstyle=d.get("playstyle", ""),
             carry_type=d.get("carry_type", ""),
             stats=CompStats(float(st.get("pick_rate", 0)), float(st.get("avg_placement", 4.5)),
-                            float(st.get("top4_rate", 0.5))),
+                            float(st.get("top4_rate", 0.5)), int(st.get("games", 0) or 0)),
             level_timings=dict(tempo.get("level_timings", {})), roll_notes=tempo.get("roll_notes", ""),
             units=tuple(Unit.from_dict(u) for u in d.get("units", [])),
             bis_augments=tuple(aug.get("bis_augments", [])), synergy_traits=tuple(aug.get("synergy_traits", [])),
+            calib=dict(d.get("calib") or {}),
         )
 
 
@@ -127,6 +132,8 @@ class MetaDB:
     augment_tags: dict[str, AugmentTag] = field(default_factory=dict)
     augment_tiers: dict[str, str] = field(default_factory=dict)    # id → OP.GG 評級（augment_tiers.json）
     augment_names: dict[str, str] = field(default_factory=dict)    # id → 中文名（augments_all.json）
+    unit_pool: dict[int, tuple[int, int]] = field(default_factory=dict)   # 費用階級 → (每隻張數, 免解鎖英雄數)
+    calib: dict[str, Any] = field(default_factory=dict)            # 全域校準值（shrink_k、prior_place）
 
     def name_of(self, item_id: str) -> str:
         return self.item_names.get(item_id, item_id)
@@ -142,6 +149,8 @@ class MetaDB:
             item_names=dict(d.get("item_names", {})),
             comps=[Comp.from_dict(c) for c in d.get("comps", [])],
             augment_tags={t["id"]: AugmentTag.from_dict(t) for t in (augment_tags or [])},
+            unit_pool={int(k): (int(v["copies"]), int(v["base_units"])) for k, v in (d.get("pool") or {}).items()},
+            calib=dict(d.get("calib") or {}),
         )
 
     @classmethod
@@ -188,16 +197,21 @@ class PlayerState:
     level: int | None = None
     gold: int | None = None
     hp: int | None = None
+    units: Counter = field(default_factory=Counter)              # 手上主力英雄張數（2 星 = 3 張）；空 = 沒填
+    board: str | None = None                                      # 場上戰力自評：weak / even / strong
 
     def __post_init__(self) -> None:
         if not isinstance(self.loose_components, Counter):
             self.loose_components = Counter(self.loose_components)
+        if not isinstance(self.units, Counter):
+            self.units = Counter(self.units)
         if len(self.augments) > 3:
             raise ValueError("海克斯最多 3 個")
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["loose_components"] = dict(self.loose_components)
+        d["units"] = {k: v for k, v in self.units.items() if v}
         return d
 
 
@@ -251,6 +265,16 @@ class CompMatchResult:
     reasons: list[str]
     stage_penalty: float = 0.0                # 回合太晚、賭陣時機已過的扣分
     stage_note: str = ""
+    # ---- 三段式預估（core/forecast.py）；排名依 expected_placement，越小越好
+    expected_placement: float = 4.5           # 預估名次
+    strength: float = 4.5                     # 到了多強：收縮後平均名次 − 裝備／海克斯優勢
+    base_placement: float = 4.5               # 依樣本數收縮後的平均名次
+    p_reach: float | None = None              # 到得了嗎：主力到位率；None = 沒填等級或金幣
+    p_reach_ref: float | None = None          # 一般玩家的到位率（同一個模型算的）
+    reach_places: float | None = None         # 到位率和一般情況的差距，換算成幾名（正 = 比一般差）
+    p_survive: float | None = None            # 撐得到嗎；None = 沒填血量或回合
+    late_places: float = 0.0                  # 沒有到位率時，沿用舊回合規則扣的名次
+    forecast: dict[str, Any] = field(default_factory=dict)    # {"reach": {...}, "survive": {...}} 明細
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "updated_at": "2026-12-08T05:54:30+00:00",
+    "updated_at": "2026-12-09T09:58:11+00:00",
     "patch": "rls-19.1.0.6056524.Set19.Shipping.pbe",
     "set": "TFTSet19",
     "rank_tier": "MetaTFT queue 1100（積分排位，大師以上）",
     "rank": "master",
-    "rank_sample": 5560,
+    "rank_sample": 14456,
     "source": "MetaTFT comps_data / comps_stats API + MetaTFT 圖鑑（python -m etl.metatft_comps 產生）",
     "pick_rate_unit": "每場對局（8 人）平均有幾位玩家使用此陣容；>1.3 視為高同行",
     "pos_convention": "MetaTFT 不提供站位，pos 留空",
@@ -356,6 +356,41 @@
       "DA_Component_RecurveBow"
     ]
   },
+  "pool": {
+    "1": {
+      "copies": 30,
+      "base_units": 14,
+      "unlock_units": 1
+    },
+    "2": {
+      "copies": 25,
+      "base_units": 13,
+      "unlock_units": 5
+    },
+    "3": {
+      "copies": 18,
+      "base_units": 14,
+      "unlock_units": 2
+    },
+    "4": {
+      "copies": 10,
+      "base_units": 13,
+      "unlock_units": 9
+    },
+    "5": {
+      "copies": 9,
+      "base_units": 8,
+      "unlock_units": 15
+    }
+  },
+  "calib": {
+    "shrink_k": 180,
+    "prior_place": 4.488,
+    "shrink_comps": 45,
+    "source": "名次收縮：本段位 comps_stats；各陣容一般打法：MetaTFT comp_details（全段位，只取占比與名次差）",
+    "comps": 20,
+    "games": 2611838
+  },
   "comps": [
     {
       "comp_id": "metatft_430001",
@@ -363,10 +398,10 @@
       "playstyle": "Fast 8",
       "carry_type": "AP",
       "stats": {
-        "pick_rate": 1.04,
-        "avg_placement": 4.577,
-        "top4_rate": 0.4675,
-        "games": 723
+        "pick_rate": 0.988,
+        "avg_placement": 4.574,
+        "top4_rate": 0.4801,
+        "games": 1785
       },
       "tempo": {
         "level_timings": {},
@@ -391,8 +426,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 34498,
-          "build_avg": 3.9042
+          "build_games": 45521,
+          "build_avg": 3.914
         },
         {
           "unit_id": "DA_Alune19",
@@ -400,6 +435,7 @@
           "cost": 4,
           "role": "secondary_carry",
           "priority": 2,
+          "unlock": true,
           "bis_items": [
             "DA_Morellonomicon",
             "DA_SpearOfShojin",
@@ -412,8 +448,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 11795,
-          "build_avg": 3.6382
+          "build_games": 14486,
+          "build_avg": 3.6138
         },
         {
           "unit_id": "DA_Garen19",
@@ -433,8 +469,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 38349,
-          "build_avg": 3.7748
+          "build_games": 52997,
+          "build_avg": 3.7898
         },
         {
           "unit_id": "DA_Leona19",
@@ -454,8 +490,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 2948,
-          "build_avg": 3.9108
+          "build_games": 3627,
+          "build_avg": 3.8936
         },
         {
           "unit_id": "DA_KSante19",
@@ -501,6 +537,112 @@
           "DA_Mosher19",
           "DA_Prodigy19"
         ]
+      },
+      "calib": {
+        "games": 333707,
+        "rolls": {
+          "7": 0.81,
+          "8": 26.77,
+          "9": 7.94,
+          "10": 0.94
+        },
+        "level_at": {
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "4-2",
+          "9": "5-6"
+        },
+        "units": {
+          "DA_Garen19": {
+            "on": 0.986,
+            "stars": [
+              0.171,
+              0.81,
+              0.005
+            ],
+            "star": 2,
+            "hit": 0.815,
+            "gap": 2.26
+          },
+          "DA_Leona19": {
+            "on": 0.984,
+            "stars": [
+              0.259,
+              0.723,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.725,
+            "gap": 2.03
+          },
+          "DA_Alune19": {
+            "on": 0.982,
+            "stars": [
+              0.144,
+              0.837,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.838,
+            "gap": 2.03
+          },
+          "DA_19_Ahri": {
+            "on": 0.98,
+            "stars": [
+              0.165,
+              0.808,
+              0.008
+            ],
+            "star": 2,
+            "hit": 0.816,
+            "gap": 2.48
+          },
+          "DA_KSante19": {
+            "on": 0.956,
+            "stars": [
+              0.23,
+              0.725,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.725,
+            "gap": 1.06
+          },
+          "DA_Malzahar19": {
+            "on": 0.897,
+            "stars": [
+              0.183,
+              0.712,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.715,
+            "gap": 0.88
+          },
+          "DA_Yone19": {
+            "on": 0.823,
+            "stars": [
+              0.236,
+              0.584,
+              0.003
+            ],
+            "star": 2,
+            "hit": 0.586,
+            "gap": 1.14
+          },
+          "DA_Viego19": {
+            "on": 0.646,
+            "stars": [
+              0.21,
+              0.435,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.646,
+            "gap": -0.17
+          }
+        }
       }
     },
     {
@@ -509,10 +651,10 @@
       "playstyle": "Fast 8",
       "carry_type": "AD",
       "stats": {
-        "pick_rate": 0.797,
-        "avg_placement": 4.383,
-        "top4_rate": 0.5469,
-        "games": 554
+        "pick_rate": 0.753,
+        "avg_placement": 4.372,
+        "top4_rate": 0.5467,
+        "games": 1361
       },
       "tempo": {
         "level_timings": {},
@@ -525,6 +667,7 @@
           "cost": 4,
           "role": "carry",
           "priority": 1,
+          "unlock": true,
           "bis_items": [
             "DA_GuinsoosRageblade",
             "DA_KrakensFury",
@@ -541,8 +684,8 @@
           "artifact_items": [
             "DA_Artifact_GoldCollector"
           ],
-          "build_games": 41442,
-          "build_avg": 4.1106
+          "build_games": 52572,
+          "build_avg": 4.1284
         },
         {
           "unit_id": "DA_Graves19",
@@ -562,8 +705,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 11269,
-          "build_avg": 3.857
+          "build_games": 13954,
+          "build_avg": 3.8557
         },
         {
           "unit_id": "DA_Pyke19",
@@ -571,20 +714,21 @@
           "cost": 5,
           "role": "secondary_carry",
           "priority": 3,
+          "unlock": true,
           "bis_items": [
-            "DA_Deathblade",
             "DA_EdgeOfNight",
-            "DA_HandOfJustice"
+            "DA_HandOfJustice",
+            "DA_SteraksGage"
           ],
           "alt_items": [
             "DA_ThiefsGloves",
-            "DA_SteraksGage",
-            "DA_Bloodthirster"
+            "DA_Bloodthirster",
+            "DA_InfinityEdge"
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 723,
-          "build_avg": 3.0927
+          "build_games": 1813,
+          "build_avg": 3.305
         },
         {
           "unit_id": "DA_Zac19",
@@ -592,6 +736,7 @@
           "cost": 4,
           "role": "tank",
           "priority": 4,
+          "unlock": true,
           "bis_items": [
             "DA_GargoyleStoneplate",
             "DA_SpiritVisage",
@@ -604,8 +749,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 10666,
-          "build_avg": 3.9362
+          "build_games": 14232,
+          "build_avg": 3.925
         },
         {
           "unit_id": "DA_Gnar19",
@@ -653,6 +798,123 @@
           "DA_Renegade19",
           "DA_Trickshot19"
         ]
+      },
+      "calib": {
+        "games": 258462,
+        "rolls": {
+          "7": 0.96,
+          "8": 25.47,
+          "9": 12.46,
+          "10": 1.87
+        },
+        "level_at": {
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "4-2",
+          "9": "5-3"
+        },
+        "units": {
+          "DA_Vayne19": {
+            "on": 0.997,
+            "stars": [
+              0.102,
+              0.889,
+              0.006
+            ],
+            "star": 2,
+            "hit": 0.895,
+            "gap": 2.61
+          },
+          "DA_Zac19": {
+            "on": 0.996,
+            "stars": [
+              0.112,
+              0.882,
+              0.003
+            ],
+            "star": 2,
+            "hit": 0.885,
+            "gap": 2.41
+          },
+          "DA_Graves19": {
+            "on": 0.996,
+            "stars": [
+              0.156,
+              0.829,
+              0.011
+            ],
+            "star": 2,
+            "hit": 0.84,
+            "gap": 2.36
+          },
+          "DA_Olaf19": {
+            "on": 0.978,
+            "stars": [
+              0.199,
+              0.773,
+              0.006
+            ],
+            "star": 2,
+            "hit": 0.779,
+            "gap": 0.87
+          },
+          "DA_Yorick19": {
+            "on": 0.975,
+            "stars": [
+              0.196,
+              0.774,
+              0.005
+            ],
+            "star": 2,
+            "hit": 0.779,
+            "gap": 1.94
+          },
+          "DA_Taric19": {
+            "on": 0.97,
+            "stars": [
+              0.251,
+              0.713,
+              0.006
+            ],
+            "star": 2,
+            "hit": 0.719,
+            "gap": 0.68
+          },
+          "DA_Pyke19": {
+            "on": 0.92,
+            "stars": [
+              0.531,
+              0.389,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.92,
+            "gap": 1.64
+          },
+          "DA_Gnar19": {
+            "on": 0.882,
+            "stars": [
+              0.215,
+              0.66,
+              0.006
+            ],
+            "star": 2,
+            "hit": 0.667,
+            "gap": 0.61
+          },
+          "DA_TwistedFate19": {
+            "on": 0.598,
+            "stars": [
+              0.304,
+              0.294,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.598,
+            "gap": 1.96
+          }
+        }
       }
     },
     {
@@ -661,10 +923,10 @@
       "playstyle": "Fast 9",
       "carry_type": "AD",
       "stats": {
-        "pick_rate": 0.665,
-        "avg_placement": 4.175,
-        "top4_rate": 0.5346,
-        "games": 462
+        "pick_rate": 0.584,
+        "avg_placement": 4.16,
+        "top4_rate": 0.5398,
+        "games": 1056
       },
       "tempo": {
         "level_timings": {},
@@ -687,12 +949,10 @@
             "DA_HandOfJustice",
             "DA_EdgeOfNight"
           ],
-          "emblem_items": [
-            "DA_Mosher19_Emblem"
-          ],
+          "emblem_items": [],
           "artifact_items": [],
-          "build_games": 2673,
-          "build_avg": 3.6487
+          "build_games": 3470,
+          "build_avg": 3.6784
         },
         {
           "unit_id": "DA_Zeri19",
@@ -716,8 +976,8 @@
           "artifact_items": [
             "DA_Artifact_GoldCollector"
           ],
-          "build_games": 1455,
-          "build_avg": 3.1979
+          "build_games": 1901,
+          "build_avg": 3.3009
         },
         {
           "unit_id": "DA_DrMundo19",
@@ -739,8 +999,8 @@
             "DA_Juggernaut19_Emblem"
           ],
           "artifact_items": [],
-          "build_games": 491,
-          "build_avg": 2.3462
+          "build_games": 618,
+          "build_avg": 2.4434
         },
         {
           "unit_id": "DA_Bard19",
@@ -801,167 +1061,125 @@
           "DA_Manager19",
           "DA_Swiftstriker19"
         ]
-      }
-    },
-    {
-      "comp_id": "metatft_430007",
-      "name": "爵士樂 吉茵珂絲",
-      "playstyle": "Fast 8",
-      "carry_type": "AP",
-      "stats": {
-        "pick_rate": 0.532,
-        "avg_placement": 4.635,
-        "top4_rate": 0.4811,
-        "games": 370
       },
-      "tempo": {
-        "level_timings": {},
-        "roll_notes": "MetaTFT 建議節奏：Fast 8"
-      },
-      "units": [
-        {
-          "unit_id": "DA_Mel19",
-          "name": "梅爾",
-          "cost": 4,
-          "role": "carry",
-          "priority": 1,
-          "bis_items": [
-            "DA_Morellonomicon",
-            "DA_SpearOfShojin",
-            "DA_VoidStaff"
-          ],
-          "alt_items": [
-            "DA_RedBuff",
-            "DA_JeweledGauntlet",
-            "DA_BlueBuff"
-          ],
-          "emblem_items": [],
-          "artifact_items": [],
-          "build_games": 2335,
-          "build_avg": 3.5045
+      "calib": {
+        "games": 262280,
+        "rolls": {
+          "6": 0.62,
+          "7": 0.73,
+          "8": 3.33,
+          "9": 22.88,
+          "10": 4.3
         },
-        {
-          "unit_id": "DA_Jinx19",
-          "name": "吉茵珂絲",
-          "cost": 4,
-          "role": "secondary_carry",
-          "priority": 2,
-          "bis_items": [
-            "DA_GuinsoosRageblade",
-            "DA_InfinityEdge",
-            "DA_LastWhisper"
-          ],
-          "alt_items": [
-            "DA_Deathblade",
-            "DA_KrakensFury",
-            "DA_GiantSlayer"
-          ],
-          "emblem_items": [
-            "DA_Mosher19_Emblem"
-          ],
-          "artifact_items": [
-            "DA_Artifact_GoldCollector"
-          ],
-          "build_games": 2276,
-          "build_avg": 3.5918
+        "level_at": {
+          "4": "2-1",
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "4-2",
+          "9": "5-1"
         },
-        {
-          "unit_id": "DA_Yuumi19",
-          "name": "悠咪",
-          "cost": 4,
-          "role": "secondary_carry",
-          "priority": 3,
-          "bis_items": [
-            "DA_JeweledGauntlet",
-            "DA_SpearOfShojin",
-            "DA_StrikersFlail"
-          ],
-          "alt_items": [
-            "DA_Morellonomicon",
-            "DA_VoidStaff",
-            "DA_BlueBuff"
-          ],
-          "emblem_items": [
-            "DA_Oceansong19_Emblem"
-          ],
-          "artifact_items": [],
-          "build_games": 1314,
-          "build_avg": 3.5974
-        },
-        {
-          "unit_id": "DA_Shyvana19",
-          "name": "希瓦娜",
-          "cost": 4,
-          "role": "tank",
-          "priority": 4,
-          "bis_items": [
-            "DA_GargoyleStoneplate",
-            "DA_SpiritVisage",
-            "DA_WarmogsArmor"
-          ],
-          "alt_items": [
-            "DA_Crownguard",
-            "DA_ProtectorsVow",
-            "DA_SunfireCape"
-          ],
-          "emblem_items": [],
-          "artifact_items": [],
-          "build_games": 11779,
-          "build_avg": 4.0362
-        },
-        {
-          "unit_id": "DA_Annie19",
-          "name": "安妮",
-          "cost": 2,
-          "role": "tank",
-          "priority": 99
-        },
-        {
-          "unit_id": "DA_Braum19",
-          "name": "布郎姆",
-          "cost": 3,
-          "role": "tank",
-          "priority": 99
-        },
-        {
-          "unit_id": "DA_Galio19",
-          "name": "加里歐",
-          "cost": 3,
-          "role": "tank",
-          "priority": 99
-        },
-        {
-          "unit_id": "DA_Lucian19",
-          "name": "路西恩",
-          "cost": 2,
-          "role": "flex",
-          "priority": 99
-        },
-        {
-          "unit_id": "DA_Smeech19",
-          "name": "斯米奇",
-          "cost": 7,
-          "role": "flex",
-          "priority": 99
+        "units": {
+          "DA_Galio19": {
+            "on": 0.82,
+            "stars": [
+              0.313,
+              0.506,
+              0.0
+            ],
+            "star": 2,
+            "hit": 0.507,
+            "gap": 1.08
+          },
+          "DA_Zeri19": {
+            "on": 0.817,
+            "stars": [
+              0.308,
+              0.507,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.509,
+            "gap": 2.57
+          },
+          "DA_Leona19": {
+            "on": 0.806,
+            "stars": [
+              0.341,
+              0.465,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.806,
+            "gap": 0.69
+          },
+          "DA_DrMundo19": {
+            "on": 0.802,
+            "stars": [
+              0.337,
+              0.464,
+              0.002
+            ],
+            "star": 1,
+            "hit": 0.802,
+            "gap": 1.27
+          },
+          "DA_Jax19": {
+            "on": 0.746,
+            "stars": [
+              0.337,
+              0.406,
+              0.002
+            ],
+            "star": 1,
+            "hit": 0.746,
+            "gap": 0.21
+          },
+          "DA_Vi19": {
+            "on": 0.732,
+            "stars": [
+              0.3,
+              0.431,
+              0.001
+            ],
+            "star": 1,
+            "hit": 0.732,
+            "gap": 0.94
+          },
+          "DA_Bard19": {
+            "on": 0.72,
+            "stars": [
+              0.342,
+              0.378,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.72,
+            "gap": -0.23
+          },
+          "DA_Nunu19": {
+            "on": 0.694,
+            "stars": [
+              0.28,
+              0.413,
+              0.001
+            ],
+            "star": 1,
+            "hit": 0.694,
+            "gap": 1.1
+          },
+          "DA_Gragas19": {
+            "on": 0.271,
+            "stars": [
+              0.141,
+              0.129,
+              0.001
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          }
         }
-      ],
-      "augments": {
-        "bis_augments": [
-          "DA_19_JazzCirclet",
-          "DA_19_JazzCrown",
-          "DA_Jazz19_DigOnThis"
-        ],
-        "synergy_traits": [
-          "DA_Arcanist19",
-          "DA_Encore19",
-          "DA_Frontman19",
-          "DA_Hitmaker19",
-          "DA_Illbeats19",
-          "DA_IonicSpark19",
-          "DA_Jazz19",
-          "DA_Juggernaut19",
-          "DA_RnB19"
-        ]
       }
     },
     {
@@ -970,10 +1188,10 @@
       "playstyle": "Fast 8",
       "carry_type": "AD",
       "stats": {
-        "pick_rate": 0.499,
-        "avg_placement": 4.729,
-        "top4_rate": 0.4294,
-        "games": 347
+        "pick_rate": 0.522,
+        "avg_placement": 4.638,
+        "top4_rate": 0.4687,
+        "games": 943
       },
       "tempo": {
         "level_timings": {},
@@ -1003,8 +1221,8 @@
           "artifact_items": [
             "DA_Artifact_GoldCollector"
           ],
-          "build_games": 8301,
-          "build_avg": 3.0342
+          "build_games": 11189,
+          "build_avg": 2.9807
         },
         {
           "unit_id": "DA_Vladimir19",
@@ -1012,6 +1230,7 @@
           "cost": 5,
           "role": "secondary_carry",
           "priority": 2,
+          "unlock": true,
           "bis_items": [
             "DA_BlueBuff",
             "DA_Morellonomicon",
@@ -1026,8 +1245,8 @@
             "DA_Mosher19_Emblem"
           ],
           "artifact_items": [],
-          "build_games": 3022,
-          "build_avg": 2.5761
+          "build_games": 4064,
+          "build_avg": 2.5298
         },
         {
           "unit_id": "DA_Mel19",
@@ -1047,8 +1266,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 2273,
-          "build_avg": 3.8377
+          "build_games": 3226,
+          "build_avg": 3.8112
         },
         {
           "unit_id": "DA_Thresh19",
@@ -1056,6 +1275,7 @@
           "cost": 4,
           "role": "tank",
           "priority": 4,
+          "unlock": true,
           "bis_items": [
             "DA_Crownguard",
             "DA_GargoyleStoneplate",
@@ -1068,8 +1288,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 73577,
-          "build_avg": 4.0128
+          "build_games": 99637,
+          "build_avg": 3.9939
         },
         {
           "unit_id": "DA_Galio19",
@@ -1104,7 +1324,8 @@
           "name": "斯米奇",
           "cost": 7,
           "role": "flex",
-          "priority": 99
+          "priority": 99,
+          "unlock": true
         }
       ],
       "augments": {
@@ -1123,6 +1344,403 @@
           "DA_RnB19",
           "DA_Virtuosos19"
         ]
+      },
+      "calib": {
+        "games": 358349,
+        "rolls": {
+          "7": 0.43,
+          "8": 21.36,
+          "9": 10.02,
+          "10": 1.13
+        },
+        "level_at": {
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-6",
+          "8": "4-2",
+          "9": "5-5"
+        },
+        "units": {
+          "DA_Thresh19": {
+            "on": 0.994,
+            "stars": [
+              0.107,
+              0.883,
+              0.004
+            ],
+            "star": 2,
+            "hit": 0.887,
+            "gap": 2.65
+          },
+          "DA_Jhin19": {
+            "on": 0.986,
+            "stars": [
+              0.145,
+              0.832,
+              0.009
+            ],
+            "star": 2,
+            "hit": 0.841,
+            "gap": 2.49
+          },
+          "DA_Vladimir19": {
+            "on": 0.969,
+            "stars": [
+              0.628,
+              0.341,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.969,
+            "gap": 1.97
+          },
+          "DA_Galio19": {
+            "on": 0.962,
+            "stars": [
+              0.219,
+              0.742,
+              0.0
+            ],
+            "star": 2,
+            "hit": 0.743,
+            "gap": 1.06
+          },
+          "DA_Nasus19": {
+            "on": 0.949,
+            "stars": [
+              0.174,
+              0.771,
+              0.004
+            ],
+            "star": 2,
+            "hit": 0.775,
+            "gap": 1.02
+          },
+          "DA_Lucian19": {
+            "on": 0.949,
+            "stars": [
+              0.366,
+              0.581,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.582,
+            "gap": 0.6
+          },
+          "DA_Mel19": {
+            "on": 0.912,
+            "stars": [
+              0.308,
+              0.602,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.603,
+            "gap": 1.43
+          },
+          "DA_KSante19": {
+            "on": 0.905,
+            "stars": [
+              0.227,
+              0.677,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.678,
+            "gap": 1.08
+          },
+          "DA_Smeech19": {
+            "on": 0.468,
+            "stars": [
+              0.271,
+              0.197,
+              0.0
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          }
+        }
+      }
+    },
+    {
+      "comp_id": "metatft_430007",
+      "name": "爵士樂 吉茵珂絲",
+      "playstyle": "Fast 8",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.513,
+        "avg_placement": 4.653,
+        "top4_rate": 0.4649,
+        "games": 927
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Jinx19",
+          "name": "吉茵珂絲",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "unlock": true,
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_LastWhisper"
+          ],
+          "alt_items": [
+            "DA_Deathblade",
+            "DA_KrakensFury",
+            "DA_GiantSlayer"
+          ],
+          "emblem_items": [
+            "DA_Mosher19_Emblem"
+          ],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 2873,
+          "build_avg": 3.6366
+        },
+        {
+          "unit_id": "DA_Mel19",
+          "name": "梅爾",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin",
+            "DA_VoidStaff"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 2712,
+          "build_avg": 3.5011
+        },
+        {
+          "unit_id": "DA_Yuumi19",
+          "name": "悠咪",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 3,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_RabadonsDeathcap",
+            "DA_SpearOfShojin"
+          ],
+          "alt_items": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [
+            "DA_Oceansong19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 1200,
+          "build_avg": 3.4892
+        },
+        {
+          "unit_id": "DA_Shyvana19",
+          "name": "希瓦娜",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_Crownguard",
+            "DA_ProtectorsVow",
+            "DA_SunfireCape"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 13507,
+          "build_avg": 4.0406
+        },
+        {
+          "unit_id": "DA_Annie19",
+          "name": "安妮",
+          "cost": 2,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Braum19",
+          "name": "布郎姆",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Lucian19",
+          "name": "路西恩",
+          "cost": 2,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Smeech19",
+          "name": "斯米奇",
+          "cost": 7,
+          "role": "flex",
+          "priority": 99,
+          "unlock": true
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_JazzCirclet",
+          "DA_19_JazzCrown",
+          "DA_Jazz19_DigOnThis"
+        ],
+        "synergy_traits": [
+          "DA_Arcanist19",
+          "DA_Encore19",
+          "DA_Frontman19",
+          "DA_Hitmaker19",
+          "DA_Illbeats19",
+          "DA_IonicSpark19",
+          "DA_Jazz19",
+          "DA_Juggernaut19",
+          "DA_RnB19"
+        ]
+      },
+      "calib": {
+        "games": 160179,
+        "rolls": {
+          "7": 0.46,
+          "8": 21.08,
+          "9": 8.78,
+          "10": 1.43
+        },
+        "level_at": {
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "4-2",
+          "9": "5-3"
+        },
+        "units": {
+          "DA_Jinx19": {
+            "on": 0.992,
+            "stars": [
+              0.089,
+              0.896,
+              0.007
+            ],
+            "star": 2,
+            "hit": 0.903,
+            "gap": 2.17
+          },
+          "DA_Shyvana19": {
+            "on": 0.988,
+            "stars": [
+              0.138,
+              0.843,
+              0.007
+            ],
+            "star": 2,
+            "hit": 0.85,
+            "gap": 2.11
+          },
+          "DA_Galio19": {
+            "on": 0.969,
+            "stars": [
+              0.22,
+              0.748,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.749,
+            "gap": 0.86
+          },
+          "DA_Lucian19": {
+            "on": 0.963,
+            "stars": [
+              0.371,
+              0.588,
+              0.003
+            ],
+            "star": 2,
+            "hit": 0.592,
+            "gap": 0.57
+          },
+          "DA_Annie19": {
+            "on": 0.939,
+            "stars": [
+              0.248,
+              0.688,
+              0.003
+            ],
+            "star": 2,
+            "hit": 0.691,
+            "gap": 0.85
+          },
+          "DA_Braum19": {
+            "on": 0.916,
+            "stars": [
+              0.171,
+              0.744,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.745,
+            "gap": 0.87
+          },
+          "DA_Yuumi19": {
+            "on": 0.915,
+            "stars": [
+              0.19,
+              0.719,
+              0.006
+            ],
+            "star": 2,
+            "hit": 0.725,
+            "gap": 1.39
+          },
+          "DA_Mel19": {
+            "on": 0.889,
+            "stars": [
+              0.295,
+              0.593,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.594,
+            "gap": 1.27
+          },
+          "DA_Smeech19": {
+            "on": 0.527,
+            "stars": [
+              0.316,
+              0.211,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.527,
+            "gap": 2.47
+          }
+        }
       }
     },
     {
@@ -1131,10 +1749,10 @@
       "playstyle": "Reroll (lvl 6)",
       "carry_type": "AP",
       "stats": {
-        "pick_rate": 0.475,
-        "avg_placement": 4.339,
-        "top4_rate": 0.5394,
-        "games": 330
+        "pick_rate": 0.449,
+        "avg_placement": 4.414,
+        "top4_rate": 0.5271,
+        "games": 812
       },
       "tempo": {
         "level_timings": {},
@@ -1159,8 +1777,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 21978,
-          "build_avg": 4.229
+          "build_games": 27801,
+          "build_avg": 4.2549
         },
         {
           "unit_id": "DA_Evelynn19",
@@ -1168,6 +1786,7 @@
           "cost": 3,
           "role": "secondary_carry",
           "priority": 3,
+          "unlock": true,
           "bis_items": [
             "DA_JeweledGauntlet",
             "DA_SpearOfShojin",
@@ -1180,8 +1799,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 3554,
-          "build_avg": 3.0957
+          "build_games": 5033,
+          "build_avg": 3.1377
         },
         {
           "unit_id": "DA_Gragas19",
@@ -1201,15 +1820,16 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 8781,
-          "build_avg": 3.7327
+          "build_games": 11338,
+          "build_avg": 3.7769
         },
         {
           "unit_id": "DA_AkaliKDA19",
           "name": "阿卡莉",
           "cost": 5,
           "role": "flex",
-          "priority": 99
+          "priority": 99,
+          "unlock": true
         },
         {
           "unit_id": "DA_Ekko19",
@@ -1255,6 +1875,114 @@
           "DA_KDA19",
           "DA_Prodigy19"
         ]
+      },
+      "calib": {
+        "games": 166833,
+        "rolls": {
+          "3": 1.29,
+          "4": 4.95,
+          "5": 14.67,
+          "6": 27.58,
+          "7": 11.38,
+          "8": 6.81,
+          "9": 1.99
+        },
+        "level_at": {
+          "5": "3-2",
+          "6": "4-1",
+          "7": "5-1",
+          "8": "5-5"
+        },
+        "units": {
+          "DA_Gragas19": {
+            "on": 1.0,
+            "stars": [
+              0.005,
+              0.169,
+              0.823
+            ],
+            "star": 3,
+            "hit": 0.826,
+            "gap": 2.78
+          },
+          "DA_Lillia19": {
+            "on": 0.994,
+            "stars": [
+              0.002,
+              0.078,
+              0.91
+            ],
+            "star": 3,
+            "hit": 0.914,
+            "gap": 1.66
+          },
+          "DA_Neeko19": {
+            "on": 0.988,
+            "stars": [
+              0.003,
+              0.05,
+              0.93
+            ],
+            "star": 3,
+            "hit": 0.935,
+            "gap": 1.33
+          },
+          "DA_Evelynn19": {
+            "on": 0.842,
+            "stars": [
+              0.027,
+              0.501,
+              0.311
+            ],
+            "star": 2,
+            "hit": 0.814,
+            "gap": 0.8
+          },
+          "DA_Ekko19": {
+            "on": 0.766,
+            "stars": [
+              0.111,
+              0.613,
+              0.042
+            ],
+            "star": 2,
+            "hit": 0.655,
+            "gap": 1.85
+          },
+          "DA_Leona19": {
+            "on": 0.639,
+            "stars": [
+              0.323,
+              0.314,
+              0.001
+            ],
+            "star": 1,
+            "hit": 0.639,
+            "gap": 2.02
+          },
+          "DA_AkaliKDA19": {
+            "on": 0.585,
+            "stars": [
+              0.481,
+              0.103,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.585,
+            "gap": 2.02
+          },
+          "DA_Kaisa19": {
+            "on": 0.292,
+            "stars": [
+              0.035,
+              0.21,
+              0.046
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          }
+        }
       }
     },
     {
@@ -1263,10 +1991,10 @@
       "playstyle": "Reroll (lvl 6)",
       "carry_type": "AD",
       "stats": {
-        "pick_rate": 0.414,
-        "avg_placement": 4.503,
-        "top4_rate": 0.5035,
-        "games": 288
+        "pick_rate": 0.412,
+        "avg_placement": 4.412,
+        "top4_rate": 0.5302,
+        "games": 745
       },
       "tempo": {
         "level_timings": {},
@@ -1286,15 +2014,15 @@
           ],
           "alt_items": [
             "DA_Deathblade",
-            "DA_StrikersFlail",
-            "DA_InfinityEdge"
+            "DA_InfinityEdge",
+            "DA_StrikersFlail"
           ],
           "emblem_items": [],
           "artifact_items": [
             "DA_Artifact_GoldCollector"
           ],
-          "build_games": 7102,
-          "build_avg": 4.0459
+          "build_games": 12904,
+          "build_avg": 4.0477
         },
         {
           "unit_id": "DA_Evelynn19",
@@ -1302,6 +2030,7 @@
           "cost": 3,
           "role": "secondary_carry",
           "priority": 2,
+          "unlock": true,
           "bis_items": [
             "DA_NashorsTooth",
             "DA_RabadonsDeathcap",
@@ -1314,8 +2043,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 1866,
-          "build_avg": 3.4234
+          "build_games": 2741,
+          "build_avg": 3.4564
         },
         {
           "unit_id": "DA_Gragas19",
@@ -1335,8 +2064,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 671,
-          "build_avg": 3.0626
+          "build_games": 1336,
+          "build_avg": 3.101
         },
         {
           "unit_id": "DA_Ekko19",
@@ -1352,12 +2081,12 @@
           "alt_items": [
             "DA_GargoyleStoneplate",
             "DA_SpiritVisage",
-            "DA_WarmogsArmor"
+            "DA_Crownguard"
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 394,
-          "build_avg": 2.7335
+          "build_games": 873,
+          "build_avg": 2.8683
         },
         {
           "unit_id": "DA_Graves19",
@@ -1395,165 +2124,101 @@
           "DA_Renegade19",
           "DA_TrueDamage19"
         ]
-      }
-    },
-    {
-      "comp_id": "metatft_430024",
-      "name": "編舞者 阿璃 梅爾",
-      "playstyle": "Fast 8",
-      "carry_type": "AP",
-      "stats": {
-        "pick_rate": 0.299,
-        "avg_placement": 4.226,
-        "top4_rate": 0.5625,
-        "games": 208
       },
-      "tempo": {
-        "level_timings": {},
-        "roll_notes": "MetaTFT 建議節奏：Fast 8"
-      },
-      "units": [
-        {
-          "unit_id": "DA_Mel19",
-          "name": "梅爾",
-          "cost": 4,
-          "role": "carry",
-          "priority": 1,
-          "bis_items": [
-            "DA_Morellonomicon",
-            "DA_VoidStaff",
-            "DA_SpearOfShojin"
-          ],
-          "alt_items": [
-            "DA_RedBuff",
-            "DA_JeweledGauntlet",
-            "DA_BlueBuff"
-          ],
-          "emblem_items": [
-            "DA_Manager19_Emblem"
-          ],
-          "artifact_items": [],
-          "build_games": 413,
-          "build_avg": 2.9613
+      "calib": {
+        "games": 112685,
+        "rolls": {
+          "6": 37.59,
+          "7": 25.22,
+          "8": 6.17,
+          "9": 2.06,
+          "10": 0.4
         },
-        {
-          "unit_id": "DA_19_Ahri",
-          "name": "阿璃",
-          "cost": 4,
-          "role": "secondary_carry",
-          "priority": 2,
-          "bis_items": [
-            "DA_JeweledGauntlet",
-            "DA_SpearOfShojin",
-            "DA_RabadonsDeathcap"
-          ],
-          "alt_items": [
-            "DA_StrikersFlail",
-            "DA_BlueBuff",
-            "DA_NashorsTooth"
-          ],
-          "emblem_items": [
-            "DA_Mosher19_Emblem"
-          ],
-          "artifact_items": [],
-          "build_games": 365,
-          "build_avg": 3.4027
+        "level_at": {
+          "5": "3-1",
+          "6": "3-2",
+          "7": "4-5",
+          "8": "5-6"
         },
-        {
-          "unit_id": "DA_Garen19",
-          "name": "蓋倫",
-          "cost": 4,
-          "role": "tank",
-          "priority": 3,
-          "bis_items": [
-            "DA_GargoyleStoneplate",
-            "DA_SteraksGage",
-            "DA_SteraksGage"
-          ],
-          "alt_items": [
-            "DA_WarmogsArmor",
-            "DA_Crownguard",
-            "DA_SpiritVisage"
-          ],
-          "emblem_items": [],
-          "artifact_items": [],
-          "build_games": 3683,
-          "build_avg": 4.095
-        },
-        {
-          "unit_id": "DA_Leona19",
-          "name": "雷歐娜",
-          "cost": 4,
-          "role": "tank",
-          "priority": 4,
-          "bis_items": [
-            "DA_Crownguard",
-            "DA_GargoyleStoneplate",
-            "DA_ProtectorsVow"
-          ],
-          "alt_items": [
-            "DA_WarmogsArmor",
-            "DA_SpiritVisage",
-            "DA_SunfireCape"
-          ],
-          "emblem_items": [],
-          "artifact_items": [],
-          "build_games": 393,
-          "build_avg": 3.9059
-        },
-        {
-          "unit_id": "DA_Galio19",
-          "name": "加里歐",
-          "cost": 3,
-          "role": "tank",
-          "priority": 99
-        },
-        {
-          "unit_id": "DA_KSante19",
-          "name": "卡桑帝",
-          "cost": 3,
-          "role": "tank",
-          "priority": 99
-        },
-        {
-          "unit_id": "DA_Smeech19",
-          "name": "斯米奇",
-          "cost": 7,
-          "role": "flex",
-          "priority": 99
-        },
-        {
-          "unit_id": "DA_Swain19",
-          "name": "斯溫",
-          "cost": 3,
-          "role": "tank",
-          "priority": 99
-        },
-        {
-          "unit_id": "DA_Viego19",
-          "name": "維爾戈",
-          "cost": 3,
-          "role": "flex",
-          "priority": 99
+        "units": {
+          "DA_Qiyana19": {
+            "on": 1.0,
+            "stars": [
+              0.005,
+              0.089,
+              0.908
+            ],
+            "star": 3,
+            "hit": 0.912,
+            "gap": 2.76
+          },
+          "DA_Evelynn19": {
+            "on": 0.964,
+            "stars": [
+              0.016,
+              0.405,
+              0.542
+            ],
+            "star": 3,
+            "hit": 0.542,
+            "gap": 2.18
+          },
+          "DA_Ekko19": {
+            "on": 0.956,
+            "stars": [
+              0.036,
+              0.652,
+              0.268
+            ],
+            "star": 2,
+            "hit": 0.92,
+            "gap": 1.48
+          },
+          "DA_Gragas19": {
+            "on": 0.928,
+            "stars": [
+              0.01,
+              0.334,
+              0.584
+            ],
+            "star": 3,
+            "hit": 0.584,
+            "gap": 1.16
+          },
+          "DA_Kennen19": {
+            "on": 0.866,
+            "stars": [
+              0.039,
+              0.769,
+              0.058
+            ],
+            "star": 2,
+            "hit": 0.826,
+            "gap": -0.21
+          },
+          "DA_KSante19": {
+            "on": 0.755,
+            "stars": [
+              0.064,
+              0.614,
+              0.077
+            ],
+            "star": 2,
+            "hit": 0.692,
+            "gap": 0.77
+          },
+          "DA_Graves19": {
+            "on": 0.653,
+            "stars": [
+              0.309,
+              0.342,
+              0.002
+            ],
+            "star": 1,
+            "hit": 0.653,
+            "gap": 1.53
+          }
         }
-      ],
-      "augments": {
-        "bis_augments": [
-          "DA_19_ChoreographerCirclet",
-          "DA_19_ChoreographerCrown",
-          "DA_Choreographer19_DanceParty"
-        ],
-        "synergy_traits": [
-          "DA_Arcanist19",
-          "DA_Bodyguard19",
-          "DA_Choreographer19",
-          "DA_Frontman19",
-          "DA_Heartsteel19",
-          "DA_Jazz19",
-          "DA_KDA19",
-          "DA_Mosher19",
-          "DA_RnB19"
-        ]
       }
     },
     {
@@ -1562,10 +2227,10 @@
       "playstyle": "Reroll (lvl 6)",
       "carry_type": "AP",
       "stats": {
-        "pick_rate": 0.281,
-        "avg_placement": 4.364,
-        "top4_rate": 0.5333,
-        "games": 195
+        "pick_rate": 0.333,
+        "avg_placement": 4.346,
+        "top4_rate": 0.5316,
+        "games": 602
       },
       "tempo": {
         "level_timings": {},
@@ -1586,19 +2251,19 @@
           "alt_items": [
             "DA_HandOfJustice",
             "DA_ThiefsGloves",
-            "DA_JeweledGauntlet"
+            "DA_GuinsoosRageblade"
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 26036,
-          "build_avg": 4.1729
+          "build_games": 44525,
+          "build_avg": 4.155
         },
         {
           "unit_id": "DA_RenataGlasc19",
           "name": "睿娜妲．格萊斯克",
           "cost": 2,
           "role": "secondary_carry",
-          "priority": 2,
+          "priority": 3,
           "bis_items": [
             "DA_ArchangelsStaff",
             "DA_BlueBuff",
@@ -1611,8 +2276,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 4722,
-          "build_avg": 4.3132
+          "build_games": 5195,
+          "build_avg": 4.2797
         },
         {
           "unit_id": "DA_Nasus19",
@@ -1632,8 +2297,8 @@
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 2291,
-          "build_avg": 3.7922
+          "build_games": 3856,
+          "build_avg": 3.7394
         },
         {
           "unit_id": "DA_Garen19",
@@ -1680,6 +2345,923 @@
           "DA_KDA19",
           "DA_Virtuosos19"
         ]
+      },
+      "calib": {
+        "games": 94054,
+        "rolls": {
+          "3": 0.33,
+          "4": 1.96,
+          "5": 1.25,
+          "6": 44.27,
+          "7": 7.9,
+          "8": 6.03,
+          "9": 2.29
+        },
+        "level_at": {
+          "5": "3-1",
+          "6": "3-2",
+          "7": "5-1",
+          "8": "5-5"
+        },
+        "units": {
+          "DA_Nasus19": {
+            "on": 1.0,
+            "stars": [
+              0.007,
+              0.215,
+              0.777
+            ],
+            "star": 3,
+            "hit": 0.778,
+            "gap": 1.68
+          },
+          "DA_Jax19": {
+            "on": 0.991,
+            "stars": [
+              0.005,
+              0.12,
+              0.865
+            ],
+            "star": 3,
+            "hit": 0.867,
+            "gap": 2.28
+          },
+          "DA_Lillia19": {
+            "on": 0.922,
+            "stars": [
+              0.032,
+              0.531,
+              0.359
+            ],
+            "star": 2,
+            "hit": 0.89,
+            "gap": 0.72
+          },
+          "DA_KSante19": {
+            "on": 0.922,
+            "stars": [
+              0.11,
+              0.775,
+              0.037
+            ],
+            "star": 2,
+            "hit": 0.812,
+            "gap": 1.6
+          },
+          "DA_Leona19": {
+            "on": 0.756,
+            "stars": [
+              0.437,
+              0.318,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.756,
+            "gap": 2.04
+          },
+          "DA_Kennen19": {
+            "on": 0.705,
+            "stars": [
+              0.042,
+              0.341,
+              0.321
+            ],
+            "star": 2,
+            "hit": 0.663,
+            "gap": 0.36
+          },
+          "DA_RenataGlasc19": {
+            "on": 0.391,
+            "stars": [
+              0.01,
+              0.062,
+              0.317
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          },
+          "DA_Garen19": {
+            "on": 0.123,
+            "stars": [
+              0.072,
+              0.051,
+              0.0
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          }
+        }
+      }
+    },
+    {
+      "comp_id": "metatft_430008",
+      "name": "迅捷先鋒 凱爾",
+      "playstyle": "Fast 8",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.324,
+        "avg_placement": 4.212,
+        "top4_rate": 0.541,
+        "games": 586
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Kayle19",
+          "name": "凱爾",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "unlock": true,
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_JeweledGauntlet",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_VoidStaff",
+            "DA_RabadonsDeathcap"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 25016,
+          "build_avg": 4.1102
+        },
+        {
+          "unit_id": "DA_Mel19",
+          "name": "梅爾",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin",
+            "DA_VoidStaff"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 6825,
+          "build_avg": 3.4709
+        },
+        {
+          "unit_id": "DA_Locke19",
+          "name": "洛克",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 3,
+          "bis_items": [
+            "DA_EdgeOfNight",
+            "DA_JeweledGauntlet",
+            "DA_RabadonsDeathcap"
+          ],
+          "alt_items": [
+            "DA_HandOfJustice",
+            "DA_ThiefsGloves",
+            "DA_Bloodthirster"
+          ],
+          "emblem_items": [
+            "DA_Pentakill19_Emblem",
+            "DA_Renegade19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 772,
+          "build_avg": 3.772
+        },
+        {
+          "unit_id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_ProtectorsVow",
+            "DA_Crownguard",
+            "DA_SunfireCape"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 7700,
+          "build_avg": 3.9101
+        },
+        {
+          "unit_id": "DA_Bard19",
+          "name": "巴德",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Olaf19",
+          "name": "歐拉夫",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Smeech19",
+          "name": "斯米奇",
+          "cost": 7,
+          "role": "flex",
+          "priority": 99,
+          "unlock": true
+        },
+        {
+          "unit_id": "DA_Swain19",
+          "name": "斯溫",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_SwiftstrikerCirclet",
+          "DA_19_SwiftstrikerCrown",
+          "DA_Swiftstriker19_DeathByAThousandCuts"
+        ],
+        "synergy_traits": [
+          "DA_Arcanist19",
+          "DA_DemonVision19",
+          "DA_Frontman19",
+          "DA_Jazz19",
+          "DA_Juggernaut19",
+          "DA_Pentakill19",
+          "DA_RnB19",
+          "DA_Swiftstriker19"
+        ]
+      },
+      "calib": {
+        "games": 101214,
+        "rolls": {
+          "7": 0.74,
+          "8": 21.39,
+          "9": 8.72,
+          "10": 1.16
+        },
+        "level_at": {
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "4-2",
+          "9": "5-5"
+        },
+        "units": {
+          "DA_Kayle19": {
+            "on": 0.996,
+            "stars": [
+              0.066,
+              0.925,
+              0.005
+            ],
+            "star": 2,
+            "hit": 0.93,
+            "gap": 2.27
+          },
+          "DA_Yorick19": {
+            "on": 0.987,
+            "stars": [
+              0.191,
+              0.793,
+              0.004
+            ],
+            "star": 2,
+            "hit": 0.797,
+            "gap": 1.92
+          },
+          "DA_Swain19": {
+            "on": 0.98,
+            "stars": [
+              0.162,
+              0.816,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.818,
+            "gap": 0.95
+          },
+          "DA_Olaf19": {
+            "on": 0.973,
+            "stars": [
+              0.259,
+              0.707,
+              0.007
+            ],
+            "star": 2,
+            "hit": 0.714,
+            "gap": 0.61
+          },
+          "DA_Galio19": {
+            "on": 0.972,
+            "stars": [
+              0.214,
+              0.758,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.759,
+            "gap": 0.86
+          },
+          "DA_Bard19": {
+            "on": 0.947,
+            "stars": [
+              0.233,
+              0.713,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.714,
+            "gap": 0.52
+          },
+          "DA_Mel19": {
+            "on": 0.933,
+            "stars": [
+              0.283,
+              0.648,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.649,
+            "gap": 1.52
+          },
+          "DA_Locke19": {
+            "on": 0.882,
+            "stars": [
+              0.172,
+              0.705,
+              0.005
+            ],
+            "star": 2,
+            "hit": 0.71,
+            "gap": 1.21
+          },
+          "DA_Smeech19": {
+            "on": 0.393,
+            "stars": [
+              0.229,
+              0.163,
+              0.0
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          }
+        }
+      }
+    },
+    {
+      "comp_id": "metatft_430044",
+      "name": "叛徒 歐羅拉",
+      "playstyle": "Fast 8",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.286,
+        "avg_placement": 4.489,
+        "top4_rate": 0.5068,
+        "games": 517
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Aurora19",
+          "name": "歐羅拉",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_Morellonomicon",
+            "DA_RabadonsDeathcap",
+            "DA_VoidStaff"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 15490,
+          "build_avg": 4.2147
+        },
+        {
+          "unit_id": "DA_Locke19",
+          "name": "洛克",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_EdgeOfNight",
+            "DA_HandOfJustice",
+            "DA_JeweledGauntlet"
+          ],
+          "alt_items": [
+            "DA_ThiefsGloves",
+            "DA_Bloodthirster",
+            "DA_RabadonsDeathcap"
+          ],
+          "emblem_items": [
+            "DA_Pentakill19_Emblem",
+            "DA_Renegade19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 4407,
+          "build_avg": 4.0536
+        },
+        {
+          "unit_id": "DA_Mel19",
+          "name": "梅爾",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 3,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin",
+            "DA_VoidStaff"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 2885,
+          "build_avg": 3.5265
+        },
+        {
+          "unit_id": "DA_Alistar19",
+          "name": "亞歷斯塔",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "unlock": true,
+          "bis_items": [
+            "DA_ProtectorsVow",
+            "DA_ProtectorsVow",
+            "DA_ProtectorsVow"
+          ],
+          "alt_items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 13266,
+          "build_avg": 3.6679
+        },
+        {
+          "unit_id": "DA_Bard19",
+          "name": "巴德",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Pyke19",
+          "name": "派克",
+          "cost": 5,
+          "role": "flex",
+          "priority": 99,
+          "unlock": true
+        },
+        {
+          "unit_id": "DA_Swain19",
+          "name": "斯溫",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_RenegadeCirclet",
+          "DA_19_RenegadeCrown",
+          "DA_Renegade19_HighRolling"
+        ],
+        "synergy_traits": [
+          "DA_Arcanist19",
+          "DA_DemonVision19",
+          "DA_Frontman19",
+          "DA_Jazz19",
+          "DA_Renegade19",
+          "DA_RnB19",
+          "DA_Swiftstriker19"
+        ]
+      },
+      "calib": {
+        "games": 92775,
+        "rolls": {
+          "7": 0.5,
+          "8": 27.37,
+          "9": 6.89,
+          "10": 0.35
+        },
+        "level_at": {
+          "5": "2-6",
+          "6": "3-2",
+          "7": "3-6",
+          "8": "4-2"
+        },
+        "units": {
+          "DA_Aurora19": {
+            "on": 0.99,
+            "stars": [
+              0.146,
+              0.834,
+              0.01
+            ],
+            "star": 2,
+            "hit": 0.844,
+            "gap": 2.78
+          },
+          "DA_Swain19": {
+            "on": 0.974,
+            "stars": [
+              0.186,
+              0.786,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.787,
+            "gap": 1.37
+          },
+          "DA_Alistar19": {
+            "on": 0.971,
+            "stars": [
+              0.093,
+              0.873,
+              0.004
+            ],
+            "star": 2,
+            "hit": 0.878,
+            "gap": 2.53
+          },
+          "DA_Locke19": {
+            "on": 0.966,
+            "stars": [
+              0.181,
+              0.778,
+              0.007
+            ],
+            "star": 2,
+            "hit": 0.784,
+            "gap": 2.22
+          },
+          "DA_Galio19": {
+            "on": 0.956,
+            "stars": [
+              0.233,
+              0.722,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.723,
+            "gap": 1.23
+          },
+          "DA_Bard19": {
+            "on": 0.942,
+            "stars": [
+              0.281,
+              0.66,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.661,
+            "gap": 0.96
+          },
+          "DA_Mel19": {
+            "on": 0.919,
+            "stars": [
+              0.298,
+              0.62,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.621,
+            "gap": 1.69
+          },
+          "DA_Pyke19": {
+            "on": 0.895,
+            "stars": [
+              0.646,
+              0.249,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.895,
+            "gap": 2.0
+          }
+        }
+      }
+    },
+    {
+      "comp_id": "metatft_430024",
+      "name": "編舞者 阿璃 梅爾",
+      "playstyle": "Fast 8",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.258,
+        "avg_placement": 4.332,
+        "top4_rate": 0.5268,
+        "games": 467
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_19_Ahri",
+          "name": "阿璃",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_RabadonsDeathcap"
+          ],
+          "alt_items": [
+            "DA_StrikersFlail",
+            "DA_BlueBuff",
+            "DA_NashorsTooth"
+          ],
+          "emblem_items": [
+            "DA_Mosher19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 492,
+          "build_avg": 3.4715
+        },
+        {
+          "unit_id": "DA_Mel19",
+          "name": "梅爾",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_SpearOfShojin"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [
+            "DA_Mosher19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 267,
+          "build_avg": 2.5206
+        },
+        {
+          "unit_id": "DA_Garen19",
+          "name": "蓋倫",
+          "cost": 4,
+          "role": "tank",
+          "priority": 3,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SteraksGage",
+            "DA_SteraksGage"
+          ],
+          "alt_items": [
+            "DA_WarmogsArmor",
+            "DA_Crownguard",
+            "DA_SpiritVisage"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 4335,
+          "build_avg": 4.0678
+        },
+        {
+          "unit_id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_SteadfastHeart"
+          ],
+          "alt_items": [
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage",
+            "DA_SunfireCape"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 239,
+          "build_avg": 3.8619
+        },
+        {
+          "unit_id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Smeech19",
+          "name": "斯米奇",
+          "cost": 7,
+          "role": "flex",
+          "priority": 99,
+          "unlock": true
+        },
+        {
+          "unit_id": "DA_Swain19",
+          "name": "斯溫",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Viego19",
+          "name": "維爾戈",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_ChoreographerCirclet",
+          "DA_19_ChoreographerCrown",
+          "DA_Choreographer19_DanceParty"
+        ],
+        "synergy_traits": [
+          "DA_Arcanist19",
+          "DA_Bodyguard19",
+          "DA_Choreographer19",
+          "DA_Frontman19",
+          "DA_Heartsteel19",
+          "DA_Jazz19",
+          "DA_KDA19",
+          "DA_Mosher19",
+          "DA_RnB19"
+        ]
+      },
+      "calib": {
+        "games": 89106,
+        "rolls": {
+          "7": 0.43,
+          "8": 19.23,
+          "9": 7.44,
+          "10": 3.02
+        },
+        "level_at": {
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "4-2",
+          "9": "5-3"
+        },
+        "units": {
+          "DA_Leona19": {
+            "on": 0.941,
+            "stars": [
+              0.278,
+              0.661,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.663,
+            "gap": 1.81
+          },
+          "DA_19_Ahri": {
+            "on": 0.926,
+            "stars": [
+              0.18,
+              0.739,
+              0.007
+            ],
+            "star": 2,
+            "hit": 0.746,
+            "gap": 1.4
+          },
+          "DA_Garen19": {
+            "on": 0.917,
+            "stars": [
+              0.197,
+              0.716,
+              0.004
+            ],
+            "star": 2,
+            "hit": 0.72,
+            "gap": 1.54
+          },
+          "DA_Mel19": {
+            "on": 0.858,
+            "stars": [
+              0.25,
+              0.607,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.609,
+            "gap": 1.48
+          },
+          "DA_KSante19": {
+            "on": 0.806,
+            "stars": [
+              0.254,
+              0.551,
+              0.0
+            ],
+            "star": 2,
+            "hit": 0.552,
+            "gap": 0.77
+          },
+          "DA_Swain19": {
+            "on": 0.788,
+            "stars": [
+              0.202,
+              0.585,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.586,
+            "gap": 0.63
+          },
+          "DA_Galio19": {
+            "on": 0.781,
+            "stars": [
+              0.225,
+              0.555,
+              0.0
+            ],
+            "star": 2,
+            "hit": 0.556,
+            "gap": 0.65
+          },
+          "DA_Smeech19": {
+            "on": 0.314,
+            "stars": [
+              0.171,
+              0.142,
+              0.0
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          },
+          "DA_Viego19": {
+            "on": 0.291,
+            "stars": [
+              0.12,
+              0.171,
+              0.0
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          }
+        }
       }
     },
     {
@@ -1688,10 +3270,10 @@
       "playstyle": "Fast 8",
       "carry_type": "AP",
       "stats": {
-        "pick_rate": 0.23,
-        "avg_placement": 4.787,
-        "top4_rate": 0.4437,
-        "games": 160
+        "pick_rate": 0.203,
+        "avg_placement": 4.687,
+        "top4_rate": 0.455,
+        "games": 367
       },
       "tempo": {
         "level_timings": {},
@@ -1718,8 +3300,8 @@
             "DA_Oceansong19_Emblem"
           ],
           "artifact_items": [],
-          "build_games": 4263,
-          "build_avg": 3.7661
+          "build_games": 5511,
+          "build_avg": 3.7824
         },
         {
           "unit_id": "DA_Taliyah19",
@@ -1727,20 +3309,21 @@
           "cost": 5,
           "role": "secondary_carry",
           "priority": 2,
+          "unlock": true,
           "bis_items": [
+            "DA_BlueBuff",
             "DA_JeweledGauntlet",
-            "DA_RabadonsDeathcap",
-            "DA_SpearOfShojin"
+            "DA_RabadonsDeathcap"
           ],
           "alt_items": [
-            "DA_Morellonomicon",
+            "DA_SpearOfShojin",
             "DA_VoidStaff",
-            "DA_BlueBuff"
+            "DA_Morellonomicon"
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 3936,
-          "build_avg": 4.217
+          "build_games": 1206,
+          "build_avg": 3.9121
         },
         {
           "unit_id": "DA_Graves19",
@@ -1749,19 +3332,21 @@
           "role": "secondary_carry",
           "priority": 3,
           "bis_items": [
-            "DA_Deathblade",
-            "DA_EdgeOfNight",
-            "DA_HandOfJustice"
+            "DA_HandOfJustice",
+            "DA_SteraksGage",
+            "DA_EdgeOfNight"
           ],
           "alt_items": [
-            "DA_SteraksGage",
+            "DA_Bloodthirster",
             "DA_StrikersFlail",
-            "DA_Bloodthirster"
+            "DA_LastWhisper"
           ],
-          "emblem_items": [],
+          "emblem_items": [
+            "DA_Swiftstriker19_Emblem"
+          ],
           "artifact_items": [],
-          "build_games": 284,
-          "build_avg": 3.9014
+          "build_games": 208,
+          "build_avg": 3.6635
         },
         {
           "unit_id": "DA_Zac19",
@@ -1769,6 +3354,7 @@
           "cost": 4,
           "role": "tank",
           "priority": 4,
+          "unlock": true,
           "bis_items": [
             "DA_GargoyleStoneplate",
             "DA_WarmogsArmor",
@@ -1783,8 +3369,8 @@
             "DA_Frontman19_Emblem"
           ],
           "artifact_items": [],
-          "build_games": 222,
-          "build_avg": 3.3694
+          "build_games": 314,
+          "build_avg": 3.3248
         },
         {
           "unit_id": "DA_Illaoi19",
@@ -1798,7 +3384,8 @@
           "name": "派克",
           "cost": 5,
           "role": "flex",
-          "priority": 99
+          "priority": 99,
+          "unlock": true
         },
         {
           "unit_id": "DA_Renekton19",
@@ -1836,28 +3423,146 @@
           "DA_OceanSong19",
           "DA_Renegade19"
         ]
+      },
+      "calib": {
+        "games": 66615,
+        "rolls": {
+          "6": 0.32,
+          "7": 0.49,
+          "8": 18.88,
+          "9": 11.02,
+          "10": 1.18
+        },
+        "level_at": {
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "4-2",
+          "9": "5-3"
+        },
+        "units": {
+          "DA_Zac19": {
+            "on": 1.0,
+            "stars": [
+              0.145,
+              0.854,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.856,
+            "gap": 2.23
+          },
+          "DA_Taliyah19": {
+            "on": 0.947,
+            "stars": [
+              0.564,
+              0.384,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.947,
+            "gap": 1.96
+          },
+          "DA_Graves19": {
+            "on": 0.94,
+            "stars": [
+              0.193,
+              0.738,
+              0.008
+            ],
+            "star": 2,
+            "hit": 0.747,
+            "gap": 1.75
+          },
+          "DA_Taric19": {
+            "on": 0.931,
+            "stars": [
+              0.199,
+              0.718,
+              0.014
+            ],
+            "star": 2,
+            "hit": 0.732,
+            "gap": 0.63
+          },
+          "DA_Renekton19": {
+            "on": 0.878,
+            "stars": [
+              0.171,
+              0.694,
+              0.013
+            ],
+            "star": 2,
+            "hit": 0.707,
+            "gap": 0.61
+          },
+          "DA_Yuumi19": {
+            "on": 0.718,
+            "stars": [
+              0.15,
+              0.564,
+              0.004
+            ],
+            "star": 2,
+            "hit": 0.567,
+            "gap": 0.89
+          },
+          "DA_Pyke19": {
+            "on": 0.629,
+            "stars": [
+              0.397,
+              0.232,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.629,
+            "gap": 0.5
+          },
+          "DA_Illaoi19": {
+            "on": 0.516,
+            "stars": [
+              0.157,
+              0.353,
+              0.006
+            ],
+            "star": 1,
+            "hit": 0.516,
+            "gap": 0.26
+          },
+          "DA_Zoe19": {
+            "on": 0.458,
+            "stars": [
+              0.112,
+              0.32,
+              0.024
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          }
+        }
       }
     },
     {
-      "comp_id": "metatft_430008",
-      "name": "迅捷先鋒 凱爾",
-      "playstyle": "Fast 8",
+      "comp_id": "metatft_430012",
+      "name": "超流行 柯布柯",
+      "playstyle": "Reroll (lvl 5)",
       "carry_type": "AP",
       "stats": {
-        "pick_rate": 0.22,
-        "avg_placement": 4.203,
-        "top4_rate": 0.549,
-        "games": 153
+        "pick_rate": 0.182,
+        "avg_placement": 4.652,
+        "top4_rate": 0.4543,
+        "games": 328
       },
       "tempo": {
         "level_timings": {},
-        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+        "roll_notes": "MetaTFT 建議節奏：lvl 5"
       },
       "units": [
         {
-          "unit_id": "DA_Kayle19",
-          "name": "凱爾",
-          "cost": 4,
+          "unit_id": "DA_Ziggs19",
+          "name": "希格斯",
+          "cost": 1,
           "role": "carry",
           "priority": 1,
           "bis_items": [
@@ -1866,59 +3571,322 @@
             "DA_StrikersFlail"
           ],
           "alt_items": [
-            "DA_RedBuff",
-            "DA_VoidStaff",
+            "DA_GiantSlayer",
+            "DA_HextechGunblade",
             "DA_RabadonsDeathcap"
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 14619,
-          "build_avg": 4.1295
+          "build_games": 35795,
+          "build_avg": 4.1095
         },
         {
-          "unit_id": "DA_Mel19",
-          "name": "梅爾",
-          "cost": 4,
+          "unit_id": "DA_Seraphine19_Indie",
+          "name": "瑟菈紛",
+          "cost": 2,
           "role": "secondary_carry",
           "priority": 2,
+          "unlock": true,
           "bis_items": [
             "DA_Morellonomicon",
             "DA_SpearOfShojin",
             "DA_VoidStaff"
           ],
           "alt_items": [
-            "DA_RedBuff",
             "DA_JeweledGauntlet",
+            "DA_RedBuff",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [
+            "DA_KDA19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 24450,
+          "build_avg": 3.438
+        },
+        {
+          "unit_id": "DA_Teemo19",
+          "name": "提摩",
+          "cost": 5,
+          "role": "secondary_carry",
+          "priority": 3,
+          "unlock": true,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_RabadonsDeathcap",
+            "DA_VoidStaff",
             "DA_BlueBuff"
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 3576,
-          "build_avg": 3.5073
+          "build_games": 5656,
+          "build_avg": 2.6648
         },
         {
-          "unit_id": "DA_Locke19",
-          "name": "洛克",
-          "cost": 4,
-          "role": "secondary_carry",
-          "priority": 3,
+          "unit_id": "DA_Kobuko19",
+          "name": "柯布柯",
+          "cost": 1,
+          "role": "tank",
+          "priority": 4,
+          "unlock": true,
           "bis_items": [
-            "DA_EdgeOfNight",
-            "DA_JeweledGauntlet",
-            "DA_RabadonsDeathcap"
+            "DA_GargoyleStoneplate",
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
           ],
           "alt_items": [
-            "DA_HandOfJustice",
-            "DA_ThiefsGloves",
-            "DA_Bloodthirster"
+            "DA_WarmogsArmor",
+            "DA_Crownguard",
+            "DA_DragonsClaw"
+          ],
+          "emblem_items": [],
+          "artifact_items": [
+            "DA_Artifact_MogulsMail"
+          ],
+          "build_games": 30744,
+          "build_avg": 3.839
+        },
+        {
+          "unit_id": "DA_Garen19",
+          "name": "蓋倫",
+          "cost": 4,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Lulu19",
+          "name": "露璐",
+          "cost": 2,
+          "role": "flex",
+          "priority": 99,
+          "unlock": true
+        },
+        {
+          "unit_id": "DA_Swain19",
+          "name": "斯溫",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Tristana19",
+          "name": "崔絲塔娜",
+          "cost": 2,
+          "role": "flex",
+          "priority": 99,
+          "unlock": true
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_Glitterbomb19_RerollExe"
+        ],
+        "synergy_traits": [
+          "DA_Arcanist19",
+          "DA_Choreographer19",
+          "DA_Frontman19",
+          "DA_GlitterBomb19",
+          "DA_Seraphine19_SuperstarTrait"
+        ]
+      },
+      "calib": {
+        "games": 156972,
+        "rolls": {
+          "3": 1.84,
+          "4": 6.05,
+          "5": 15.04,
+          "6": 34.31,
+          "7": 5.66,
+          "8": 6.75,
+          "9": 6.3,
+          "10": 0.53
+        },
+        "level_at": {
+          "5": "3-2",
+          "6": "3-6",
+          "7": "5-1",
+          "8": "5-3"
+        },
+        "units": {
+          "DA_Kobuko19": {
+            "on": 1.0,
+            "stars": [
+              0.002,
+              0.017,
+              0.981
+            ],
+            "star": 3,
+            "hit": 0.983,
+            "gap": 2.7
+          },
+          "DA_Ziggs19": {
+            "on": 1.0,
+            "stars": [
+              0.001,
+              0.012,
+              0.981
+            ],
+            "star": 3,
+            "hit": 0.987,
+            "gap": 2.71
+          },
+          "DA_Lulu19": {
+            "on": 0.993,
+            "stars": [
+              0.005,
+              0.177,
+              0.811
+            ],
+            "star": 3,
+            "hit": 0.811,
+            "gap": 1.3
+          },
+          "DA_Tristana19": {
+            "on": 0.973,
+            "stars": [
+              0.009,
+              0.271,
+              0.694
+            ],
+            "star": 3,
+            "hit": 0.694,
+            "gap": 0.94
+          },
+          "DA_Swain19": {
+            "on": 0.933,
+            "stars": [
+              0.059,
+              0.749,
+              0.125
+            ],
+            "star": 2,
+            "hit": 0.875,
+            "gap": 1.58
+          },
+          "DA_Seraphine19_Indie": {
+            "on": 0.903,
+            "stars": [
+              0.003,
+              0.113,
+              0.787
+            ],
+            "star": 3,
+            "hit": 0.787,
+            "gap": 1.31
+          },
+          "DA_Teemo19": {
+            "on": 0.843,
+            "stars": [
+              0.612,
+              0.231,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.843,
+            "gap": 3.65
+          },
+          "DA_Garen19": {
+            "on": 0.532,
+            "stars": [
+              0.207,
+              0.324,
+              0.002
+            ],
+            "star": 1,
+            "hit": 0.532,
+            "gap": 2.21
+          }
+        }
+      }
+    },
+    {
+      "comp_id": "metatft_430005",
+      "name": "炫技射手 汎",
+      "playstyle": "Fast 8",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.178,
+        "avg_placement": 4.578,
+        "top4_rate": 0.4969,
+        "games": 322
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Vayne19",
+          "name": "汎",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "unlock": true,
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_KrakensFury"
+          ],
+          "alt_items": [
+            "DA_LastWhisper",
+            "DA_Deathblade",
+            "DA_GiantSlayer"
           ],
           "emblem_items": [
-            "DA_Pentakill19_Emblem",
             "DA_Renegade19_Emblem"
           ],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 15135,
+          "build_avg": 4.2798
+        },
+        {
+          "unit_id": "DA_TwistedFate19",
+          "name": "逆命",
+          "cost": 5,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_RabadonsDeathcap",
+            "DA_VoidStaff"
+          ],
+          "alt_items": [
+            "DA_JeweledGauntlet",
+            "DA_RedBuff",
+            "DA_GiantSlayer"
+          ],
+          "emblem_items": [],
           "artifact_items": [],
-          "build_games": 265,
-          "build_avg": 3.6113
+          "build_games": 231,
+          "build_avg": 2.7316
+        },
+        {
+          "unit_id": "DA_Zac19",
+          "name": "札克",
+          "cost": 4,
+          "role": "tank",
+          "priority": 3,
+          "unlock": true,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_Crownguard",
+            "DA_ProtectorsVow",
+            "DA_SunfireCape"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 3739,
+          "build_avg": 3.9789
         },
         {
           "unit_id": "DA_Yorick19",
@@ -1933,26 +3901,33 @@
           ],
           "alt_items": [
             "DA_ProtectorsVow",
-            "DA_SunfireCape",
-            "DA_Crownguard"
+            "DA_Crownguard",
+            "DA_SunfireCape"
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 3659,
-          "build_avg": 3.9136
+          "build_games": 1852,
+          "build_avg": 4.0184
         },
         {
-          "unit_id": "DA_Bard19",
-          "name": "巴德",
+          "unit_id": "DA_Braum19",
+          "name": "布郎姆",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Draven19",
+          "name": "達瑞文",
           "cost": 3,
           "role": "flex",
           "priority": 99
         },
         {
-          "unit_id": "DA_Galio19",
-          "name": "加里歐",
-          "cost": 3,
-          "role": "tank",
+          "unit_id": "DA_Gnar19",
+          "name": "吶兒",
+          "cost": 1,
+          "role": "flex",
           "priority": 99
         },
         {
@@ -1963,10 +3938,800 @@
           "priority": 99
         },
         {
-          "unit_id": "DA_Smeech19",
-          "name": "斯米奇",
-          "cost": 7,
+          "unit_id": "DA_Pyke19",
+          "name": "派克",
+          "cost": 5,
           "role": "flex",
+          "priority": 99,
+          "unlock": true
+        }
+      ],
+      "augments": {
+        "bis_augments": [],
+        "synergy_traits": [
+          "DA_DemonVision19",
+          "DA_Illbeats19",
+          "DA_Juggernaut19",
+          "DA_Pentakill19",
+          "DA_Trickshot19"
+        ]
+      },
+      "calib": {
+        "games": 63411,
+        "rolls": {
+          "7": 1.61,
+          "8": 18.74,
+          "9": 12.88,
+          "10": 2.04
+        },
+        "level_at": {
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "4-2",
+          "9": "5-3"
+        },
+        "units": {
+          "DA_Vayne19": {
+            "on": 0.999,
+            "stars": [
+              0.132,
+              0.86,
+              0.006
+            ],
+            "star": 2,
+            "hit": 0.866,
+            "gap": 2.73
+          },
+          "DA_Yorick19": {
+            "on": 0.96,
+            "stars": [
+              0.213,
+              0.742,
+              0.006
+            ],
+            "star": 2,
+            "hit": 0.748,
+            "gap": 2.08
+          },
+          "DA_Olaf19": {
+            "on": 0.946,
+            "stars": [
+              0.204,
+              0.733,
+              0.009
+            ],
+            "star": 2,
+            "hit": 0.742,
+            "gap": 0.83
+          },
+          "DA_Gnar19": {
+            "on": 0.902,
+            "stars": [
+              0.203,
+              0.683,
+              0.015
+            ],
+            "star": 2,
+            "hit": 0.699,
+            "gap": 0.72
+          },
+          "DA_Braum19": {
+            "on": 0.901,
+            "stars": [
+              0.124,
+              0.762,
+              0.015
+            ],
+            "star": 2,
+            "hit": 0.778,
+            "gap": 1.03
+          },
+          "DA_Zac19": {
+            "on": 0.891,
+            "stars": [
+              0.141,
+              0.747,
+              0.003
+            ],
+            "star": 2,
+            "hit": 0.749,
+            "gap": 1.57
+          },
+          "DA_Draven19": {
+            "on": 0.876,
+            "stars": [
+              0.127,
+              0.723,
+              0.025
+            ],
+            "star": 2,
+            "hit": 0.749,
+            "gap": 0.94
+          },
+          "DA_TwistedFate19": {
+            "on": 0.744,
+            "stars": [
+              0.356,
+              0.388,
+              0.001
+            ],
+            "star": 1,
+            "hit": 0.744,
+            "gap": 2.25
+          },
+          "DA_Pyke19": {
+            "on": 0.6,
+            "stars": [
+              0.3,
+              0.3,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.6,
+            "gap": 0.68
+          }
+        }
+      }
+    },
+    {
+      "comp_id": "metatft_430028",
+      "name": "Ionic Spark 吉茵珂絲",
+      "playstyle": "Fast 8",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.142,
+        "avg_placement": 4.734,
+        "top4_rate": 0.4297,
+        "games": 256
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Jinx19",
+          "name": "吉茵珂絲",
+          "cost": 4,
+          "role": "carry",
+          "priority": 1,
+          "unlock": true,
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_LastWhisper"
+          ],
+          "alt_items": [
+            "DA_Deathblade",
+            "DA_KrakensFury",
+            "DA_GiantSlayer"
+          ],
+          "emblem_items": [],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 21390,
+          "build_avg": 4.5099
+        },
+        {
+          "unit_id": "DA_Aurora19",
+          "name": "歐羅拉",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin",
+            "DA_VoidStaff"
+          ],
+          "alt_items": [
+            "DA_JeweledGauntlet",
+            "DA_StrikersFlail",
+            "DA_RabadonsDeathcap"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 838,
+          "build_avg": 3.8723
+        },
+        {
+          "unit_id": "DA_Gwen19",
+          "name": "關",
+          "cost": 5,
+          "role": "secondary_carry",
+          "priority": 3,
+          "unlock": true,
+          "bis_items": [
+            "DA_HandOfJustice",
+            "DA_JeweledGauntlet",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_VoidStaff",
+            "DA_Morellonomicon",
+            "DA_RabadonsDeathcap"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 338,
+          "build_avg": 3.5828
+        },
+        {
+          "unit_id": "DA_Shyvana19",
+          "name": "希瓦娜",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_Crownguard",
+            "DA_ProtectorsVow",
+            "DA_SunfireCape"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 7086,
+          "build_avg": 4.1533
+        },
+        {
+          "unit_id": "DA_Annie19",
+          "name": "安妮",
+          "cost": 2,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Elise19",
+          "name": "伊莉絲",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_MissFortune19",
+          "name": "好運姐",
+          "cost": 5,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Tibbers19",
+          "name": "泰貝爾",
+          "cost": 3,
+          "role": "tank",
+          "priority": 99,
+          "unlock": true
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_IonicSparkCirclet",
+          "DA_19_IonicSparkCrown",
+          "DA_19_IonicSparkPrismaticTour",
+          "DA_19_IonicSparkPrismaticTourPlus",
+          "DA_IonicSpark19_ForeverBurningBrighter",
+          "DA_IonicSpark19_LightUpTheSky",
+          "DA_IonicSpark19_OurHeartsAligned"
+        ],
+        "synergy_traits": [
+          "DA_Bodyguard19",
+          "DA_Frontman19",
+          "DA_Hitmaker19",
+          "DA_IonicSpark19"
+        ]
+      },
+      "calib": {
+        "games": 82383,
+        "rolls": {
+          "6": 0.53,
+          "7": 0.96,
+          "8": 17.92,
+          "9": 11.7,
+          "10": 2.13
+        },
+        "level_at": {
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "4-2",
+          "9": "5-3"
+        },
+        "units": {
+          "DA_Shyvana19": {
+            "on": 0.987,
+            "stars": [
+              0.171,
+              0.804,
+              0.012
+            ],
+            "star": 2,
+            "hit": 0.815,
+            "gap": 2.19
+          },
+          "DA_Jinx19": {
+            "on": 0.977,
+            "stars": [
+              0.115,
+              0.852,
+              0.01
+            ],
+            "star": 2,
+            "hit": 0.862,
+            "gap": 1.75
+          },
+          "DA_Gwen19": {
+            "on": 0.857,
+            "stars": [
+              0.475,
+              0.382,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.857,
+            "gap": 1.77
+          },
+          "DA_Elise19": {
+            "on": 0.851,
+            "stars": [
+              0.102,
+              0.721,
+              0.028
+            ],
+            "star": 2,
+            "hit": 0.749,
+            "gap": 0.45
+          },
+          "DA_Annie19": {
+            "on": 0.802,
+            "stars": [
+              0.066,
+              0.724,
+              0.011
+            ],
+            "star": 2,
+            "hit": 0.736,
+            "gap": 0.38
+          },
+          "DA_Aurora19": {
+            "on": 0.723,
+            "stars": [
+              0.152,
+              0.562,
+              0.008
+            ],
+            "star": 2,
+            "hit": 0.57,
+            "gap": 0.85
+          },
+          "DA_Tibbers19": {
+            "on": 0.674,
+            "stars": [
+              0.123,
+              0.546,
+              0.005
+            ],
+            "star": 2,
+            "hit": 0.551,
+            "gap": 0.89
+          },
+          "DA_MissFortune19": {
+            "on": 0.504,
+            "stars": [
+              0.273,
+              0.231,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.504,
+            "gap": 1.01
+          },
+          "DA_Leona19": {
+            "on": 0.42,
+            "stars": [
+              0.145,
+              0.274,
+              0.001
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          }
+        }
+      }
+    },
+    {
+      "comp_id": "metatft_430052",
+      "name": "True Damage 姍娜",
+      "playstyle": "Reroll (lvl 7)",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.124,
+        "avg_placement": 4.683,
+        "top4_rate": 0.4911,
+        "games": 224
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：lvl 7"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Senna19",
+          "name": "姍娜",
+          "cost": 3,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin",
+            "DA_SpearOfShojin"
+          ],
+          "alt_items": [
+            "DA_LastWhisper",
+            "DA_Deathblade",
+            "DA_BlueBuff"
+          ],
+          "emblem_items": [],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 6970,
+          "build_avg": 4.3806
+        },
+        {
+          "unit_id": "DA_Yasuo19",
+          "name": "犽宿",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "unlock": true,
+          "bis_items": [
+            "DA_HandOfJustice",
+            "DA_InfinityEdge",
+            "DA_SteraksGage"
+          ],
+          "alt_items": [
+            "DA_Bloodthirster",
+            "DA_TitansResolve",
+            "DA_EdgeOfNight"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 354,
+          "build_avg": 3.9774
+        },
+        {
+          "unit_id": "DA_Amumu19",
+          "name": "阿姆姆",
+          "cost": 3,
+          "role": "tank",
+          "priority": 3,
+          "bis_items": [
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ],
+          "alt_items": [
+            "DA_WarmogsArmor",
+            "DA_Evenshroud",
+            "DA_SunfireCape"
+          ],
+          "emblem_items": [
+            "TFT_Emblem_CHANGEME"
+          ],
+          "artifact_items": [],
+          "build_games": 3771,
+          "build_avg": 4.3217
+        },
+        {
+          "unit_id": "DA_Ekko19",
+          "name": "艾克",
+          "cost": 3,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_Evenshroud",
+            "DA_SunfireCape",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_Crownguard"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 113,
+          "build_avg": 3.7522
+        },
+        {
+          "unit_id": "DA_Akali_TrueDamage19",
+          "name": "阿卡莉",
+          "cost": 5,
+          "role": "flex",
+          "priority": 99,
+          "unlock": true
+        },
+        {
+          "unit_id": "DA_Kennen19",
+          "name": "凱能",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Xayah19",
+          "name": "剎雅",
+          "cost": 4,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Yone19",
+          "name": "犽凝",
+          "cost": 4,
+          "role": "flex",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [
+          "DA_19_TrueDamageCirclet",
+          "DA_19_TrueDamageCrown",
+          "DA_19_TrueDamagePrismaticTour",
+          "DA_TrueDamage19_PainIntoPassion"
+        ],
+        "synergy_traits": [
+          "DA_Heartsteel19",
+          "DA_Hitmaker19",
+          "DA_Mosher19",
+          "DA_TrueDamage19"
+        ]
+      },
+      "calib": {
+        "games": 41315,
+        "rolls": {
+          "6": 1.87,
+          "7": 39.34,
+          "8": 8.29,
+          "9": 3.29
+        },
+        "level_at": {
+          "5": "3-1",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "5-2"
+        },
+        "units": {
+          "DA_Senna19": {
+            "on": 1.0,
+            "stars": [
+              0.024,
+              0.301,
+              0.693
+            ],
+            "star": 3,
+            "hit": 0.693,
+            "gap": 2.13
+          },
+          "DA_Ekko19": {
+            "on": 0.972,
+            "stars": [
+              0.037,
+              0.566,
+              0.369
+            ],
+            "star": 2,
+            "hit": 0.934,
+            "gap": 1.2
+          },
+          "DA_Yasuo19": {
+            "on": 0.867,
+            "stars": [
+              0.281,
+              0.585,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.586,
+            "gap": 1.89
+          },
+          "DA_Kennen19": {
+            "on": 0.695,
+            "stars": [
+              0.086,
+              0.589,
+              0.02
+            ],
+            "star": 2,
+            "hit": 0.609,
+            "gap": -0.3
+          },
+          "DA_Amumu19": {
+            "on": 0.645,
+            "stars": [
+              0.008,
+              0.215,
+              0.422
+            ],
+            "star": 2,
+            "hit": 0.636,
+            "gap": 0.76
+          },
+          "DA_Akali_TrueDamage19": {
+            "on": 0.608,
+            "stars": [
+              0.481,
+              0.127,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.608,
+            "gap": 2.37
+          },
+          "DA_Yone19": {
+            "on": 0.441,
+            "stars": [
+              0.208,
+              0.232,
+              0.001
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          },
+          "DA_Xayah19": {
+            "on": 0.365,
+            "stars": [
+              0.173,
+              0.192,
+              0.001
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          }
+        }
+      }
+    },
+    {
+      "comp_id": "metatft_430025",
+      "name": "殺五社 凱爾",
+      "playstyle": "Fast 8",
+      "carry_type": "AP",
+      "stats": {
+        "pick_rate": 0.118,
+        "avg_placement": 4.812,
+        "top4_rate": 0.4366,
+        "games": 213
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Mordekaiser19",
+          "name": "魔鬥凱薩",
+          "cost": 5,
+          "role": "carry",
+          "priority": 1,
+          "unlock": true,
+          "bis_items": [
+            "DA_Bloodthirster",
+            "DA_EdgeOfNight",
+            "DA_GuinsoosRageblade"
+          ],
+          "alt_items": [
+            "DA_HandOfJustice",
+            "DA_Quicksilver",
+            "DA_JeweledGauntlet"
+          ],
+          "emblem_items": [
+            "DA_Swiftstriker19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 7316,
+          "build_avg": 4.082
+        },
+        {
+          "unit_id": "DA_Kayle19",
+          "name": "凱爾",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 2,
+          "unlock": true,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_RedBuff",
+            "DA_VoidStaff"
+          ],
+          "alt_items": [
+            "DA_GuinsoosRageblade",
+            "DA_StrikersFlail",
+            "DA_RabadonsDeathcap"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 1965,
+          "build_avg": 3.8952
+        },
+        {
+          "unit_id": "DA_Locke19",
+          "name": "洛克",
+          "cost": 4,
+          "role": "secondary_carry",
+          "priority": 3,
+          "bis_items": [
+            "DA_JeweledGauntlet",
+            "DA_StrikersFlail",
+            "DA_EdgeOfNight"
+          ],
+          "alt_items": [
+            "DA_HandOfJustice",
+            "DA_ThiefsGloves",
+            "DA_Bloodthirster"
+          ],
+          "emblem_items": [
+            "DA_Pentakill19_Emblem",
+            "DA_Renegade19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 122,
+          "build_avg": 3.7951
+        },
+        {
+          "unit_id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 4,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_ProtectorsVow",
+            "DA_Crownguard",
+            "DA_SunfireCape"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 4471,
+          "build_avg": 4.255
+        },
+        {
+          "unit_id": "DA_Gnar19",
+          "name": "吶兒",
+          "cost": 1,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Karthus19",
+          "name": "卡爾瑟斯",
+          "cost": 2,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Olaf19",
+          "name": "歐拉夫",
+          "cost": 1,
+          "role": "tank",
           "priority": 99
         },
         {
@@ -1975,135 +4740,261 @@
           "cost": 3,
           "role": "tank",
           "priority": 99
+        },
+        {
+          "unit_id": "DA_Viego19",
+          "name": "維爾戈",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
         }
       ],
       "augments": {
         "bis_augments": [
-          "DA_19_SwiftstrikerCirclet",
-          "DA_19_SwiftstrikerCrown",
-          "DA_Swiftstriker19_DeathByAThousandCuts"
+          "DA_19_PentakillCirclet",
+          "DA_19_PentakillCrown",
+          "DA_19_PentakillPrismaticTour",
+          "DA_19_PentakillPrismaticTourPlus",
+          "DA_Pentakill19_GatheringStorm"
         ],
         "synergy_traits": [
           "DA_Arcanist19",
           "DA_DemonVision19",
-          "DA_Frontman19",
-          "DA_Jazz19",
           "DA_Juggernaut19",
           "DA_Pentakill19",
-          "DA_RnB19",
           "DA_Swiftstriker19"
         ]
+      },
+      "calib": {
+        "games": 58804,
+        "rolls": {
+          "6": 0.56,
+          "7": 1.5,
+          "8": 18.81,
+          "9": 10.57,
+          "10": 1.3
+        },
+        "level_at": {
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "4-2",
+          "9": "5-3"
+        },
+        "units": {
+          "DA_Kayle19": {
+            "on": 0.984,
+            "stars": [
+              0.126,
+              0.855,
+              0.003
+            ],
+            "star": 2,
+            "hit": 0.858,
+            "gap": 1.73
+          },
+          "DA_Yorick19": {
+            "on": 0.974,
+            "stars": [
+              0.261,
+              0.709,
+              0.004
+            ],
+            "star": 2,
+            "hit": 0.713,
+            "gap": 1.92
+          },
+          "DA_Olaf19": {
+            "on": 0.971,
+            "stars": [
+              0.134,
+              0.81,
+              0.027
+            ],
+            "star": 2,
+            "hit": 0.837,
+            "gap": 0.73
+          },
+          "DA_Mordekaiser19": {
+            "on": 0.935,
+            "stars": [
+              0.589,
+              0.347,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.935,
+            "gap": 1.98
+          },
+          "DA_Viego19": {
+            "on": 0.866,
+            "stars": [
+              0.147,
+              0.71,
+              0.01
+            ],
+            "star": 2,
+            "hit": 0.719,
+            "gap": 0.44
+          },
+          "DA_Karthus19": {
+            "on": 0.833,
+            "stars": [
+              0.136,
+              0.672,
+              0.023
+            ],
+            "star": 2,
+            "hit": 0.697,
+            "gap": 0.26
+          },
+          "DA_Locke19": {
+            "on": 0.611,
+            "stars": [
+              0.178,
+              0.431,
+              0.002
+            ],
+            "star": 1,
+            "hit": 0.611,
+            "gap": 0.37
+          },
+          "DA_Gnar19": {
+            "on": 0.532,
+            "stars": [
+              0.081,
+              0.423,
+              0.027
+            ],
+            "star": 1,
+            "hit": 0.532,
+            "gap": -0.35
+          },
+          "DA_Swain19": {
+            "on": 0.508,
+            "stars": [
+              0.12,
+              0.387,
+              0.001
+            ],
+            "star": 1,
+            "hit": 0.508,
+            "gap": 0.17
+          }
+        }
       }
     },
     {
-      "comp_id": "metatft_430044",
-      "name": "叛徒 歐羅拉",
-      "playstyle": "Fast 8",
-      "carry_type": "AP",
+      "comp_id": "metatft_430039",
+      "name": "炫技射手 汎 銳兒",
+      "playstyle": "Fast 9",
+      "carry_type": "AD",
       "stats": {
-        "pick_rate": 0.217,
-        "avg_placement": 4.444,
-        "top4_rate": 0.5166,
-        "games": 151
+        "pick_rate": 0.118,
+        "avg_placement": 4.507,
+        "top4_rate": 0.493,
+        "games": 213
       },
       "tempo": {
         "level_timings": {},
-        "roll_notes": "MetaTFT 建議節奏：Fast 8"
+        "roll_notes": "MetaTFT 建議節奏：Fast 9"
       },
       "units": [
         {
-          "unit_id": "DA_Aurora19",
-          "name": "歐羅拉",
-          "cost": 4,
+          "unit_id": "DA_Smeech19",
+          "name": "斯米奇",
+          "cost": 7,
           "role": "carry",
           "priority": 1,
+          "unlock": true,
           "bis_items": [
-            "DA_JeweledGauntlet",
-            "DA_SpearOfShojin",
-            "DA_StrikersFlail"
+            "DA_Bloodthirster",
+            "DA_SteraksGage",
+            "DA_TitansResolve"
           ],
           "alt_items": [
-            "DA_Morellonomicon",
-            "DA_VoidStaff",
-            "DA_RabadonsDeathcap"
-          ],
-          "emblem_items": [],
-          "artifact_items": [],
-          "build_games": 8477,
-          "build_avg": 4.1575
-        },
-        {
-          "unit_id": "DA_Locke19",
-          "name": "洛克",
-          "cost": 4,
-          "role": "secondary_carry",
-          "priority": 2,
-          "bis_items": [
             "DA_EdgeOfNight",
             "DA_HandOfJustice",
-            "DA_JeweledGauntlet"
-          ],
-          "alt_items": [
-            "DA_ThiefsGloves",
-            "DA_Bloodthirster",
-            "DA_RabadonsDeathcap"
+            "DA_ThiefsGloves"
           ],
           "emblem_items": [
-            "DA_Pentakill19_Emblem",
-            "DA_Renegade19_Emblem"
+            "DA_Hitmaker19_Emblem"
           ],
           "artifact_items": [],
-          "build_games": 3029,
-          "build_avg": 4.0568
+          "build_games": 368,
+          "build_avg": 2.9402
         },
         {
-          "unit_id": "DA_Mel19",
-          "name": "梅爾",
-          "cost": 4,
+          "unit_id": "DA_Vladimir19",
+          "name": "弗拉迪米爾",
+          "cost": 5,
           "role": "secondary_carry",
-          "priority": 3,
+          "priority": 2,
+          "unlock": true,
           "bis_items": [
+            "DA_AdaptiveHelm",
             "DA_Morellonomicon",
-            "DA_SpearOfShojin",
             "DA_VoidStaff"
           ],
           "alt_items": [
-            "DA_RedBuff",
+            "DA_BlueBuff",
             "DA_JeweledGauntlet",
-            "DA_BlueBuff"
+            "DA_SpearOfShojin"
           ],
-          "emblem_items": [],
+          "emblem_items": [
+            "DA_Mosher19_Emblem"
+          ],
           "artifact_items": [],
-          "build_games": 1687,
-          "build_avg": 3.5287
+          "build_games": 147,
+          "build_avg": 3.5238
         },
         {
-          "unit_id": "DA_Alistar19",
-          "name": "亞歷斯塔",
+          "unit_id": "DA_Vayne19",
+          "name": "汎",
           "cost": 4,
+          "role": "secondary_carry",
+          "priority": 3,
+          "unlock": true,
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_KrakensFury",
+            "DA_LastWhisper"
+          ],
+          "alt_items": [
+            "DA_InfinityEdge",
+            "DA_Deathblade",
+            "DA_GiantSlayer"
+          ],
+          "emblem_items": [
+            "DA_Swiftstriker19_Emblem",
+            "DA_Renegade19_Emblem"
+          ],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 119,
+          "build_avg": 3.7143
+        },
+        {
+          "unit_id": "DA_Rell19",
+          "name": "銳兒",
+          "cost": 5,
           "role": "tank",
           "priority": 4,
           "bis_items": [
-            "DA_ProtectorsVow",
-            "DA_ProtectorsVow",
-            "DA_ProtectorsVow"
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor"
           ],
           "alt_items": [
-            "DA_GargoyleStoneplate",
-            "DA_WarmogsArmor",
-            "DA_SpiritVisage"
+            "DA_SpiritVisage",
+            "DA_ProtectorsVow",
+            "DA_ThiefsGloves"
           ],
           "emblem_items": [],
           "artifact_items": [],
-          "build_games": 8146,
-          "build_avg": 3.6134
-        },
-        {
-          "unit_id": "DA_Bard19",
-          "name": "巴德",
-          "cost": 3,
-          "role": "flex",
-          "priority": 99
+          "build_games": 666,
+          "build_avg": 3.7447
         },
         {
           "unit_id": "DA_Galio19",
@@ -2117,7 +5008,16 @@
           "name": "派克",
           "cost": 5,
           "role": "flex",
-          "priority": 99
+          "priority": 99,
+          "unlock": true
+        },
+        {
+          "unit_id": "DA_Samira19",
+          "name": "煞蜜拉",
+          "cost": 2,
+          "role": "flex",
+          "priority": 99,
+          "unlock": true
         },
         {
           "unit_id": "DA_Swain19",
@@ -2125,23 +5025,618 @@
           "cost": 3,
           "role": "tank",
           "priority": 99
+        },
+        {
+          "unit_id": "DA_Yone19",
+          "name": "犽凝",
+          "cost": 4,
+          "role": "flex",
+          "priority": 99
         }
       ],
       "augments": {
-        "bis_augments": [
-          "DA_19_RenegadeCirclet",
-          "DA_19_RenegadeCrown",
-          "DA_Renegade19_HighRolling"
-        ],
+        "bis_augments": [],
         "synergy_traits": [
           "DA_Arcanist19",
           "DA_DemonVision19",
           "DA_Frontman19",
+          "DA_Heartsteel19",
           "DA_Jazz19",
+          "DA_Mosher19",
           "DA_Renegade19",
           "DA_RnB19",
+          "DA_Trickshot19",
+          "DA_Virtuosos19"
+        ]
+      },
+      "calib": {
+        "games": 32968,
+        "rolls": {
+          "6": 2.54,
+          "7": 0.71,
+          "8": 8.06,
+          "9": 18.26,
+          "10": 2.7
+        },
+        "level_at": {
+          "5": "2-5",
+          "6": "3-2",
+          "7": "3-5",
+          "8": "4-2",
+          "9": "5-1"
+        },
+        "units": {
+          "DA_Vayne19": {
+            "on": 0.942,
+            "stars": [
+              0.201,
+              0.739,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.741,
+            "gap": 1.73
+          },
+          "DA_Swain19": {
+            "on": 0.938,
+            "stars": [
+              0.232,
+              0.705,
+              0.002
+            ],
+            "star": 2,
+            "hit": 0.707,
+            "gap": 0.99
+          },
+          "DA_Pyke19": {
+            "on": 0.878,
+            "stars": [
+              0.5,
+              0.377,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.878,
+            "gap": 0.66
+          },
+          "DA_Samira19": {
+            "on": 0.866,
+            "stars": [
+              0.378,
+              0.469,
+              0.019
+            ],
+            "star": 1,
+            "hit": 0.866,
+            "gap": -0.1
+          },
+          "DA_Galio19": {
+            "on": 0.854,
+            "stars": [
+              0.285,
+              0.568,
+              0.001
+            ],
+            "star": 2,
+            "hit": 0.569,
+            "gap": 0.82
+          },
+          "DA_Vladimir19": {
+            "on": 0.802,
+            "stars": [
+              0.462,
+              0.341,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.802,
+            "gap": 0.4
+          },
+          "DA_Rell19": {
+            "on": 0.661,
+            "stars": [
+              0.334,
+              0.327,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.661,
+            "gap": 1.17
+          },
+          "DA_Smeech19": {
+            "on": 0.542,
+            "stars": [
+              0.291,
+              0.251,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.542,
+            "gap": 2.39
+          },
+          "DA_Yone19": {
+            "on": 0.513,
+            "stars": [
+              0.224,
+              0.289,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.513,
+            "gap": 0.07
+          }
+        }
+      }
+    },
+    {
+      "comp_id": "metatft_430026",
+      "name": "炫技射手 達瑞文",
+      "playstyle": "Reroll (lvl 7)",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.112,
+        "avg_placement": 4.754,
+        "top4_rate": 0.4581,
+        "games": 203
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：lvl 7"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Draven19",
+          "name": "達瑞文",
+          "cost": 3,
+          "role": "carry",
+          "priority": 1,
+          "bis_items": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "alt_items": [
+            "DA_LastWhisper",
+            "DA_BlueBuff",
+            "DA_Deathblade"
+          ],
+          "emblem_items": [],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 3376,
+          "build_avg": 4.0477
+        },
+        {
+          "unit_id": "DA_Kaisa19",
+          "name": "凱莎",
+          "cost": 3,
+          "role": "secondary_carry",
+          "priority": 2,
+          "bis_items": [
+            "DA_GuinsoosRageblade",
+            "DA_LastWhisper",
+            "DA_KrakensFury"
+          ],
+          "alt_items": [
+            "DA_RedBuff",
+            "DA_InfinityEdge",
+            "DA_Deathblade"
+          ],
+          "emblem_items": [
+            "DA_IllBeats19_Emblem"
+          ],
+          "artifact_items": [],
+          "build_games": 753,
+          "build_avg": 3.7158
+        },
+        {
+          "unit_id": "DA_Braum19",
+          "name": "布郎姆",
+          "cost": 3,
+          "role": "tank",
+          "priority": 3,
+          "bis_items": [
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ],
+          "alt_items": [
+            "DA_WarmogsArmor",
+            "DA_SunfireCape",
+            "DA_Evenshroud"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 2251,
+          "build_avg": 3.9325
+        },
+        {
+          "unit_id": "DA_Gnar19",
+          "name": "吶兒",
+          "cost": 1,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Gragas19",
+          "name": "古拉格斯",
+          "cost": 2,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Olaf19",
+          "name": "歐拉夫",
+          "cost": 1,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 4,
+          "role": "tank",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [],
+        "synergy_traits": [
+          "DA_Illbeats19",
+          "DA_Juggernaut19",
+          "DA_KDA19",
+          "DA_Pentakill19",
+          "DA_Trickshot19"
+        ]
+      },
+      "calib": {
+        "games": 28841,
+        "rolls": {
+          "6": 0.73,
+          "7": 50.0,
+          "8": 6.67,
+          "9": 1.55
+        },
+        "level_at": {
+          "5": "3-1",
+          "6": "3-2",
+          "7": "3-6",
+          "8": "5-6"
+        },
+        "units": {
+          "DA_Draven19": {
+            "on": 1.0,
+            "stars": [
+              0.016,
+              0.351,
+              0.735
+            ],
+            "star": 3,
+            "hit": 0.735,
+            "gap": 2.68
+          },
+          "DA_Kaisa19": {
+            "on": 1.0,
+            "stars": [
+              0.019,
+              0.379,
+              0.684
+            ],
+            "star": 3,
+            "hit": 0.684,
+            "gap": 2.4
+          },
+          "DA_Braum19": {
+            "on": 1.0,
+            "stars": [
+              0.02,
+              0.451,
+              0.576
+            ],
+            "star": 3,
+            "hit": 0.576,
+            "gap": 2.31
+          },
+          "DA_Gragas19": {
+            "on": 0.606,
+            "stars": [
+              0.064,
+              0.51,
+              0.032
+            ],
+            "star": 2,
+            "hit": 0.542,
+            "gap": 0.18
+          },
+          "DA_Gnar19": {
+            "on": 0.475,
+            "stars": [
+              0.122,
+              0.347,
+              0.006
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          },
+          "DA_Yorick19": {
+            "on": 0.461,
+            "stars": [
+              0.211,
+              0.249,
+              0.001
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          },
+          "DA_Olaf19": {
+            "on": 0.42,
+            "stars": [
+              0.077,
+              0.338,
+              0.005
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          }
+        }
+      }
+    },
+    {
+      "comp_id": "metatft_430015",
+      "name": "重裝戰士 艾希",
+      "playstyle": "Reroll (lvl 6)",
+      "carry_type": "AD",
+      "stats": {
+        "pick_rate": 0.111,
+        "avg_placement": 4.299,
+        "top4_rate": 0.5522,
+        "games": 201
+      },
+      "tempo": {
+        "level_timings": {},
+        "roll_notes": "MetaTFT 建議節奏：lvl 6"
+      },
+      "units": [
+        {
+          "unit_id": "DA_Ashe19",
+          "name": "艾希",
+          "cost": 2,
+          "role": "carry",
+          "priority": 1,
+          "unlock": true,
+          "bis_items": [
+            "DA_Deathblade",
+            "DA_InfinityEdge",
+            "DA_LastWhisper"
+          ],
+          "alt_items": [
+            "DA_GuinsoosRageblade",
+            "DA_KrakensFury",
+            "DA_GiantSlayer"
+          ],
+          "emblem_items": [],
+          "artifact_items": [
+            "DA_Artifact_GoldCollector"
+          ],
+          "build_games": 10157,
+          "build_avg": 3.9296
+        },
+        {
+          "unit_id": "DA_Lulu19",
+          "name": "露璐",
+          "cost": 2,
+          "role": "secondary_carry",
+          "priority": 2,
+          "unlock": true,
+          "bis_items": [
+            "DA_ArchangelsStaff",
+            "DA_BlueBuff",
+            "DA_SpearOfShojin"
+          ],
+          "alt_items": [
+            "DA_AdaptiveHelm",
+            "DA_ThiefsGloves",
+            "DA_RabadonsDeathcap"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 4275,
+          "build_avg": 3.5853
+        },
+        {
+          "unit_id": "DA_Annie19",
+          "name": "安妮",
+          "cost": 2,
+          "role": "tank",
+          "priority": 3,
+          "bis_items": [
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_GargoyleStoneplate"
+          ],
+          "alt_items": [
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor",
+            "DA_JeweledGauntlet"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 6199,
+          "build_avg": 3.6825
+        },
+        {
+          "unit_id": "DA_Taric19",
+          "name": "塔里克",
+          "cost": 1,
+          "role": "tank",
+          "priority": 4,
+          "bis_items": [
+            "DA_SpiritVisage",
+            "DA_SunfireCape",
+            "DA_WarmogsArmor"
+          ],
+          "alt_items": [
+            "DA_GargoyleStoneplate",
+            "DA_ThiefsGloves",
+            "DA_Evenshroud"
+          ],
+          "emblem_items": [],
+          "artifact_items": [],
+          "build_games": 104,
+          "build_avg": 3.625
+        },
+        {
+          "unit_id": "DA_Syndra19",
+          "name": "星朵拉",
+          "cost": 3,
+          "role": "flex",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 4,
+          "role": "tank",
+          "priority": 99
+        },
+        {
+          "unit_id": "DA_Zac19",
+          "name": "札克",
+          "cost": 4,
+          "role": "tank",
+          "priority": 99,
+          "unlock": true
+        },
+        {
+          "unit_id": "DA_Ziggs19",
+          "name": "希格斯",
+          "cost": 1,
+          "role": "flex",
+          "priority": 99
+        }
+      ],
+      "augments": {
+        "bis_augments": [],
+        "synergy_traits": [
+          "DA_Arcanist19",
+          "DA_Choreographer19",
+          "DA_GlitterBomb19",
+          "DA_Juggernaut19",
+          "DA_OceanSong19",
           "DA_Swiftstriker19"
         ]
+      },
+      "calib": {
+        "games": 50885,
+        "rolls": {
+          "3": 0.3,
+          "4": 1.1,
+          "5": 1.78,
+          "6": 54.61,
+          "7": 6.18,
+          "8": 6.34,
+          "9": 1.64
+        },
+        "level_at": {
+          "5": "3-1",
+          "6": "3-2",
+          "7": "5-1",
+          "8": "6-1"
+        },
+        "units": {
+          "DA_Ashe19": {
+            "on": 0.999,
+            "stars": [
+              0.003,
+              0.088,
+              0.908
+            ],
+            "star": 3,
+            "hit": 0.908,
+            "gap": 2.64
+          },
+          "DA_Annie19": {
+            "on": 0.977,
+            "stars": [
+              0.005,
+              0.182,
+              0.788
+            ],
+            "star": 3,
+            "hit": 0.79,
+            "gap": 1.83
+          },
+          "DA_Lulu19": {
+            "on": 0.971,
+            "stars": [
+              0.013,
+              0.261,
+              0.696
+            ],
+            "star": 3,
+            "hit": 0.696,
+            "gap": 1.43
+          },
+          "DA_Ziggs19": {
+            "on": 0.963,
+            "stars": [
+              0.015,
+              0.548,
+              0.401
+            ],
+            "star": 2,
+            "hit": 0.948,
+            "gap": 0.8
+          },
+          "DA_Taric19": {
+            "on": 0.963,
+            "stars": [
+              0.009,
+              0.448,
+              0.505
+            ],
+            "star": 3,
+            "hit": 0.506,
+            "gap": 0.71
+          },
+          "DA_Syndra19": {
+            "on": 0.882,
+            "stars": [
+              0.102,
+              0.75,
+              0.03
+            ],
+            "star": 2,
+            "hit": 0.78,
+            "gap": 0.9
+          },
+          "DA_Zac19": {
+            "on": 0.617,
+            "stars": [
+              0.39,
+              0.227,
+              0.0
+            ],
+            "star": 1,
+            "hit": 0.617,
+            "gap": 1.9
+          },
+          "DA_Yorick19": {
+            "on": 0.344,
+            "stars": [
+              0.19,
+              0.153,
+              0.0
+            ],
+            "star": 0,
+            "hit": null,
+            "gap": null
+          }
+        }
       }
     }
   ]

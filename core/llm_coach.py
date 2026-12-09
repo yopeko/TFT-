@@ -4,7 +4,7 @@
   1. 專案根目錄建 .streamlit/secrets.toml，內容：GEMINI_API_KEY = "你的金鑰"
   2. 環境變數 GEMINI_API_KEY
   （命令列工具 etl.gemini_classify_augments 也會讀 secrets.toml）
-模型預設 gemini-flash-latest（Google 維護的最新 Flash 別名）；可用 GEMINI_MODEL 換掉。
+模型預設 gemini-flash-lite-latest（Google 維護的最新 Flash-Lite 別名）；可用 GEMINI_MODEL 換掉。
 找不到模型時會自動查可用模型清單，改用第一個 Flash。
 
 只用 Python 標準庫（urllib），不需要另外安裝套件。
@@ -26,13 +26,19 @@ DEFAULT_MODEL = "gemini-flash-lite-latest"   # 實測約 4 秒；flash 版常忙
 SECRETS_FILE = Path(__file__).resolve().parents[1] / ".streamlit" / "secrets.toml"
 
 SYSTEM_PROMPT = """你是《聯盟戰棋》（TFT）高端教練，在玩家打牌時用副螢幕給「馬上能照做」的建議。
-你會收到 JSON：player 是玩家目前的散件、成裝、海克斯（和回合，如果有），recommendations 是推薦系統算好的前幾名陣容
-（含契合度、立即可合的裝備、缺的散件、徽章／神器、高同行警示、海克斯契合說明）。
+你會收到 JSON：player 是玩家目前的散件、成裝、海克斯，以及有填的話：回合、等級、金幣、血量、主力英雄張數（units）、
+場上戰力自評（board：weak／even／strong）。recommendations 是推薦系統依「預估名次」（expected_placement，越小越好）
+排好的前幾名陣容，含立即可合的裝備、缺的散件、徽章／神器、高同行警示、海克斯契合說明，以及 forecast 三項估計：
+strength_placement（到位後大概第幾名）、reach（主力到位率 p、一般玩家的 typical_p、說明 note）、
+survive（撐到刷牌回合、刷完再站穩幾場的機率 p、說明 note）。reach 或 survive 是 null 代表玩家沒填對應資料，不要談它。
 
 規則：
 - 只根據 JSON 裡的資料講，不要編造英雄、裝備或數據；JSON 沒有的就不要提。
 - 用繁體中文，總共 4～6 行，每行一個重點，不要開場白和結語。
-- 第 1 行：建議走哪套（通常是第 1 名；如果第 1 名有高同行警示、第 2 名分數很接近，可以建議第 2 名並說原因）。
+- 第 1 行：建議走哪套（通常是第 1 名；如果第 1 名有高同行警示、第 2 名預估名次差不到 0.2，可以建議第 2 名並說原因）。
+- forecast 都是估計值，講的時候用「大約」。reach.note 開頭的刷牌時機（「現在刷」或「存到 X 再刷」）已經把金幣、等級、
+  血量一起算過，節奏建議照它講，不要給相反的時機；reach.p 明顯低於 typical_p 時說出缺的是錢、等級、張數，還是血太少等不到後期的牌，
+  survive.p 低於 0.6 時提醒血量危險、不能比 note 的時機更晚。
 - 接著：現在該合什麼裝備給誰、選秀或野怪優先拿哪個散件、手上用不到的成裝怎麼處理。
 - 有海克斯時，一句話說它跟這套合不合。
 - 有回合資訊時，依回合給一句節奏建議（例：3-2 前別把錢花光、4-1 升 8 搜卡）。
