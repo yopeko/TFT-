@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 import json
@@ -22,6 +23,7 @@ ROOT = Path(__file__).parent
 DATA_FILES = {"MetaTFT 每日資料": "data/daily_meta.json", "測試 Mock（有站位）": "data/mock_meta.json"}
 ROLE_ZH = {"carry": "主C", "secondary_carry": "副C", "tank": "主坦", "flex": "掛件"}
 ROLE_ICON = {"carry": "🗡️", "secondary_carry": "✨", "tank": "🛡️", "flex": "·"}
+STALE_DAYS = 2   # 每日資料超過幾天沒更新就警告（排程沒跑、電腦一直沒開時）
 
 st.set_page_config(page_title="TFT 鐵頭輔助", page_icon="♟️", layout="wide", initial_sidebar_state="collapsed")
 st.markdown("""<style>
@@ -289,6 +291,15 @@ def aug_chip(a: str) -> str:
     return f"<span class='aug'>{img}{esc(db.augment_name_of(a))}{t}</span>"
 
 
+def updated_time(updated_at) -> datetime | None:
+    """metadata.updated_at（ISO 8601）→ 有時區的時間；格式不對回 None。沒寫時區的當成 UTC。"""
+    try:
+        t = datetime.fromisoformat(str(updated_at))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
 def html(s: str) -> None:
     st.markdown(s, unsafe_allow_html=True)
 
@@ -298,6 +309,13 @@ def sec(title: str) -> None:
 
 
 # ------------------------------------------------------------------ 版面
+
+_updated = updated_time(md.get("updated_at"))
+if DATA_FILES[src] == "data/daily_meta.json" and _updated:   # Mock 是固定的測試資料，不用提醒
+    _age = (datetime.now(timezone.utc) - _updated).total_seconds() / 86400
+    if _age > STALE_DAYS:
+        st.warning(f"陣容資料是 {int(_age)} 天前（{_updated.astimezone():%m-%d %H:%M}）抓的，版本強度和出裝可能已經過時。"
+                   "雙擊專案資料夾的「更新資料.bat」更新，跑完重新整理面板。", icon="⏳")
 
 st.page_link("pages/1_斯米奇九羈絆.py", label="斯米奇 9 羈絆查詢（湊 9 項羈絆解鎖斯米奇）→", icon="🎵")
 left, right = st.columns([1.15, 2], gap="medium")
@@ -510,7 +528,10 @@ def render_coach(ordered) -> None:
         c2.caption("🧠 AI 教練：還沒設定 Gemini 金鑰（GEMINI_API_KEY）。到 aistudio.google.com/apikey 免費申請，"
                    "雙擊專案資料夾的「設定AI金鑰.bat」貼上，再重開面板即可。")
         return
-    c2.button("🧠 AI 教練解說（Gemini）", key="ask_ai", on_click=ask_coach, args=(ordered,), type="primary")
+    # 不用 on_click：callback 裡顯示不了等待提示；在主程式裡呼叫才能包 spinner（Gemini 有時要等半分鐘）
+    if c2.button("🧠 AI 教練解說（Gemini）", key="ask_ai", type="primary"):
+        with c2, st.spinner("AI 教練思考中…通常幾秒，忙線時可能要半分鐘"):
+            ask_coach(ordered)
     if ss.ai_text:
         sig = (tuple(sorted((+ss.loose).items())), tuple(ss.completed), tuple(ss.augments), ss.get("stage"), ss.lock)
         if ss.ai_sig is not None and ss.ai_sig != sig:

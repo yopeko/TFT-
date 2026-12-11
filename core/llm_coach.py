@@ -4,8 +4,8 @@
   1. 專案根目錄建 .streamlit/secrets.toml，內容：GEMINI_API_KEY = "你的金鑰"
   2. 環境變數 GEMINI_API_KEY
   （命令列工具 etl.gemini_classify_augments 也會讀 secrets.toml）
-模型預設 gemini-flash-latest（Google 維護的最新 Flash 別名）；可用 GEMINI_MODEL 換掉。
-找不到模型時會自動查可用模型清單，改用第一個 Flash。
+模型預設 gemini-flash-lite-latest（Google 維護的最新 Flash-Lite 別名，回應最快）；可用 GEMINI_MODEL 換掉。
+模型名失效或忙線時會自動查可用模型清單，改用其他 Flash（lite 優先）。
 
 只用 Python 標準庫（urllib），不需要另外安裝套件。
 """
@@ -103,7 +103,7 @@ class GeminiCoach:
         return self.http("POST", f"{API}/models/{model}:generateContent", self.api_key, body)
 
     def flash_models(self) -> list[str]:
-        """可用清單中支援 generateContent 的 Flash 模型（優先非 lite、非 preview）。"""
+        """可用清單中支援 generateContent 的 Flash 模型（lite 優先，因為回應最快；正式版排在 preview／exp 前）。"""
         models = self.http("GET", f"{API}/models?pageSize=200", self.api_key).get("models", [])
         names = [m["name"].split("/", 1)[-1] for m in models
                  if "generateContent" in (m.get("supportedGenerationMethods") or [])

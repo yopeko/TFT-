@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -204,3 +205,32 @@ def test_ai_coach_button_calls_gemini(monkeypatch):
     assert seen["ctx"]["player"]["stage"] == "3-2" and seen["ctx"]["recommendations"]
     click(at, btn(at, f"add_{BF}"))                    # 局勢變了 → 提示更新
     assert any("局勢已經變了" in c.value for c in at.caption)
+
+
+def _start_with_updated_at(monkeypatch, when: datetime) -> AppTest:
+    """把陣容庫的 updated_at 換成指定時間再開面板（load_db 有快取，前後都要清掉）。"""
+    import streamlit as st
+    from core import models
+    orig = models.MetaDB.load.__func__
+
+    def fake_load(cls, *a, **k):
+        db = orig(cls, *a, **k)
+        db.metadata = {**db.metadata, "updated_at": when.isoformat()}
+        return db
+
+    monkeypatch.setattr(models.MetaDB, "load", classmethod(fake_load))
+    st.cache_resource.clear()
+    try:
+        return start()
+    finally:
+        st.cache_resource.clear()   # 別把改過的資料留給其他測試
+
+
+def test_stale_data_shows_update_hint(monkeypatch):
+    at = _start_with_updated_at(monkeypatch, datetime.now(timezone.utc) - timedelta(days=5))
+    assert any("5 天前" in w.value and "更新資料.bat" in w.value for w in at.warning)
+
+
+def test_fresh_data_has_no_stale_warning(monkeypatch):
+    at = _start_with_updated_at(monkeypatch, datetime.now(timezone.utc) - timedelta(hours=3))
+    assert not any("更新資料.bat" in w.value for w in at.warning)

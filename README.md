@@ -52,7 +52,8 @@ MetaTFT 的 `comps_stats` 接受和網站相同的 `rank=` 參數（`CHALLENGER,
 1. 到 https://aistudio.google.com/apikey 申請金鑰
 2. 雙擊 `設定AI金鑰.bat` 貼上（會存成 `.streamlit/secrets.toml`；也可改用環境變數 `GEMINI_API_KEY`）
 3. 重開面板，右欄上方按「🧠 AI 教練解說」。只有按按鈕才會呼叫，省額度；可填回合讓建議更準。
-模型預設 `gemini-flash-latest`，可用環境變數 `GEMINI_MODEL` 換；名稱失效時會自動改用可用的 Flash 模型。
+模型預設 `gemini-flash-lite-latest`（實測約 4 秒；一般 Flash 常忙線或思考 40 秒以上），可用環境變數 `GEMINI_MODEL` 換；
+名稱失效或忙線時會自動改用其他可用的 Flash 模型（lite 優先）。
 
 ### 斯米奇 9 羈絆查詢（第二頁）
 面板左上「🎵 斯米奇 9 羈絆查詢」或側邊欄切到這頁。Set 19 的斯米奇要啟動 9 項以上非唯一羈絆才會解鎖，這頁幫你找最省事的補牌方案：
