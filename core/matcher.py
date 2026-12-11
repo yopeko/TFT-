@@ -378,15 +378,28 @@ STATUS_ZH = {"owned": "已持有", "craftable": "可立即合成", "need": "缺�
 
 def to_llm_context(db: MetaDB, state: PlayerState, results: Iterable[CompMatchResult],
                    top_n: int = 3) -> dict[str, Any]:
-    """組成給 LLM 教練的精簡結構（之後可直接 json.dumps 放進提示詞）。"""
+    """組成給 LLM 教練的精簡結構（之後可直接 json.dumps 放進提示詞）。
+
+    陣容英雄（units）與主力出裝（core_items）也放進來：AI 講到這些時才有依據，幻覺檢查也不會誤判。
+    """
     name = db.name_of
     top = list(results)[:top_n]
+    comps = {c.comp_id: c for c in db.comps}
+    role_zh = {"carry": "主C", "secondary_carry": "副C", "tank": "坦", "flex": "掛件"}
+
+    def units_of(r: CompMatchResult) -> list[str]:
+        c = comps.get(r.comp_id)
+        return [f"{u.name}（{role_zh.get(u.role, u.role)}）" for u in c.units] if c else []
+
     return {
         "player": {**state.to_dict(),
                    "loose_components_zh": {name(k): v for k, v in state.loose_components.items() if v},
-                   "completed_items_zh": [name(i) for i in state.completed_items]},
+                   "completed_items_zh": [name(i) for i in state.completed_items],
+                   "augments_zh": [db.augment_name_of(a) for a in state.augments]},
         "recommendations": [{
             "rank": i + 1, "comp": r.name, "playstyle": r.playstyle, "score": r.total_score,
+            "units": units_of(r),
+            "core_items": {p.name: [s.item_name for s in p.slots] for p in r.unit_plans},
             "breakdown": {"item": r.s_item, "augment": r.s_augment, "meta": r.s_meta},
             "slammable_now": [f"{s['item_name']}→{s['unit']}" for s in r.slammable_now],
             "missing_components": {name(k): v for k, v in r.missing_components.items()},

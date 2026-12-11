@@ -186,25 +186,65 @@ def test_ai_coach_without_key_shows_setup_hint(monkeypatch):
     assert any("GEMINI_API_KEY" in c.value for c in at.caption)
 
 
-def test_ai_coach_button_calls_gemini(monkeypatch):
+def _fake_stream(monkeypatch, tmp_path, make_advice):
+    """把 Gemini 換成假的串流：make_advice(ctx) 產生建議，切成小段 yield。回傳 (seen, 紀錄檔路徑)。"""
+    import json
+
+    import core.coach_output as co
     import core.llm_coach as lc
     seen = {}
+    log = tmp_path / "coach_log.jsonl"
 
-    def fake_explain(self, ctx):
+    def fake_explain_stream(self, ctx):
         seen["ctx"] = ctx
-        return "走第一名，先合無盡之刃"
+        s = json.dumps(make_advice(ctx), ensure_ascii=False)
+        for i in range(0, len(s), 7):
+            yield s[i:i + 7]
 
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
-    monkeypatch.setattr(lc.GeminiCoach, "explain", fake_explain)
+    monkeypatch.setattr(lc.GeminiCoach, "explain_stream", fake_explain_stream)
+    monkeypatch.setattr(co, "LOG_FILE", log)
+    return seen, log
+
+
+def test_ai_coach_button_streams_structured_advice(monkeypatch, tmp_path):
+    import json
+    seen, log = _fake_stream(monkeypatch, tmp_path, lambda ctx: {
+        "pick": ctx["recommendations"][0]["comp"], "why": "裝備最合",
+        "actions": ["先合無盡之刃"], "augment": "", "tempo": "3-2 前別把錢花光"})
     at = start()
     click(at, btn(at, f"add_{BF}"))
     at.text_input(key="stage").set_value("3-2").run()
     click(at, btn(at, "ask_ai"))
-    assert any("無盡之刃" in x.value for x in at.markdown)
-    assert any(c.value.startswith("模型：") for c in at.caption)
-    assert seen["ctx"]["player"]["stage"] == "3-2" and seen["ctx"]["recommendations"]
+    md = [x.value for x in at.markdown]
+    assert any("無盡之刃" in x and "👉" in x for x in md)
+    assert any("✅ 已核對" in x for x in md)
+    assert any(c.value.startswith("模型：") and "結構化 JSON" in c.value for c in at.caption)
+    assert seen["ctx"]["player"]["stage"] == "3-2" and seen["ctx"]["recommendations"][0]["units"]
+    rec = json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
+    assert rec["parsed"] and rec["pick_rank"] == 1 and rec["ungrounded"] == [] and rec["chunks"] > 1
     click(at, btn(at, f"add_{BF}"))                    # 局勢變了 → 提示更新
     assert any("局勢已經變了" in c.value for c in at.caption)
+
+
+def test_ai_coach_flags_hallucinated_names(monkeypatch, tmp_path):
+    import json
+    # 讓 AI 提一件真實存在、但送出的 JSON 裡沒有的裝備（從圖鑑挑）
+    lk = json.loads((ROOT / "data/metatft_lookup_zh_tw.json").read_text(encoding="utf-8"))
+    names = [x["name"] for x in lk["items"] if len(str(x.get("name") or "")) >= 3]
+
+    def advice(ctx):
+        ctx_text = json.dumps(ctx, ensure_ascii=False)
+        fake = next(n for n in names if n not in ctx_text)
+        advice.fake = fake
+        return {"pick": ctx["recommendations"][0]["comp"], "why": "", "actions": [f"合{fake}"],
+                "augment": "", "tempo": ""}
+
+    _, log = _fake_stream(monkeypatch, tmp_path, advice)
+    at = start()
+    click(at, btn(at, "ask_ai"))
+    assert any("⚠️" in x.value and advice.fake in x.value for x in at.markdown)
+    assert json.loads(log.read_text(encoding="utf-8").splitlines()[-1])["ungrounded"] == [advice.fake]
 
 
 def _start_with_updated_at(monkeypatch, when: datetime) -> AppTest:

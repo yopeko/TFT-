@@ -55,6 +55,15 @@ MetaTFT 的 `comps_stats` 接受和網站相同的 `rank=` 參數（`CHALLENGER,
 模型預設 `gemini-flash-lite-latest`（實測約 4 秒；一般 Flash 常忙線或思考 40 秒以上），可用環境變數 `GEMINI_MODEL` 換；
 名稱失效或忙線時會自動改用其他可用的 Flash 模型（lite 優先）。
 
+解說的運作方式：
+- **結構化輸出**：用 `responseSchema` 要 Gemini 回 JSON（`pick` 建議陣容／`why`／`actions` 2～4 條／`augment`／`tempo`），
+  `pick` 限定只能是推薦清單裡的陣容。模型不收 schema 時，自動改成只要求 JSON、格式寫在提示詞裡。
+- **串流**：用 `streamGenerateContent?alt=sse` 邊收邊顯示，半截的 JSON 由 `core/coach_output.py` 補齊後即時排版。
+- **幻覺檢查**：收完後拿圖鑑全部中文名（英雄、羈絆、裝備、海克斯）比對回覆，提到了送出的 JSON 裡沒有的名稱就標 ⚠️；
+  都對得上顯示 ✅。限制：完全捏造、圖鑑裡也沒有的名稱抓不到。
+- **統計**：每次解說記一行到 `data/coach_log.jsonl`（本機，不上傳），`python -m core.coach_output` 印出
+  成功率、JSON 解析率、幻覺率、選第幾名、首字與總延遲，可直接放進報告。
+
 ### 斯米奇 9 羈絆查詢（第二頁）
 面板左上「🎵 斯米奇 9 羈絆查詢」或側邊欄切到這頁。Set 19 的斯米奇要啟動 9 項以上非唯一羈絆才會解鎖，這頁幫你找最省事的補牌方案：
 - 合作名單（照遊戲內選 3～6 位，或略過）、貼上遊戲隊伍規劃器的陣容碼（`02…TFTSet19`）匯入場上

@@ -25,3 +25,6 @@ desktop.ini
 .vscode/
 .idea/
 data/smeech_state.json
+
+# AI 教練執行紀錄（本機統計用）
+data/coach_log.jsonl

@@ -11,10 +11,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import json
+import time
 from html import escape as esc
 
 import streamlit as st
 
+from core.coach_output import check_grounding, game_vocab, log_run, normalize_advice, parse_partial_json
 from core.llm_coach import CoachError, GeminiCoach, find_api_key
 from core.matcher import STATUS_ZH, rank_comps, to_llm_context
 from core.models import MetaDB, PlayerState, item_kind
@@ -126,7 +128,9 @@ def init_state() -> None:
     ss.setdefault("augments", [])
     ss.setdefault("consumed", Counter())  # 有扣過散件的成裝（移除時把散件還回去）
     ss.setdefault("lock", None)           # 鎖定的陣容 comp_id
-    ss.setdefault("ai_text", "")          # 上一次 AI 教練解說
+    ss.setdefault("ai_text", "")          # 錯誤訊息，或 AI 沒照格式回覆時的原文
+    ss.setdefault("ai_advice", None)      # 上一次 AI 教練的結構化建議（pick / why / actions / augment / tempo）
+    ss.setdefault("ai_check", None)       # 上一次的幻覺檢查結果
     ss.setdefault("ai_sig", None)         # 解說當時的局勢（用來提示「局勢已變」）
 
 
@@ -245,7 +249,7 @@ def reset() -> None:
     ss.augments = []
     ss.lock = None
     ss.stage = ""
-    ss.ai_text, ss.ai_sig = "", None
+    ss.ai_text, ss.ai_advice, ss.ai_check, ss.ai_sig = "", None, None, None
 
 
 def aug_label(a: str, en: bool = False) -> str:
@@ -509,17 +513,86 @@ def render_result(r) -> None:
 API_KEY = find_api_key(st.secrets)
 
 
-def ask_coach(ordered) -> None:
-    """按鈕才呼叫，省 AI Studio 免費額度。"""
-    sig = (tuple(sorted((+ss.loose).items())), tuple(ss.completed), tuple(ss.augments), ss.get("stage"), ss.lock)
+@st.cache_data
+def coach_vocab(_mtime: float) -> frozenset[str]:
+    """幻覺檢查用的詞庫：圖鑑裡所有英雄、羈絆、裝備、海克斯的中文名。"""
+    if not _lk.exists():
+        return frozenset()
+    return frozenset(game_vocab(json.loads(_lk.read_text(encoding="utf-8"))))
+
+
+def coach_sig() -> tuple:
+    """目前局勢的指紋：和解說當時不同就提示「局勢已變」。"""
+    return (tuple(sorted((+ss.loose).items())), tuple(ss.completed), tuple(ss.augments), ss.get("stage"), ss.lock)
+
+
+def advice_html(a: dict, typing: bool = False) -> str:
+    """結構化建議 → 卡片。串流途中欄位可能還不完整，有什麼顯示什麼。"""
+    parts = []
+    if a["pick"]:
+        parts.append(f"<div class='hero-name' style='font-size:1.05rem'>👉 {esc(a['pick'])}</div>")
+    if a["why"]:
+        parts.append(f"<div>{esc(a['why'])}</div>")
+    if a["actions"]:
+        parts.append("<ul style='margin:.35rem 0 .2rem 1.1rem;padding:0'>"
+                     + "".join(f"<li>{esc(x)}</li>" for x in a["actions"]) + "</ul>")
+    if a["augment"]:
+        parts.append(f"<div>🔮 海克斯：{esc(a['augment'])}</div>")
+    if a["tempo"]:
+        parts.append(f"<div>⏱ 節奏：{esc(a['tempo'])}</div>")
+    body = "".join(parts) or "<span class='muted'>🧠 AI 教練思考中…通常幾秒，忙線時可能要半分鐘</span>"
+    return "<div class='card' style='border-color:#c8aa6e66'>" + body + ("<span class='muted'> ▍</span>" if typing else "") \
+        + "</div>"
+
+
+def grounding_html(chk: dict, structured: bool) -> str:
+    """幻覺檢查結果：AI 選的陣容在不在清單、提到的名稱有沒有出現在送出的資料裡。"""
+    warns = []
+    if structured and not chk["pick_ok"]:
+        warns.append("AI 選的陣容不在推薦清單裡")
+    if chk["ungrounded"]:
+        warns.append("提到了推薦資料裡沒有的：" + "、".join(esc(x) for x in chk["ungrounded"]))
+    if warns:
+        return ("<div class='muted' style='color:#ff8f8f'>⚠️ " + "；".join(warns)
+                + "（可能是 AI 幻覺，以面板上的資料為準）</div>")
+    n = len(chk["mentions"])
+    return f"<div class='muted' style='color:#8fe0b0'>✅ 已核對：提到的 {n} 個英雄／裝備／海克斯都在推薦資料裡</div>"
+
+
+def run_coach(ordered) -> None:
+    """按鈕才呼叫（省 AI Studio 免費額度）。結構化 JSON 串流進來，邊收邊排版；收完做幻覺檢查並寫紀錄。"""
+    ctx = to_llm_context(db, state, ordered)
+    coach = GeminiCoach(API_KEY)
+    box = st.empty()
+    box.markdown(advice_html(normalize_advice(None), typing=True), unsafe_allow_html=True)
+    rec = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stage": state.stage,
+           "top_comp": ordered[0].name if ordered else ""}
+    buf, chunks, first, t0 = "", 0, None, time.monotonic()
     try:
-        ctx = to_llm_context(db, state, ordered)
-        coach = GeminiCoach(API_KEY)
-        ss.ai_text = coach.explain(ctx)
-        ss.ai_sig = sig
-        ss.ai_model = coach.model         # 預設別名失效時會自動換成可用的 Flash，顯示實際用的
+        for piece in coach.explain_stream(ctx):
+            first = first if first is not None else round(time.monotonic() - t0, 2)
+            buf += piece
+            chunks += 1
+            box.markdown(advice_html(normalize_advice(parse_partial_json(buf)), typing=True), unsafe_allow_html=True)
     except CoachError as e:
-        ss.ai_text, ss.ai_sig = f"⚠️ {e}", None
+        box.empty()
+        ss.ai_text, ss.ai_advice, ss.ai_check, ss.ai_sig = f"⚠️ {e}", None, None, None
+        log_run({**rec, "model": coach.model, "error": str(e)})
+        return
+    box.empty()
+    try:                                   # 完整收完應該是合法 JSON；不是的話盡量救，再不行就顯示原文
+        d, parsed = json.loads(buf), True
+    except ValueError:
+        d, parsed = parse_partial_json(buf), False
+    parsed = parsed and isinstance(d, dict)
+    advice = normalize_advice(d) if isinstance(d, dict) else None
+    chk = check_grounding(advice or {"why": buf}, ctx, coach_vocab(_lk.stat().st_mtime if _lk.exists() else 0))
+    ss.ai_advice, ss.ai_text, ss.ai_check, ss.ai_sig = advice, ("" if advice else buf), chk, coach_sig()
+    ss.ai_model, ss.ai_schema = coach.model, coach.schema_used   # 預設別名失效時會自動換模型，顯示實際用的
+    log_run({**rec, "model": coach.model, "schema": coach.schema_used, "parsed": parsed,
+             "pick": (advice or {}).get("pick", ""), "pick_ok": chk["pick_ok"], "pick_rank": chk["pick_rank"],
+             "mentions": len(chk["mentions"]), "ungrounded": chk["ungrounded"], "chunks": chunks,
+             "first_token_s": first, "total_s": round(time.monotonic() - t0, 2)})
 
 
 def render_coach(ordered) -> None:
@@ -528,17 +601,22 @@ def render_coach(ordered) -> None:
         c2.caption("🧠 AI 教練：還沒設定 Gemini 金鑰（GEMINI_API_KEY）。到 aistudio.google.com/apikey 免費申請，"
                    "雙擊專案資料夾的「設定AI金鑰.bat」貼上，再重開面板即可。")
         return
-    # 不用 on_click：callback 裡顯示不了等待提示；在主程式裡呼叫才能包 spinner（Gemini 有時要等半分鐘）
+    # 不用 on_click：callback 裡畫不了串流中的內容；在主程式裡呼叫才能邊收邊顯示
     if c2.button("🧠 AI 教練解說（Gemini）", key="ask_ai", type="primary"):
-        with c2, st.spinner("AI 教練思考中…通常幾秒，忙線時可能要半分鐘"):
-            ask_coach(ordered)
-    if ss.ai_text:
-        sig = (tuple(sorted((+ss.loose).items())), tuple(ss.completed), tuple(ss.augments), ss.get("stage"), ss.lock)
-        if ss.ai_sig is not None and ss.ai_sig != sig:
+        with c2:
+            run_coach(ordered)
+    if ss.ai_advice or ss.ai_text:
+        if ss.ai_sig is not None and ss.ai_sig != coach_sig():
             st.caption("（局勢已經變了，按上面的按鈕更新解說）")
-        html("<div class='card' style='border-color:#c8aa6e66'>" + esc(ss.ai_text).replace("\n", "<br>") + "</div>")
+        if ss.ai_advice:
+            html(advice_html(ss.ai_advice))
+        else:   # 錯誤訊息，或 AI 沒照 JSON 格式回覆時的原文
+            html("<div class='card' style='border-color:#c8aa6e66'>" + esc(ss.ai_text).replace("\n", "<br>") + "</div>")
+        if ss.ai_check:
+            html(grounding_html(ss.ai_check, structured=bool(ss.ai_advice)))
         if ss.ai_sig is not None:
-            st.caption(f"模型：{ss.get('ai_model', '')}（Google AI Studio）")
+            fmt = "結構化 JSON" if ss.get("ai_schema", True) else "JSON（模型不收 schema，改用提示詞要求格式）"
+            st.caption(f"模型：{ss.get('ai_model', '')}（Google AI Studio）· {fmt} · 串流")
     else:
         st.caption(f"模型：{GeminiCoach(API_KEY).model}（可用環境變數 GEMINI_MODEL 更換）")
 
