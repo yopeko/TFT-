@@ -274,3 +274,74 @@ def test_stale_data_shows_update_hint(monkeypatch):
 def test_fresh_data_has_no_stale_warning(monkeypatch):
     at = _start_with_updated_at(monkeypatch, datetime.now(timezone.utc) - timedelta(hours=3))
     assert not any("更新資料.bat" in w.value for w in at.warning)
+
+
+def test_forecast_inputs_and_unit_counts():
+    """等級／金幣／血量／場上戰力／主力張數：沒填顯示「—」，填了就出現三項估計；新對局全部清空。"""
+    at = start()
+    assert any("到得了 —" in m.value and "撐得到 —" in m.value for m in at.markdown)
+    at.text_input(key="stage").set_value("3-5").run()
+    at.number_input(key="level").set_value(7).run()
+    at.number_input(key="gold").set_value(40).run()
+    at.number_input(key="hp").set_value(35).run()
+    at.select_slider(key="board").set_value("偏弱").run()
+    assert not at.exception
+    assert any("到得了 " in m.value and "一般" in m.value and "撐得到（估）" in m.value for m in at.markdown)
+    assert any("沒填張數" in m.value for m in at.markdown)
+
+    uid = btns(at, "uadd_")[0].key[len("uadd_"):]
+    click(at, btn(at, f"uadd_{uid}"))
+    click(at, btn(at, f"uadd_{uid}"))
+    assert at.session_state.units[uid] == 2 and " 2/" in btn(at, f"uadd_{uid}").label
+    click(at, btn(at, f"usub_{uid}"))
+    assert at.session_state.units[uid] == 1
+
+    click(at, next(b for b in at.button if b.label == "🔄 新對局"))
+    assert sum(at.session_state.units.values()) == 0
+    assert [at.number_input(key=k).value for k in ("level", "gold", "hp")] == [None, None, None]
+    assert at.select_slider(key="board").value == "普通"
+    assert any("到得了 —" in m.value for m in at.markdown)
+
+
+def test_unit_count_undo_returns_to_blank():
+    """點 +1 再點 − 要回到「沒填」（照一般情況估），不是變成明確的 0 張。"""
+    at = start()
+    at.text_input(key="stage").set_value("4-2").run()
+    at.number_input(key="level").set_value(8).run()
+    at.number_input(key="gold").set_value(40).run()
+    page = lambda: [m.value for m in at.markdown if "預估" in m.value]
+    blank = page()
+    for b in btns(at, "uadd_")[:8]:
+        uid = b.key[len("uadd_"):]
+        click(at, btn(at, f"uadd_{uid}"))
+        click(at, btn(at, f"uadd_{uid}"))
+        changed = page() != blank
+        click(at, btn(at, f"usub_{uid}"))
+        click(at, btn(at, f"usub_{uid}"))
+        assert page() == blank and not +at.session_state.units
+        if changed:
+            break
+    else:
+        raise AssertionError("填張數沒有改變任何預估")
+
+
+def test_unit_count_capped_at_target():
+    at = start()
+    uid = btns(at, "uadd_")[0].key[len("uadd_"):]
+    for _ in range(12):
+        b = btn(at, f"uadd_{uid}")
+        if b.disabled:
+            break
+        click(at, b)
+    assert at.session_state.units[uid] in (1, 3, 9)       # 5 費 1 張、2 星 3 張、3 星 9 張
+    assert btn(at, f"uadd_{uid}").disabled
+
+
+def test_ai_coach_notices_forecast_input_change(monkeypatch, tmp_path):
+    _fake_stream(monkeypatch, tmp_path, lambda ctx: {
+        "pick": ctx["recommendations"][0]["comp"], "why": "ok", "actions": [], "augment": "", "tempo": ""})
+    at = start()
+    click(at, btn(at, "ask_ai"))
+    assert not any("局勢已經變了" in c.value for c in at.caption)
+    at.number_input(key="hp").set_value(20).run()
+    assert any("局勢已經變了" in c.value for c in at.caption)

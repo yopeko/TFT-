@@ -1,7 +1,8 @@
 """TFT 鐵頭輔助系統：Streamlit 副螢幕面板（Phase 2）。
 
 啟動：streamlit run app.py
-左欄輸入局內狀態（散件、成裝、海克斯），右欄即時顯示推薦陣容與行動指令。
+左欄輸入局內狀態（散件、成裝、海克斯；選填回合、等級、金幣、血量、場上戰力、主力英雄張數），
+右欄依預估名次顯示推薦陣容與行動指令。
 資料：data/daily_meta.json（python -m etl.metatft_comps 產生）、data/augment_tiers.json、data/augments/augments_all.json。
 """
 from __future__ import annotations
@@ -17,11 +18,13 @@ from html import escape as esc
 import streamlit as st
 
 from core.coach_output import check_grounding, game_vocab, log_run, normalize_advice, parse_partial_json
+from core.forecast import ForecastConfig, key_targets
 from core.llm_coach import CoachError, GeminiCoach, find_api_key
-from core.matcher import STATUS_ZH, rank_comps, to_llm_context
+from core.matcher import STATUS_ZH, rank_comps, reach_note, survive_note, to_llm_context
 from core.models import MetaDB, PlayerState, item_kind
 
 ROOT = Path(__file__).parent
+BOARD = {"偏弱": "weak", "普通": "even", "偏強": "strong"}
 DATA_FILES = {"MetaTFT 每日資料": "data/daily_meta.json", "測試 Mock（有站位）": "data/mock_meta.json"}
 ROLE_ZH = {"carry": "主C", "secondary_carry": "副C", "tank": "主坦", "flex": "掛件"}
 ROLE_ICON = {"carry": "🗡️", "secondary_carry": "✨", "tank": "🛡️", "flex": "·"}
@@ -127,6 +130,7 @@ def init_state() -> None:
     ss.setdefault("completed", [])
     ss.setdefault("augments", [])
     ss.setdefault("consumed", Counter())  # 有扣過散件的成裝（移除時把散件還回去）
+    ss.setdefault("units", Counter())     # 手上主力英雄張數（沒填 = 以一般情況估）
     ss.setdefault("lock", None)           # 鎖定的陣容 comp_id
     ss.setdefault("ai_text", "")          # 錯誤訊息，或 AI 沒照格式回覆時的原文
     ss.setdefault("ai_advice", None)      # 上一次 AI 教練的結構化建議（pick / why / actions / augment / tempo）
@@ -176,6 +180,11 @@ quick_items = [i for i, _ in _item_w.most_common(15)]
 _tier_rank = {"OP": 0, "S": 1, "A": 2, "B": 3, "C": 4}
 quick_augs = sorted((a for a, _ in _aug_w.most_common(15)),
                     key=lambda a: (_tier_rank.get(db.augment_tiers.get(a, ""), 9), -_aug_w[a]))
+# 主力英雄（各陣容拿裝順序前 3 位）：unit_id → (名稱, 目標要幾張)
+key_units: dict[str, tuple[str, int]] = {}
+for _c in pool:
+    for _u, _, _, _total in key_targets(_c, ForecastConfig()):
+        key_units[_u.unit_id] = (_u.name, max(_total, key_units.get(_u.unit_id, ("", 0))[1]))
 
 
 def _consume(item: str) -> None:
@@ -238,6 +247,11 @@ def change_loose(comp: str, d: int) -> None:
     ss.loose[comp] = max(0, ss.loose[comp] + d)
 
 
+def change_unit(uid: str, d: int) -> None:
+    init_state()
+    ss.units[uid] = min(max(0, ss.units[uid] + d), key_units.get(uid, ("", 9))[1])
+
+
 def set_lock(comp_id: str | None) -> None:
     ss.lock = comp_id
 
@@ -247,9 +261,18 @@ def reset() -> None:
     ss.completed = []
     ss.consumed = Counter()
     ss.augments = []
+    ss.units = Counter()
     ss.lock = None
     ss.stage = ""
+    for k in ("level", "gold", "hp", "board"):      # 數字欄位清空、場上戰力回到普通
+        ss.pop(k, None)
     ss.ai_text, ss.ai_advice, ss.ai_check, ss.ai_sig = "", None, None, None
+
+
+def state_sig() -> tuple:
+    """目前輸入的局勢；AI 教練用來判斷解說之後局勢有沒有變。"""
+    return (tuple(sorted((+ss.loose).items())), tuple(ss.completed), tuple(ss.augments), ss.get("stage"), ss.lock,
+            ss.get("level"), ss.get("gold"), ss.get("hp"), ss.get("board"), tuple(sorted((+ss.units).items())))
 
 
 def aug_label(a: str, en: bool = False) -> str:
@@ -336,7 +359,22 @@ with left:
     html("<div class='card'><div class='muted'>目前持有</div><div class='bench'>"
          + (bench or "<span class='muted'>還沒輸入任何東西，從下面開始點</span>") + "</div></div>")
 
-    st.text_input("目前回合（會影響推薦：過了時機的賭陣會往後排）", key="stage", placeholder="例 4-1")
+    n0, n1, n2, n3 = st.columns(4)
+    n0.text_input("回合", key="stage", placeholder="4-1")
+    n1.number_input("等級", min_value=1, max_value=10, value=None, step=1, key="level")
+    n2.number_input("金幣", min_value=0, max_value=999, value=None, step=1, key="gold")
+    n3.number_input("血量", min_value=1, max_value=100, value=None, step=1, key="hp")
+    st.select_slider("場上戰力", list(BOARD), value="普通", key="board")
+    with st.expander("主力英雄張數", expanded=bool(+ss.units)):
+        _ids = list(key_units)
+        for row in range(0, len(_ids), 2):
+            cols = st.columns([4, 1, 4, 1])
+            for j, uid in enumerate(_ids[row:row + 2]):
+                name, total = key_units[uid]
+                n = ss.units[uid]
+                cols[j * 2].button(f"{name} {n}/{total}" if n else name, key=f"uadd_{uid}", on_click=change_unit,
+                                   args=(uid, 1), type="primary" if n else "secondary", disabled=n >= total)
+                cols[j * 2 + 1].button("−", key=f"usub_{uid}", on_click=change_unit, args=(uid, -1), disabled=n == 0)
 
     sec("散件　點名稱 +1 · 點 − 減 1")
     for row in range(0, len(components), 2):
@@ -374,9 +412,11 @@ with left:
                    max_selections=3, format_func=lambda a: aug_label(a, en=True))
 
 state = PlayerState(loose_components=+ss.loose, completed_items=list(ss.completed), augments=list(ss.augments),
-                    stage=(ss.get("stage") or "").strip() or None)
-results = rank_comps(MetaDB(db.metadata, db.item_recipes, db.item_names, pool, db.augment_tags,
-                            db.augment_tiers, db.augment_names), state)
+                    stage=(ss.get("stage") or "").strip() or None, level=ss.get("level"), gold=ss.get("gold"),
+                    hp=ss.get("hp"), units=+ss.units, board=BOARD.get(ss.get("board")))
+# 全部陣容一起算（裝備／海克斯優勢是跟全部陣容的平均比，不隨「前幾大」滑桿變動），再只留候選的
+_pool_ids = {c.comp_id for c in pool}
+results = [r for r in rank_comps(db, state) if r.comp_id in _pool_ids]
 
 
 # ------------------------------------------------------------------ 右欄：推薦
@@ -403,15 +443,20 @@ def hero_card(r, comp) -> str:
              f"<span class='chip'>平均名次 {s['avg_placement']:.2f}</span>",
              f"<span class='chip'>前四 {s['top4_rate']:.0%}</span>",
              f"<span class='chip'>每場 {s['pick_rate']:.2f} 人</span>"]
-    if r.stage_note:
-        chips.append(f"<span class='chip warn'>⏱ {esc(r.stage_note)}（−{r.stage_penalty:.0f}）</span>")
+    if r.stage_note and r.p_reach is None:       # 有填等級金幣時，時機已反映在「到得了」
+        chips.append(f"<span class='chip warn'>⏱ {esc(r.stage_note)}（+{r.late_places:.1f} 名）</span>")
     if r.contest_warning:
         chips.append("<span class='chip warn'>高同行：提前半階段（4-1）開始刷</span>")
-    bars = "".join(f"<div class='bar'>{k} {v:.0f}<i><u style='width:{max(0, min(100, v)):.0f}%'></u></i></div>"
-                   for k, v in (("裝備", r.s_item), ("海克斯", r.s_augment), ("版本強度", r.s_meta)))
-    return (f"<div class='card hero'><div class='score'><b>{r.total_score:.0f}</b><span>契合度</span></div>"
+    three = (("到得了 —" if r.p_reach is None else f"到得了 {r.p_reach:.0%}（一般 {r.p_reach_ref:.0%}）", r.p_reach),
+             (f"到位後 {r.strength:.1f} 名", (6 - r.strength) / 3),
+             ("撐得到 —" if r.p_survive is None else f"撐得到（估）{r.p_survive:.0%}", r.p_survive))
+    bars = "".join(f"<div class='bar'>{esc(k)}<i><u style='width:{100 * max(0, min(1, v or 0)):.0f}%'></u></i></div>"
+                   for k, v in three)
+    notes = "".join(f"<div class='muted'>· {esc(n)}</div>" for n in (reach_note(r), survive_note(r)) if n)
+    fit = f"<div class='muted'>契合　裝備 {r.s_item:.0f} · 海克斯 {r.s_augment:.0f} · 版本 {r.s_meta:.0f}</div>"
+    return (f"<div class='card hero'><div class='score'><b>{r.expected_placement:.1f}</b><span>預估名次</span></div>"
             f"<div style='flex:1'><div class='hero-name'>{esc(r.name)}</div><div class='chips'>{''.join(chips)}</div>"
-            f"<div class='bars'>{bars}</div></div></div>")
+            f"<div class='bars'>{bars}</div>{notes}{fit}</div></div>")
 
 
 def units_html(r, comp) -> str:
@@ -521,11 +566,6 @@ def coach_vocab(_mtime: float) -> frozenset[str]:
     return frozenset(game_vocab(json.loads(_lk.read_text(encoding="utf-8"))))
 
 
-def coach_sig() -> tuple:
-    """目前局勢的指紋：和解說當時不同就提示「局勢已變」。"""
-    return (tuple(sorted((+ss.loose).items())), tuple(ss.completed), tuple(ss.augments), ss.get("stage"), ss.lock)
-
-
 def advice_html(a: dict, typing: bool = False) -> str:
     """結構化建議 → 卡片。串流途中欄位可能還不完整，有什麼顯示什麼。"""
     parts = []
@@ -587,7 +627,7 @@ def run_coach(ordered) -> None:
     parsed = parsed and isinstance(d, dict)
     advice = normalize_advice(d) if isinstance(d, dict) else None
     chk = check_grounding(advice or {"why": buf}, ctx, coach_vocab(_lk.stat().st_mtime if _lk.exists() else 0))
-    ss.ai_advice, ss.ai_text, ss.ai_check, ss.ai_sig = advice, ("" if advice else buf), chk, coach_sig()
+    ss.ai_advice, ss.ai_text, ss.ai_check, ss.ai_sig = advice, ("" if advice else buf), chk, state_sig()
     ss.ai_model, ss.ai_schema = coach.model, coach.schema_used   # 預設別名失效時會自動換模型，顯示實際用的
     log_run({**rec, "model": coach.model, "schema": coach.schema_used, "parsed": parsed,
              "pick": (advice or {}).get("pick", ""), "pick_ok": chk["pick_ok"], "pick_rank": chk["pick_rank"],
@@ -606,7 +646,7 @@ def render_coach(ordered) -> None:
         with c2:
             run_coach(ordered)
     if ss.ai_advice or ss.ai_text:
-        if ss.ai_sig is not None and ss.ai_sig != coach_sig():
+        if ss.ai_sig is not None and ss.ai_sig != state_sig():
             st.caption("（局勢已經變了，按上面的按鈕更新解說）")
         if ss.ai_advice:
             html(advice_html(ss.ai_advice))
@@ -640,6 +680,7 @@ with right:
                     continue
                 c1, c2 = st.columns([6, 1])
                 c1.markdown(f"<div class='row'><span class='chip gold'>#{rank[r.comp_id]}</span><b>{esc(r.name)}</b>"
-                            f"<span class='muted'>契合 {r.total_score:.0f} · 裝備 {r.s_item:.0f} · {esc(r.playstyle)}</span></div>",
+                            f"<span class='muted'>預估 {r.expected_placement:.1f} 名 · 裝備 {r.s_item:.0f} · "
+                            f"{esc(r.playstyle)}</span></div>",
                             unsafe_allow_html=True)
                 c2.button("📌", key=f"lock2_{r.comp_id}", on_click=set_lock, args=(r.comp_id,))

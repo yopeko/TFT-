@@ -40,6 +40,7 @@ def mini_db(**comp_over):
 
 
 CFG = ScoringConfig(rank_weights=(1.0, 1.0))   # 等權重，方便手算
+FULL = 12    # 滿編權重：4 位英雄 × 3 件 × 權重 1。這套測試陣容只有 3 個欄位，全滿是 3/12
 
 
 def run(state, db=None, cfg=CFG, **kw):
@@ -55,10 +56,10 @@ def test_empty_state_scores_zero_items():
     assert r.missing_components == {BF: 1, GLOVES: 2, BOW: 1, VEST: 1, CLOAK: 1}
 
 
-def test_full_components_scores_100_and_all_slammable():
+def test_full_components_fill_every_slot_and_all_slammable():
     st = PlayerState(Counter({BF: 1, GLOVES: 2, BOW: 1, VEST: 1, CLOAK: 1}))
     r = run(st)
-    assert r.s_item == 100
+    assert r.s_item == 100 * 3 / FULL
     assert {s["item_id"] for s in r.slammable_now} == {I("InfinityEdge"), I("LastWhisper"), I("GargoyleStoneplate")}
     assert r.missing_components == {}
 
@@ -66,7 +67,7 @@ def test_full_components_scores_100_and_all_slammable():
 def test_duplicate_component_overflow_is_truncated():
     """5 把大劍只有 1 把有用，不能灌水。"""
     r = run(PlayerState(Counter({BF: 5})))
-    assert r.s_item == pytest.approx(100 * 0.5 / 3, abs=0.01)
+    assert r.s_item == pytest.approx(100 * 0.5 / FULL, abs=0.01)
     assert r.unused_components == {BF: 4}
 
 
@@ -95,7 +96,7 @@ def test_bis_completed_item_fills_slot_without_decomposing():
     r = run(PlayerState(completed_items=[I("InfinityEdge")]))
     slot = r.unit_plans[0].slots[0]
     assert slot.status == "done" and slot.via_item == I("InfinityEdge")
-    assert r.s_item == pytest.approx(100 / 3, abs=0.01)
+    assert r.s_item == pytest.approx(100 / FULL, abs=0.01)
     assert BF not in r.missing_components   # IE 已滿足，不再缺大劍
 
 
@@ -104,13 +105,13 @@ def test_alt_completed_item_counts_as_satisfied():
     plan = r.unit_plans[0]
     assert [s.status for s in plan.slots] == ["missing", "done"]   # 填最後一個空欄位
     assert plan.slots[1].via_item == I("GuardianAngel")
-    assert r.s_item == pytest.approx(100 / 3, abs=0.01)
+    assert r.s_item == pytest.approx(100 / FULL, abs=0.01)
 
 
 def test_alt_credit_configurable():
     cfg = ScoringConfig(rank_weights=(1.0, 1.0), alt_credit=0.5)
     r = run(PlayerState(completed_items=[I("WarmogsArmor")]), cfg=cfg)
-    assert r.s_item == pytest.approx(100 * 0.5 / 3, abs=0.01)
+    assert r.s_item == pytest.approx(100 * 0.5 / FULL, abs=0.01)
 
 
 def test_bad_slam_is_isolated_and_not_counted():
@@ -123,7 +124,7 @@ def test_bad_slam_is_isolated_and_not_counted():
 def test_surplus_whitelisted_item_not_double_counted():
     r = run(PlayerState(completed_items=[I("InfinityEdge"), I("InfinityEdge")]))
     assert r.surplus_items == [I("InfinityEdge")]
-    assert r.s_item == pytest.approx(100 / 3, abs=0.01)
+    assert r.s_item == pytest.approx(100 / FULL, abs=0.01)
 
 
 def test_spatula_and_pan_are_valid_components():
@@ -131,7 +132,7 @@ def test_spatula_and_pan_are_valid_components():
                          "bis_items": [I("TacticiansRing")]}])
     db.item_recipes[I("TacticiansRing")] = (SPAT, PAN)
     r = run(PlayerState(Counter({SPAT: 1, PAN: 1})), db=db)
-    assert r.s_item == 100 and r.slammable_now[0]["item_id"] == I("TacticiansRing")
+    assert r.s_item == pytest.approx(100 / FULL, abs=0.01) and r.slammable_now[0]["item_id"] == I("TacticiansRing")
 
 
 def test_priority_weighting():
@@ -140,13 +141,28 @@ def test_priority_weighting():
     carry = run(PlayerState(completed_items=[I("InfinityEdge")]), cfg=cfg).s_item
     tank = run(PlayerState(completed_items=[I("GargoyleStoneplate")]), cfg=cfg).s_item
     assert carry > tank
-    assert carry == pytest.approx(100 * 1.0 / 2.8, abs=0.01)
+    full = 3 * (1.0 + 0.8 + 0.5 + 0.3)                # 預設滿編：4 位 × 3 件
+    assert carry == pytest.approx(100 * 1.0 / full, abs=0.01) and tank == pytest.approx(100 * 0.8 / full, abs=0.01)
+
+
+def test_slot_is_worth_the_same_in_every_comp():
+    """同一位主 C 的同一件裝備，不管陣容總共有幾位英雄要裝備，分數都一樣。"""
+    cfg = ScoringConfig()
+    base = [{"unit_id": "C", "name": "主C", "cost": 4, "role": "carry", "priority": 1,
+             "bis_items": [I("InfinityEdge"), I("LastWhisper")]},
+            {"unit_id": "T", "name": "主坦", "cost": 4, "role": "tank", "priority": 2, "bis_items": [I("GargoyleStoneplate")]}]
+    extra = [{"unit_id": f"X{i}", "name": f"X{i}", "cost": 3, "role": "secondary_carry", "priority": 3 + i,
+              "bis_items": [I("Deathblade")] * 3} for i in range(2)]
+    small, big = mini_db(units=base), mini_db(units=base + extra)
+    st = PlayerState(completed_items=[I("InfinityEdge")])
+    assert len(big.comps[0].item_units()) == 4 and len(small.comps[0].item_units()) == 2
+    assert run(st, db=small, cfg=cfg).s_item == run(st, db=big, cfg=cfg).s_item
 
 
 def test_max_item_units_limits_slots():
     cfg = ScoringConfig(max_item_units=1)
     r = run(PlayerState(completed_items=[I("InfinityEdge")]), cfg=cfg)
-    assert len(r.unit_plans) == 1 and r.s_item == 50
+    assert len(r.unit_plans) == 1 and r.s_item == pytest.approx(100 / 3, abs=0.01)    # 滿編 = 1 位 × 3 件
     # 不在計分範圍但在白名單的成裝算多餘，不算 Bad Slam
     r2 = run(PlayerState(completed_items=[I("GargoyleStoneplate")]), cfg=cfg)
     assert r2.bad_slams == [] and r2.surplus_items == [I("GargoyleStoneplate")]
@@ -179,16 +195,32 @@ def test_tag_scoring_trait_style_carry():
     assert scorer.score_one(comp, "GENERIC")[0] == 60
     assert scorer.score_one(comp, "UNKNOWN")[0] == 50
     assert scorer.score(comp, ["A_TRAIT", "REROLL"])[0] == 60
+    # 泛用型與沒標籤的對每套陣容都一樣，不參與平均：之冠不會被後面選的泛用海克斯沖淡
+    assert scorer.score(comp, ["A_TRAIT", "GENERIC", "UNKNOWN"])[0] == scorer.score(comp, ["A_TRAIT"])[0] == 100
+    assert scorer.score(comp, ["B_TRAIT", "GENERIC"])[0] == 0
+    assert scorer.score(comp, ["GENERIC", "UNKNOWN"])[0] == 50
+    assert len(scorer.score(comp, ["A_TRAIT", "GENERIC"])[1]) == 2      # 說明還是每個都列
 
 
-def test_opgg_tier_blends_with_fit():
+def test_opgg_tier_scales_the_pull_not_the_direction():
+    """評級越高，推得越用力：相符的更高分、不相符的更低分。泛用的不受評級影響。"""
     comp = mini_db().comps[0]
-    scorer = TagAugmentScorer({}, tiers={"STRONG": "S", "WEAK": "C", "AUG_BIS": "C"})
-    assert scorer.score_one(comp, "STRONG")[0] == pytest.approx(0.7 * 50 + 0.3 * 90)
-    assert scorer.score_one(comp, "WEAK")[0] == pytest.approx(0.7 * 50 + 0.3 * 35)
-    assert "OP.GG S 級" in scorer.score_one(comp, "STRONG")[1]
-    assert scorer.score_one(comp, "AUG_BIS")[0] == 100          # 推薦海克斯不受評級影響
-    assert scorer.score_one(comp, "NO_TIER")[0] == 50
+    tags = MetaDB.from_dict({"comps": []}, augment_tags=[
+        {"id": "HIT_S", "category": "trait", "traits": ["TRAIT_A"]}, {"id": "HIT_C", "category": "trait", "traits": ["TRAIT_A"]},
+        {"id": "MISS_S", "category": "trait", "traits": ["TRAIT_B"]}, {"id": "MISS_C", "category": "trait", "traits": ["TRAIT_B"]},
+        {"id": "PLAIN_S", "category": "item"}]).augment_tags
+    scorer = TagAugmentScorer(tags, tiers={"HIT_S": "S", "HIT_C": "C", "MISS_S": "S", "MISS_C": "C", "PLAIN_S": "S",
+                                           "LOOSE_S": "S", "AUG_BIS": "C"})
+    one = lambda a: scorer.score_one(comp, a)[0]
+    pull = lambda points: 0.7 + 0.3 * points / 100
+    assert one("HIT_S") == pytest.approx(50 + 50 * pull(90)) and one("HIT_C") == pytest.approx(50 + 50 * pull(35))
+    assert one("MISS_S") == pytest.approx(50 - 50 * pull(90)) and one("MISS_S") < one("MISS_C") < 50 < one("HIT_C") < one("HIT_S")
+    assert "OP.GG S 級" in scorer.score_one(comp, "HIT_S")[1]
+    assert one("AUG_BIS") == pytest.approx(50 + 50 * pull(35))           # 推薦海克斯也照評級
+    assert TagAugmentScorer({}, tiers={"AUG_BIS": "S"}).score_one(comp, "AUG_BIS")[0] > one("AUG_BIS")
+    assert TagAugmentScorer({}).score_one(comp, "AUG_BIS")[0] == 100     # 沒有評級資料：不調整
+    assert one("PLAIN_S") == 60 and one("LOOSE_S") == 50 and one("NO_TIER") == 50
+    assert scorer.score(comp, ["PLAIN_S", "LOOSE_S"])[0] == 50
 
 
 def test_too_many_augments_rejected():
@@ -209,7 +241,7 @@ def test_meta_normalized_0_100():
 
 def test_total_is_weighted_sum():
     r = run(PlayerState(Counter({BF: 1, GLOVES: 2, BOW: 1, VEST: 1, CLOAK: 1})))
-    assert r.total_score == pytest.approx(0.7 * 100 + 0.2 * 50 + 0.1 * 50)
+    assert r.total_score == pytest.approx(0.7 * 100 * 3 / FULL + 0.2 * 50 + 0.1 * 50)
 
 
 def test_contest_warning():
@@ -239,11 +271,22 @@ def test_mock_meta_integrity(real_db):
 
 
 def test_rank_prefers_comp_matching_items(real_db):
-    """拿著 AP 裝（鬼索 + 珠光散件）時，AP 主 C 的希格斯應排第一。"""
-    st = PlayerState(Counter({ROD: 1, GLOVES: 1}), completed_items=[I("GuinsoosRageblade")])
+    """拿著 AP 裝（鬼索、死亡之帽 + 珠光散件）時，AP 主 C 的希格斯應排第一。
+
+    鬼索同時是汎的最佳裝，所以再加一件只有希格斯用得到的死亡之帽：裝備優勢要夠明顯，才蓋得過平均名次的差距。
+    """
+    st = PlayerState(Counter({ROD: 1, GLOVES: 1}), completed_items=[I("GuinsoosRageblade"), I("RabadonsDeathcap")])
     res = rank_comps(real_db, st)
     assert res[0].comp_id == "comp_02"
-    assert res == sorted(res, key=lambda r: r.total_score, reverse=True)
+    assert res == sorted(res, key=lambda r: r.expected_placement)     # 依預估名次，越小越前面
+
+
+def test_equal_fit_falls_back_to_comp_strength(real_db):
+    """只有一件兩套都要的鬼索：契合度差不多，就看哪套本身比較強。"""
+    st = PlayerState(completed_items=[I("GuinsoosRageblade")])
+    res = {r.comp_id: r for r in rank_comps(real_db, st)}
+    assert abs(res["comp_02"].s_item - res["comp_03"].s_item) < 5
+    assert res["comp_03"].expected_placement < res["comp_02"].expected_placement   # 汎 4.14 優於希格斯 4.27
 
 
 def test_llm_context_is_json_serializable(real_db):
@@ -271,7 +314,7 @@ def special_db():
 def test_emblem_and_artifact_recommended_separately():
     db = special_db()
     r = match_comp(db.comps[0], PlayerState(Counter({BF: 1, GLOVES: 1, PAN: 1, CLOAK: 1})), db, CFG)
-    assert r.s_item == 100                                  # 徽章／神器不佔一般裝備欄位
+    assert r.s_item == pytest.approx(100 / FULL, abs=0.01)  # 只算無盡之刃那一格；徽章／神器不佔一般裝備欄位
     assert [(x["item_id"], x["status"]) for x in r.emblem_recs] == [(I("Mosher19_Emblem"), "craftable")]
     assert [(x["item_id"], x["status"]) for x in r.artifact_recs] == [(I("Artifact_GoldCollector"), "wanted")]
 
@@ -361,6 +404,12 @@ def test_stage_penalizes_late_reroll():
     assert stage_penalty(mk("Reroll (lvl 5)"), "3-2", CFG)[0] == 0
     pen, note = stage_penalty(mk("Reroll (lvl 5)"), "4-1", CFG)
     assert pen == CFG.stage_penalty_max and "1 費" in note
-    assert stage_penalty(mk("Reroll (lvl 6)"), "4-1", CFG)[0] > 0
+    step = CFG.stage_penalty_max / 3
+    # 依回合數等比例：3-5 還不扣，3-6、3-7 各多扣一級；跨階段（3-7 → 4-1）不會突然跳
+    assert [stage_penalty(mk("Reroll (lvl 5)"), s, CFG)[0] for s in ("3-5", "3-6", "3-7", "4-1", "4-2")] == \
+        [0, pytest.approx(step, abs=0.01), pytest.approx(2 * step, abs=0.01), CFG.stage_penalty_max, CFG.stage_penalty_max]
+    assert [stage_penalty(mk("Reroll (lvl 6)"), s, CFG)[0] for s in ("4-1", "4-2", "4-3", "4-5")] == \
+        [0, CFG.stage_penalty_max / 4, CFG.stage_penalty_max / 2, CFG.stage_penalty_max]
+    assert stage_penalty(mk("Reroll (lvl 6)"), "4-1", CFG)[1] == ""          # 還沒開始扣就不顯示提醒
     assert stage_penalty(mk("Fast 8"), "5-1", CFG)[0] == 0
     assert stage_penalty(mk("Reroll (lvl 5)"), None, CFG)[0] == 0
