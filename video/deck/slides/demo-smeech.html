@@ -1,0 +1,15 @@
+<section id="demo-smeech" lang="zh-Hant" data-transition="fade">
+<p class="eyebrow">最終成果 ③</p>
+<h2>斯米奇 9 羈絆查詢：這一頁刻意不用模型</h2>
+<div class="row">
+<img class="shot shot-sm" src="/_blob/b0a545477f626c2b0a6395a4128ce192" alt="斯米奇 9 羈絆查詢頁實機畫面：左欄設定合作名單、陣容碼、等級與紋章，右欄列出兩個補牌方案，各自達成 9 項羈絆，並列出要買的英雄、省事度成本與買牌金額">
+<div class="calls">
+<div class="call"><p class="call-h">問題</p><p class="call-p">這一季的斯米奇要同時啟動 9 項羈絆才會解鎖，對局中很難用人腦湊出來。</p></div>
+<div class="call"><p class="call-h">做法</p><p class="call-p">貼上遊戲的陣容碼匯入場上，用 beam search 約 0.5 秒找出最省事的補牌方案。</p></div>
+<div class="call"><p class="call-h">每個方案會列出</p><p class="call-p">場上留誰、備戰席上誰、商店買誰、要花多少金幣，可以一鍵套用。</p></div>
+<div class="call"><p class="call-h">為什麼不用模型</p><p class="call-p">這是有確定答案的組合問題，演算法算得又快又準，就不交給模型。</p></div>
+</div>
+</div>
+<div class="foot"><p class="foot-t">TFT 鐵頭輔助系統</p><div class="pgn"></div></div>
+<aside>第二個頁面是斯米奇九羈絆查詢。這一季有一隻英雄要同時啟動九項羈絆才會解鎖，對局中很難湊。這一頁可以貼上遊戲的陣容碼，然後用搜尋演算法在半秒內找出最省事的補牌方案。我想特別說明，這一頁刻意沒有用模型，因為這是有確定答案的問題，用演算法比較快也比較準。什麼時候不該用生成式模型，我覺得也是這次專題學到的東西。</aside>
+</section>

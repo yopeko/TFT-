@@ -1,0 +1,25 @@
+<section id="forecast" lang="zh-Hant" data-transition="fade">
+<p class="eyebrow">調整過程　計分方式</p>
+<h2>從契合分改成預估名次，用馬可夫鏈算抽牌機率</h2>
+<div class="row">
+<div class="col fc-l">
+<div class="card"><p class="tag">原本</p><p class="formula">總分 = 0.70 裝備 + 0.20 海克斯 + 0.10 版本強度</p><p class="card-p">權重是我自己訂的。分數高不代表這套你真的湊得出來。</p></div>
+<div class="card"><p class="tag">現在</p><p class="formula">預估名次 = 撐得到的機率 ×（到位後名次 + 沒到位的代價）+ 撐不到的機率 × 提早出局名次</p><p class="card-p">多問三件事：到得了嗎、到了多強、撐得到嗎。一般玩家的打法和到位率用 MetaTFT 對局明細校準。</p></div>
+</div>
+<div class="col fc-r">
+<div class="chain">
+<div class="st"><p class="st-t">0 張</p></div>
+<x-shape kind="arrow-right" class="arr-l" style="background:#C8AA6E"></x-shape>
+<div class="st"><p class="st-t">1 張</p></div>
+<x-shape kind="arrow-right" class="arr-l" style="background:#C8AA6E"></x-shape>
+<div class="st"><p class="st-t">2 張</p></div>
+<x-shape kind="arrow-right" class="arr-l" style="background:#C8AA6E"></x-shape>
+<div class="st st-end"><p class="st-t">3 張</p></div>
+</div>
+<p class="note">狀態是「已經抽到幾張」。每看一格商店，以「該費用出現率 × 這隻剩幾張 ÷ 同費剩幾張」的機率往右走一格；走到最右邊就是湊齊 2 星。</p>
+<img class="shot fc-shot" src="/_blob/f724b2af159227e49e9888016768684c" alt="面板上的預估名次卡：叛徒 姬亞娜，預估名次 4.3，到得了 83%（一般 81%），到位後 4.4 名，撐得到 100%，下方列出存到 4-1 再刷、各主力英雄差幾張與抽到機率">
+</div>
+</div>
+<div class="foot"><p class="foot-t">TFT 鐵頭輔助系統</p><div class="pgn"></div></div>
+<aside>計分方式也改過一次。原本是三個契合分加權相加，權重是我自己訂的，而且分數高不代表真的湊得出來。現在改成預估名次，多問三件事：到得了嗎、到了多強、撐得到嗎。其中「到得了嗎」用馬可夫鏈來算：狀態是已經抽到幾張，每看一格商店就有一個機率往前走一格。右下角是面板上實際顯示的樣子，會列出每隻主力英雄還差幾張、抽到的機率是多少。</aside>
+</section>

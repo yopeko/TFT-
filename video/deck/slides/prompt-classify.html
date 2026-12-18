@@ -1,0 +1,21 @@
+<section id="prompt-classify" lang="zh-Hant" data-transition="fade">
+<p class="eyebrow">引導過程 ①　海克斯分類</p>
+<h2>請 Claude 當資料標註員，重點是不准它硬猜</h2>
+<div class="row">
+<div class="code pc-l">
+<p class="code-h">提示詞節錄（prompts/augment_classify.md）</p>
+<p class="code-t">你是《聯盟戰棋》高端玩家兼資料標註員。<br>category（四選一）：trait／tempo／item／combat<br>comp_style：fast8／reroll／any<br>carry_type：AD／AP／tank／any<br>・只能用上列英文代碼<br>・有疑慮時寧可給 any，不要硬猜；<br>　any 不會扣分，猜錯會誤導推薦<br>・id 必須與輸入完全相同，<br>　輸出筆數要等於輸入筆數<br>・只輸出一個 JSON 陣列</p>
+</div>
+<div class="col pc-r">
+<ul class="pts-s">
+<li><b>固定代碼選項</b>：回覆可以直接被程式讀進去，不用再整理</li>
+<li><b>給它退路</b>：允許回答 any，結果 367 個裡有 294 個節奏標成 any，沒有為了填滿而亂分</li>
+<li><b>筆數要相等</b>：每批 50 個，合併時自動檢查有沒有漏掉或打錯的 ID</li>
+</ul>
+<img class="shot pc-shot" alt="Claude 聊天介面分類海克斯的操作截圖（待補）">
+</div>
+</div>
+<p class="source">結果：367 個海克斯全部分類完成。用途分布為經濟節奏 136、裝備 92、戰鬥 74、羈絆 65。右下方框請補上聊天介面截圖。</p>
+<div class="foot"><p class="foot-t">TFT 鐵頭輔助系統</p><div class="pgn"></div></div>
+<aside>接下來講提示詞的引導過程。第一個是海克斯分類。我請 Claude 當資料標註員，把三百六十七個海克斯分類。這份提示詞的重點有三個：用固定的英文代碼，讓程式可以直接讀；明確告訴它不確定就回答 any，不要硬猜；還有要求輸出筆數等於輸入筆數，方便我檢查有沒有漏。</aside>
+</section>

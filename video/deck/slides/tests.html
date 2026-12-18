@@ -1,0 +1,14 @@
+<section id="tests" lang="zh-Hant" data-transition="fade">
+<p class="eyebrow">最終成果 ④　測試與數據</p>
+<h2>155 項自動測試，加上 24 個情境的實測</h2>
+<div class="stats">
+<div class="stat in" style="--i:0"><p class="stat-n">155</p><p class="stat-l">項自動測試全部通過</p><p class="stat-s">含面板整局點擊模擬、預估模型、假連線的教練測試</p></div>
+<div class="stat in" style="--i:1"><p class="stat-n">23/24</p><p class="stat-l">個情境拿到完整建議</p><p class="stat-s">其中 3 次是自動重試後成功；1 次連續忙線，顯示錯誤訊息</p></div>
+<div class="stat in" style="--i:2"><p class="stat-n">0</p><p class="stat-l">次提到資料以外的名稱</p><p class="stat-s">23 則回覆共提到 187 個英雄、裝備、海克斯名稱，全部對得上</p></div>
+<div class="stat in" style="--i:3"><p class="stat-n">1.6 秒</p><p class="stat-l">回覆時間中位數</p><p class="stat-s">平均 2.3 秒，最慢 5.2 秒（含重試）</p></div>
+</div>
+<div class="finding"><p class="finding-t"><b>實測抓到的問題：</b>修正前同樣跑 24 次，有 5 次回覆只有半截，面板卻照常顯示。原因是 Gemini 忙線時會在串流中途才回錯誤。修正後不再出現半截建議。</p></div>
+<p class="source">評估方式：固定亂數種子產生 24 個局內狀態（不同回合、散件、海克斯；三分之一不填等級、金幣、血量），走和面板相同的流程。模型 gemini-flash-lite-latest，2026-12-18 執行，python eval_coach.py 可重跑。</p>
+<div class="foot"><p class="foot-t">TFT 鐵頭輔助系統</p><div class="pgn"></div></div>
+<aside>穩定度的部分。程式有一百五十五項自動測試，全部通過。另外我寫了一支評估程式，產生二十四個不同的局內狀態，實際呼叫 Gemini。結果二十三個情境拿到完整建議，回覆裡提到的一百八十七個名稱全部對得上資料，沒有幻覺，回覆時間中位數是一點六秒。這個評估也幫我抓到一個問題：修正前有五次回覆只有半截，面板卻照常顯示，原因是模型忙線時在串流中途才回錯誤。修正之後就不會再出現半截的建議。</aside>
+</section>

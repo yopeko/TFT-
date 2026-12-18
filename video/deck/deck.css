@@ -1,0 +1,161 @@
+/* 色票：深藍 #0F1626、象牙白 #F6F3EA、金 #C8AA6E（淺底上的字用深金 #7D5F17）、青綠 #2E7D6B */
+body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', Arial, sans-serif; color: #3B4253; }
+
+section { padding: 128px 128px 160px; background: #F6F3EA; counter-increment: page; }
+section.dark { background: #0F1626; color: #D9D4C5; }
+section.gold { background: #C8AA6E; color: #0F1626; }
+
+h1 { font-size: 112px; font-weight: 900; line-height: 1.15; color: #0F1626; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.2; color: #0F1626; margin-bottom: 48px; }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.3; color: #0F1626; }
+p { font-size: 30px; line-height: 1.5; }
+.dark h1, .dark h2, .dark h3 { color: #F6F3EA; }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 4px; color: #7D5F17; margin-bottom: 16px; }
+.dark .eyebrow { color: #C8AA6E; }
+.gold .eyebrow { color: #0F1626; }
+
+/* 頁尾：頁碼與專題名稱 */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.foot .foot-t { font-size: 24px; line-height: 1.2; color: #6B7280; }
+.dark .foot .foot-t { color: #8E97A8; }
+.pgn { font-size: 24px; line-height: 1.2; color: #6B7280; }
+.pgn::after { content: counter(page); }
+.dark .pgn { color: #8E97A8; }
+
+/* 封面 */
+.cover-col { display: flex; flex-direction: column; height: 792px; }
+.cover-col .lead { font-size: 40px; line-height: 1.4; color: #D9D4C5; margin-top: 32px; }
+.grow { flex: 1; }
+.links { display: flex; gap: 32px; }
+.linkbox { flex: 1; border: 2px solid #3A4560; border-radius: 16px; padding: 28px 32px; box-sizing: border-box; }
+.linkbox .label { font-size: 24px; color: #C8AA6E; font-weight: 700; }
+.linkbox .val { font-size: 30px; color: #F6F3EA; margin-top: 8px; }
+
+/* 通用版面 */
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.half { flex: 1; }
+.card { flex: 1; background: #FFFDF7; border: 2px solid #E2DBC8; border-radius: 16px; padding: 32px; box-sizing: border-box; }
+.card .card-h { font-size: 32px; font-weight: 700; color: #0F1626; line-height: 1.3; margin-bottom: 12px; }
+.card .card-p { font-size: 26px; line-height: 1.5; color: #3B4253; }
+.card .tag { font-size: 24px; font-weight: 700; color: #7D5F17; margin-bottom: 8px; }
+.dark .card { background: #182238; border-color: #3A4560; }
+.dark .card .card-h { color: #F6F3EA; }
+.dark .card .card-p { color: #D9D4C5; }
+.dark .card .tag { color: #C8AA6E; }
+
+.big { font-size: 96px; font-weight: 900; line-height: 1.1; color: #0F1626; }
+.dark .big { color: #C8AA6E; }
+.big-l { font-size: 26px; line-height: 1.4; color: #3B4253; margin-top: 8px; }
+.dark .big-l { color: #D9D4C5; }
+
+.note { font-size: 24px; line-height: 1.5; color: #6B7280; }
+.dark .note { color: #AEB6C6; }
+.source { font-size: 24px; line-height: 1.4; color: #6B7280; margin-top: 24px; }
+
+ul.pts { font-size: 30px; line-height: 1.5; padding-left: 40px; }
+ul.pts li { margin-top: 14px; }
+ul.pts-s { font-size: 26px; line-height: 1.5; padding-left: 36px; }
+ul.pts-s li { margin-top: 10px; }
+
+/* 程式碼／提示詞區塊 */
+.code { background: #0F1626; border-radius: 16px; padding: 28px 32px; box-sizing: border-box; }
+.code .code-t { font-family: 'Courier New', 'Noto Sans TC', monospace; font-size: 24px; line-height: 1.55; color: #E9E4D6; }
+.code .code-h { font-size: 24px; font-weight: 700; color: #C8AA6E; margin-bottom: 12px; }
+
+/* 截圖 */
+.shot { border: 2px solid #3A4560; border-radius: 12px; background: #0F1626; }
+
+/* 表格 */
+table.tb { font-size: 26px; color: #3B4253; width: 1664px; }
+table.tb th { color: #0F1626; font-weight: 700; text-align: left; background: #EBE4D0; }
+
+/* 架構圖 */
+.flow { display: flex; align-items: center; gap: 0; }
+.node { width: 236px; flex: none; background: #FFFDF7; border: 2px solid #C8AA6E; border-radius: 16px; padding: 22px 16px; box-sizing: border-box; }
+.node .node-h { font-size: 28px; font-weight: 700; color: #0F1626; line-height: 1.3; text-align: center; }
+.node .node-p { font-size: 24px; line-height: 1.35; color: #3B4253; text-align: center; margin-top: 6px; }
+.node-ai { background: #0F1626; border-color: #0F1626; }
+.node-ai .node-h { color: #C8AA6E; }
+.node-ai .node-p { color: #E9E4D6; }
+
+/* 進場動畫 */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.in { animation: rise 500ms both; animation-delay: calc(var(--i) * 120ms); }
+
+/* 架構圖的箭頭與說明 */
+.arr { width: 36px; height: 22px; margin: 0 6px; flex: none; }
+.arch-notes { margin-top: 40px; }
+
+/* 設計動機（金色頁） */
+.motive-row { align-items: center; gap: 80px; height: 600px; }
+.motive-l { width: 800px; flex: none; }
+.stmt { font-size: 112px; font-weight: 900; line-height: 1.2; color: #0F1626; }
+.motive-r { flex: 1; display: flex; flex-direction: column; gap: 36px; }
+.why { border-left: 6px solid #0F1626; padding-left: 28px; }
+.why .why-h { font-size: 34px; font-weight: 700; line-height: 1.3; color: #0F1626; }
+.why .why-p { font-size: 26px; line-height: 1.5; color: #2A2413; margin-top: 6px; }
+.gold .foot .foot-t { color: #3B3218; }
+.gold .pgn { color: #3B3218; }
+
+/* 提示詞頁 */
+.pc-l { width: 800px; flex: none; }
+.pc-r { flex: 1; gap: 24px; }
+.pc-shot { width: 832px; height: 180px; object-fit: contain; }
+.pk-code { margin-top: 32px; }
+
+/* 預估模型頁 */
+.fc-l { width: 780px; flex: none; }
+.fc-r { flex: 1; gap: 20px; }
+.formula { font-size: 28px; font-weight: 700; color: #0F1626; line-height: 1.5; margin-bottom: 10px; }
+.chain { display: flex; align-items: center; }
+.st { width: 120px; height: 120px; border-radius: 60px; border: 4px solid #C8AA6E; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none; background: #FFFDF7; }
+.st .st-t { font-size: 30px; font-weight: 700; line-height: 1.2; color: #0F1626; }
+.st-end { background: #0F1626; border-color: #0F1626; }
+.st-end .st-t { color: #C8AA6E; }
+.arr-l { width: 80px; height: 22px; margin: 0 10px; flex: none; }
+.fc-shot { width: 852px; height: 288px; object-fit: contain; }
+
+/* 成果頁：截圖加說明 */
+.shot-main { width: 990px; height: 591px; object-fit: contain; flex: none; }
+.calls { flex: 1; display: flex; flex-direction: column; gap: 26px; }
+.call { border-left: 6px solid #C8AA6E; padding-left: 24px; }
+.call .call-h { font-size: 30px; font-weight: 700; color: #0F1626; line-height: 1.3; }
+.call .call-p { font-size: 24px; line-height: 1.5; color: #3B4253; margin-top: 4px; }
+.shot-col { width: 820px; flex: none; display: flex; flex-direction: column; gap: 24px; }
+.shot-a { width: 820px; height: 314px; object-fit: contain; }
+.shot-b { width: 820px; height: 277px; object-fit: contain; }
+.shot-sm { width: 990px; height: 556px; object-fit: contain; flex: none; }
+.io { background: #EBE4D0; border-radius: 12px; padding: 20px 24px; box-sizing: border-box; }
+.io .io-t { font-size: 24px; line-height: 1.5; color: #0F1626; }
+
+/* 數據頁 */
+.stats { display: flex; gap: 32px; }
+.stat { flex: 1; background: #FFFDF7; border: 2px solid #E2DBC8; border-radius: 16px; padding: 28px 32px; box-sizing: border-box; }
+.stat .stat-n { font-size: 88px; font-weight: 900; line-height: 1.1; color: #0F1626; }
+.stat .stat-l { font-size: 26px; line-height: 1.4; color: #3B4253; margin-top: 8px; }
+.stat .stat-s { font-size: 24px; line-height: 1.4; color: #6B7280; margin-top: 6px; }
+.finding { margin-top: 32px; border-left: 6px solid #C8AA6E; padding-left: 24px; }
+.finding .finding-t { font-size: 28px; line-height: 1.5; color: #0F1626; }
+
+/* 結尾 */
+.end-col { display: flex; flex-direction: column; height: 792px; }
+.end-stmt { font-size: 88px; font-weight: 900; line-height: 1.25; color: #F6F3EA; }
+.hl { color: #C8AA6E; }
+.coach-l { width: 1000px; flex: none; gap: 24px; }
+.shot-coach { width: 1000px; height: 383px; object-fit: contain; }
+
+/* 版面檢查後的調整 */
+.dark a { color: #E8D5A8; }
+table.tb-l { font-size: 30px; }
+table.tb-m { font-size: 28px; }
+.node { padding: 28px 16px; }
+.node .node-h { font-size: 32px; }
+.node .node-p { font-size: 26px; }
+.arch-notes { margin-top: 56px; }
+.arch-notes .card .card-p { font-size: 30px; }
+.arch-notes .card .tag { font-size: 26px; }
+.pk-code .code-t { font-size: 28px; }
+ul.pts-m { font-size: 28px; line-height: 1.5; padding-left: 36px; }
+ul.pts-m li { margin-top: 12px; }

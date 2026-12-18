@@ -1,0 +1,13 @@
+<section id="models" lang="zh-Hant" data-transition="fade">
+<p class="eyebrow">使用的模型</p>
+<h2>兩個模型、三份工作</h2>
+<table class="tb tb-l">
+<tr><th style="width:27%">模型</th><th style="width:36%">在系統裡的工作</th><th>為什麼選它</th></tr>
+<tr><td><b>Gemini Flash-Lite</b>（Google AI Studio API）</td><td>即時教練：把算好的 Top 3 講成 2～4 條馬上能照做的建議</td><td>回應快（本次實測中位數約 1.6 秒）。一般 Flash 常忙線，或思考 40 秒以上，來不及用</td></tr>
+<tr><td><b>Claude</b>（聊天介面）</td><td>離線標註：把 367 個海克斯分成用途、節奏、主 C 類型</td><td>一次性的大量分類，需要讀懂每個海克斯的說明文字</td></tr>
+<tr><td><b>Gemini</b>（同一支 API）</td><td>換版本時自動補分類新出的海克斯</td><td>沿用同一份提示詞，可以放進每天的排程</td></tr>
+</table>
+<p class="source">開發工具：Claude Code（協助寫程式、寫測試與合併分支）。金鑰只存在本機，不上傳。</p>
+<div class="foot"><p class="foot-t">TFT 鐵頭輔助系統</p><div class="pgn"></div></div>
+<aside>這個專題用了兩個模型、做三份工作。第一是 Gemini Flash-Lite，負責對局中的即時解說，選它是因為夠快。第二是 Claude，我用聊天介面請它把三百六十七個海克斯做分類，這是離線的一次性工作。第三，換版本有新海克斯時，用 Gemini 的 API 自動補分類。</aside>
+</section>

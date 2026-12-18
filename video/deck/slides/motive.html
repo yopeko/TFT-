@@ -1,0 +1,15 @@
+<section id="motive" class="gold" lang="zh-Hant" data-transition="fade">
+<p class="eyebrow">設計動機</p>
+<div class="row motive-row">
+<div class="motive-l">
+<p class="stmt">模型不負責算，<br>只負責講</p>
+</div>
+<div class="motive-r">
+<div class="why in" style="--i:0"><p class="why-h">模型不知道這一季</p><p class="why-p">Set 19 的英雄、裝備和勝率都比訓練資料新。直接問它「我該玩什麼」，它會用舊版本的印象編答案。</p></div>
+<div class="why in" style="--i:1"><p class="why-h">名次和機率要能重算</p><p class="why-p">寫成程式，同樣的輸入一定得到同樣的結果，才寫得出 155 項自動測試。</p></div>
+<div class="why in" style="--i:2"><p class="why-h">所以模型放在最後一步</p><p class="why-p">只給它算好的 JSON，請它翻成人話；講完再拿資料核對，它多講的會被標出來。</p></div>
+</div>
+</div>
+<div class="foot"><p class="foot-t">TFT 鐵頭輔助系統</p><div class="pgn"></div></div>
+<aside>這是整個專題最核心的設計決定：模型不負責算，只負責講。原因有三個。第一，模型不知道這一季的資料，直接問它會編。第二，名次和機率我希望能重算、能測試。所以第三，我把模型放在最後一步，只給它算好的資料，講完再核對。</aside>
+</section>

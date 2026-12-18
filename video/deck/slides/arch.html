@@ -1,0 +1,23 @@
+<section id="arch" lang="zh-Hant" data-transition="fade">
+<p class="eyebrow">系統架構</p>
+<h2>資料先經過程式，最後才交給模型</h2>
+<div class="flow">
+<div class="node in" style="--i:0"><p class="node-h">資料來源</p><p class="node-p">MetaTFT 圖鑑、陣容、對局明細；OP.GG 評級</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C8AA6E"></x-shape>
+<div class="node in" style="--i:1"><p class="node-h">每日更新</p><p class="node-p">整理成陣容庫與校準值</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C8AA6E"></x-shape>
+<div class="node in" style="--i:2"><p class="node-h">計分引擎</p><p class="node-p">契合分加三段式預估，排出 Top 3</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C8AA6E"></x-shape>
+<div class="node node-ai in" style="--i:3"><p class="node-h">Gemini 教練</p><p class="node-p">把 Top 3 的 JSON 講成建議</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C8AA6E"></x-shape>
+<div class="node in" style="--i:4"><p class="node-h">幻覺檢查</p><p class="node-p">拿圖鑑名稱核對回覆</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C8AA6E"></x-shape>
+<div class="node in" style="--i:5"><p class="node-h">副螢幕面板</p><p class="node-p">Streamlit，邊收邊顯示</p></div>
+</div>
+<div class="row arch-notes">
+<div class="card"><p class="tag">離線用到模型的地方</p><p class="card-p">Claude 分類好的 367 個海克斯標籤存成檔案，計分引擎用它判斷「這個海克斯適合哪種陣容」。</p></div>
+<div class="card"><p class="tag">即時用到模型的地方</p><p class="card-p">只有深色那一格。模型拿到的是算好的結果，不需要自己記得版本資料。</p></div>
+</div>
+<div class="foot"><p class="foot-t">TFT 鐵頭輔助系統</p><div class="pgn"></div></div>
+<aside>這是系統架構。資料從 MetaTFT 和 OP.GG 每天抓下來，整理成陣容庫。計分引擎依玩家手上的東西排出前三名陣容。到這裡都是程式，沒有模型。深色那一格才是 Gemini，它拿到的是已經算好的 JSON，工作只是把它講成建議。講完之後還有一步幻覺檢查，最後才顯示在面板上。</aside>
+</section>

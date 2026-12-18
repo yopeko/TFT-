@@ -1,0 +1,15 @@
+<section id="prompt-coach" lang="zh-Hant" data-transition="fade">
+<p class="eyebrow">引導過程 ②　教練提示詞</p>
+<h2>教練提示詞改了三版</h2>
+<div class="row">
+<div class="card in" style="--i:0"><p class="tag">第一版　純文字</p><p class="card-h">「總共 4～6 行，每行一個重點」</p><p class="card-p">問題：格式每次不一樣，很難排版；偶爾會推薦清單以外的陣容；要等整段回完才看得到。</p></div>
+<div class="card in" style="--i:1"><p class="tag">第二版　結構化 JSON</p><p class="card-h">用 responseSchema 規定五個欄位</p><p class="card-p">pick、why、actions、augment、tempo。其中 pick 用 enum 限定只能選推薦清單裡的陣容，從源頭擋掉亂選。</p></div>
+<div class="card in" style="--i:2"><p class="tag">第三版　接上預估</p><p class="card-h">「刷牌時機已經算過，照它講」</p><p class="card-p">加入規則：預估給的刷牌時機已經把金幣、等級、血量算進去，不要給相反的建議。節奏不再和計算結果打架。</p></div>
+</div>
+<div class="code pk-code">
+<p class="code-h">第二版的關鍵：把選項寫死在 schema 裡</p>
+<p class="code-t">"pick": { "type": "STRING", "format": "enum",<br>　　　　　"enum": ["叛徒 姬亞娜", "保鑣 賈克斯", "K/DA 古拉格斯"] }</p>
+</div>
+<div class="foot"><p class="foot-t">TFT 鐵頭輔助系統</p><div class="pgn"></div></div>
+<aside>第二個是教練的提示詞，總共改了三版。第一版只要求四到六行純文字，結果格式不固定，還會選到清單以外的陣容。第二版改成結構化 JSON，用 schema 把建議陣容限定在推薦清單裡。第三版是加入預估模型之後，我發現模型給的節奏建議會和計算結果相反，所以加了一條規則，要它照算好的刷牌時機講。</aside>
+</section>

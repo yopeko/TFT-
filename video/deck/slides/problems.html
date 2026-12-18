@@ -1,0 +1,17 @@
+<section id="problems" lang="zh-Hant" data-transition="fade">
+<p class="eyebrow">開發時遇到的問題</p>
+<h2>八個問題，和各自的解法</h2>
+<table class="tb tb-m">
+<tr><th style="width:40%">問題</th><th>解法</th></tr>
+<tr><td>一般 Flash 常忙線，或思考 40 秒以上</td><td>改用 Flash-Lite；遇到 404 或 503 自動換其他可用的 Flash 模型</td></tr>
+<tr><td>純文字回覆難排版，會選清單外的陣容</td><td>改成結構化 JSON，建議陣容用 enum 限定在推薦清單內</td></tr>
+<tr><td>要等整段回完才看得到</td><td>改成串流，加上自己寫的半截 JSON 補齊器，邊收邊排版</td></tr>
+<tr><td>模型可能講出資料裡沒有的名稱</td><td>拿圖鑑全部中文名核對，輸入資料裡沒有的就標出警告</td></tr>
+<tr><td>忙線時回到一半就斷，顯示半截建議</td><td>偵測串流中的錯誤事件，丟掉半截內容，自動重試最多 2 次</td></tr>
+<tr><td>過了賭牌時機還建議轉賭陣</td><td>先在提示詞加回合規則，後來改由預估模型直接算刷牌時機</td></tr>
+<tr><td>計分權重是自己訂的，沒有依據</td><td>改成預估名次，參數用 MetaTFT 對局明細校準</td></tr>
+<tr><td>CommunityDragon 還沒收錄 Set 19</td><td>主資料改用 MetaTFT 圖鑑，舊的抓取程式留著備用</td></tr>
+</table>
+<div class="foot"><p class="foot-t">TFT 鐵頭輔助系統</p><div class="pgn"></div></div>
+<aside>開發過程遇到的問題整理成這張表。我挑兩個講。第一個是模型回覆的格式問題，改成結構化 JSON 加上串流之後，面板可以一邊收一邊顯示。第二個是我在做多情境評估時才發現的：Gemini 忙線的時候，會先正常回幾段文字，然後在串流中途才丟出錯誤，原本的程式把它當成正常結束，結果面板顯示的是只有半截的建議。修正之後會自動丟掉重試。</aside>
+</section>
