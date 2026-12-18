@@ -345,3 +345,32 @@ def test_ai_coach_notices_forecast_input_change(monkeypatch, tmp_path):
     assert not any("局勢已經變了" in c.value for c in at.caption)
     at.number_input(key="hp").set_value(20).run()
     assert any("局勢已經變了" in c.value for c in at.caption)
+
+
+def test_ai_coach_retries_when_stream_is_cut(monkeypatch, tmp_path):
+    """回到一半斷線：面板要丟掉半截內容重來，最後顯示完整建議，紀錄裡留下重試次數。"""
+    import json
+
+    import core.coach_output as co
+    import core.llm_coach as lc
+    calls = {"n": 0}
+    log = tmp_path / "coach_log.jsonl"
+
+    def flaky_stream(self, ctx):
+        calls["n"] += 1
+        full = json.dumps({"pick": ctx["recommendations"][0]["comp"], "why": "完整的理由",
+                           "actions": ["第一步", "第二步"], "augment": "", "tempo": ""}, ensure_ascii=False)
+        if calls["n"] == 1:
+            yield full[:25]
+            raise lc.CoachInterrupted("Gemini 回到一半忙線中斷了，再按一次試試")
+        yield full
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(lc.GeminiCoach, "explain_stream", flaky_stream)
+    monkeypatch.setattr(co, "LOG_FILE", log)
+    at = start()
+    click(at, btn(at, "ask_ai"))
+    assert calls["n"] == 2
+    assert any("第二步" in m.value for m in at.markdown)
+    rec = json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
+    assert rec["parsed"] and rec["retries"] == 1 and not rec.get("error")

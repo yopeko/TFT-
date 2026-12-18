@@ -203,3 +203,16 @@ def test_all_busy_gives_readable_error():
 
     with pytest.raises(CoachError, match="忙線"):
         GeminiCoach("KEY", model="busy", http=fake, retry_wait=0).explain({})
+
+
+def test_error_event_mid_stream_raises_interrupted():
+    """Gemini 忙線時會在 HTTP 200 的串流中途塞 error 事件：不能把前面半截 JSON 當成完整回覆。"""
+    from core.llm_coach import CoachInterrupted
+    events = [{"candidates": [{"content": {"parts": [{"text": '{"pick": "A", "why": "半'}]}}]},
+              {"error": {"code": 503, "status": "UNAVAILABLE", "message": "high demand"}}]
+    coach = GeminiCoach("KEY", model="m", stream_http=lambda *a: iter(events))
+    got = []
+    with pytest.raises(CoachInterrupted):
+        for piece in coach.explain_stream({"recommendations": [{"comp": "A"}]}):
+            got.append(piece)
+    assert got == ['{"pick": "A", "why": "半']

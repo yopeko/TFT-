@@ -4,7 +4,7 @@
 
 ```powershell
 cd <專案資料夾>
-.venv\Scripts\python.exe -m pytest -q  # 應顯示 153 passed（含面板整局模擬、AI 教練假連線測試）
+.venv\Scripts\python.exe -m pytest -q  # 應顯示 155 passed（含面板整局模擬、AI 教練假連線測試）
 .venv\Scripts\python.exe demo.py       # 看範例局面的 Top 3 推薦
 .\啟動面板.bat                          # 副螢幕面板，瀏覽器開 http://localhost:8501
 
@@ -69,6 +69,11 @@ MetaTFT 的 `comps_stats` 接受和網站相同的 `rank=` 參數（`CHALLENGER,
   都對得上顯示 ✅。限制：完全捏造、圖鑑裡也沒有的名稱抓不到。
 - **統計**：每次解說記一行到 `data/coach_log.jsonl`（本機，不上傳），`python -m core.coach_output` 印出
   成功率、JSON 解析率、幻覺率、選第幾名、首字與總延遲，可直接放進報告。
+- **中途斷線重試**：Gemini 忙線時會先回 HTTP 200、送出幾段文字，之後才在串流裡塞 error 事件。面板偵測到就丟掉半截內容
+  整段重來（最多試 3 次），都失敗才顯示錯誤，不會把半截建議當成完整的。
+- **多情境評估**：`python eval_coach.py [次數]` 用固定亂數種子產生不同局內狀態，走和面板相同的流程實際呼叫 Gemini，
+  結果寫到 `data/coach_eval.jsonl` 並印出統計。2026-12-18 跑 24 個情境：23 個拿到完整建議（3 個靠重試）、1 個連續忙線；
+  提到的 187 個名稱全部對得上資料；回覆時間中位數 1.6 秒。修正前的結果留在 `data/coach_eval_before_fix.jsonl`（24 次有 5 次半截）。
 
 ### 斯米奇 9 羈絆查詢（第二頁）
 面板左上「🎵 斯米奇 9 羈絆查詢」或側邊欄切到這頁。Set 19 的斯米奇要啟動 9 項以上非唯一羈絆才會解鎖，這頁幫你找最省事的補牌方案：
@@ -78,6 +83,15 @@ MetaTFT 的 `comps_stats` 接受和網站相同的 `rank=` 參數（`CHALLENGER,
 - 角色池可搜尋、依羈絆或費用篩選；右邊列出方案（場上留／備戰上／商店買、省事度成本、買牌金額、差 1 的羈絆），
   可「套用此方案」、取得方案陣容碼、買到後一鍵放進備戰席；名稱可切英文
 - 邏輯在 `core/smeech.py`（beam search，約 0.5 秒），資料全來自 MetaTFT 圖鑑；上次的局存在 `data/smeech_state.json`
+
+### Demo 影片（video/）
+`video/TFT_demo.mp4` 是自動產生的三分鐘內 Demo 影片：簡報頁＋面板自動操作錄影＋AI 語音旁白（微軟 edge-tts，非真人）。
+旁白稿在 `video/narration.py`，改完重跑即可（面板要先開著；錄影那步會呼叫一次 Gemini）：
+```powershell
+video\.venv\Scripts\python.exe video\make_video.py            # 全部重做；也可只跑 tts / stills / demo / compose
+```
+工具裝在獨立的 `video/.venv`（edge-tts、playwright、imageio-ffmpeg、numpy、pillow），不影響面板的環境。
+`video/deck/` 是簡報頁的複本，影片的靜態畫面從這裡畫出來。
 
 ## 結構
 ```
@@ -94,8 +108,9 @@ etl/merge_augment_tags.py   合併 LLM 分類結果
 etl/gemini_classify_augments.py  用 Gemini 自動分類新海克斯
 core/llm_coach.py           AI 教練：to_llm_context → Gemini generateContent（只用標準庫）
 prompts/augment_classify.md 分類提示詞
-tests/                      pytest（153 項；test_forecast.py 用手寫小陣容驗三段式；test_app.py 用 Streamlit AppTest 模擬整局點擊）
+tests/                      pytest（155 項；test_forecast.py 用手寫小陣容驗三段式；test_app.py 用 Streamlit AppTest 模擬整局點擊）
 demo.py                     範例執行
+eval_coach.py               AI 教練多情境評估（實際呼叫 Gemini）
 core/coach_output.py        AI 教練結構化輸出：半截 JSON 解析、幻覺檢查、執行紀錄與統計
 core/smeech.py              斯米奇 9 羈絆：羈絆計算、陣容碼、補牌方案搜尋
 pages/1_斯米奇九羈絆.py     斯米奇 9 羈絆查詢頁

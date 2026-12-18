@@ -90,6 +90,11 @@ class CoachError(RuntimeError):
     """給面板顯示的錯誤（已經是使用者看得懂的中文）。"""
 
 
+class CoachInterrupted(CoachError):
+    """串流回到一半就斷了：Gemini 忙線時會先回 HTTP 200、送出幾段文字，之後才在串流裡塞一個 error 事件。
+    這時已經收到的 JSON 只有半截，呼叫端應該丟掉、整段重來（面板最多重試 2 次）。"""
+
+
 def build_prompt(context: dict[str, Any]) -> str:
     return "目前局勢（JSON）：\n" + json.dumps(context, ensure_ascii=False)
 
@@ -300,6 +305,8 @@ class GeminiCoach:
         got, last = False, None
         try:
             for ev in self._with_fallback(lambda m: self._open_stream(m, body)):
+                if ev.get("error"):        # 串流途中才回的錯誤（多半是 503 忙線）；不處理的話會把半截回覆當成完整的
+                    raise CoachInterrupted("Gemini 回到一半忙線中斷了，再按一次試試")
                 last = ev
                 text = chunk_text(ev)
                 if text:

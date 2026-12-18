@@ -19,7 +19,7 @@ import streamlit as st
 
 from core.coach_output import check_grounding, game_vocab, log_run, normalize_advice, parse_partial_json
 from core.forecast import ForecastConfig, key_targets
-from core.llm_coach import CoachError, GeminiCoach, find_api_key
+from core.llm_coach import CoachError, CoachInterrupted, GeminiCoach, find_api_key
 from core.matcher import STATUS_ZH, rank_comps, reach_note, survive_note, to_llm_context
 from core.models import MetaDB, PlayerState, item_kind
 
@@ -556,6 +556,8 @@ def render_result(r) -> None:
 
 
 API_KEY = find_api_key(st.secrets)
+COACH_TRIES = 3            # AI 回到一半斷線時整段重來，最多試幾次
+COACH_RETRY_WAIT = 1.0     # 重試前等幾秒
 
 
 @st.cache_data
@@ -608,16 +610,28 @@ def run_coach(ordered) -> None:
     rec = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stage": state.stage,
            "top_comp": ordered[0].name if ordered else ""}
     buf, chunks, first, t0 = "", 0, None, time.monotonic()
-    try:
-        for piece in coach.explain_stream(ctx):
-            first = first if first is not None else round(time.monotonic() - t0, 2)
-            buf += piece
-            chunks += 1
-            box.markdown(advice_html(normalize_advice(parse_partial_json(buf)), typing=True), unsafe_allow_html=True)
-    except CoachError as e:
+    for attempt in range(COACH_TRIES):
+        buf, chunks, err = "", 0, None
+        try:
+            for piece in coach.explain_stream(ctx):
+                first = first if first is not None else round(time.monotonic() - t0, 2)
+                buf += piece
+                chunks += 1
+                box.markdown(advice_html(normalize_advice(parse_partial_json(buf)), typing=True),
+                             unsafe_allow_html=True)
+            break
+        except CoachInterrupted as e:      # 回到一半斷線：半截內容不能用，清掉重來
+            err = e
+            rec["retries"] = attempt + 1
+            box.markdown(advice_html(normalize_advice(None), typing=True), unsafe_allow_html=True)
+            time.sleep(COACH_RETRY_WAIT)
+        except CoachError as e:
+            err = e
+            break
+    if err is not None:
         box.empty()
-        ss.ai_text, ss.ai_advice, ss.ai_check, ss.ai_sig = f"⚠️ {e}", None, None, None
-        log_run({**rec, "model": coach.model, "error": str(e)})
+        ss.ai_text, ss.ai_advice, ss.ai_check, ss.ai_sig = f"⚠️ {err}", None, None, None
+        log_run({**rec, "model": coach.model, "error": str(err)})
         return
     box.empty()
     try:                                   # 完整收完應該是合法 JSON；不是的話盡量救，再不行就顯示原文
