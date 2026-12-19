@@ -129,6 +129,13 @@
   ]
  },
  {
+  "id": "DA_19_HundredPercentChanceOfSlay",
+  "category": "combat",
+  "comp_style": "any",
+  "carry_type": "AD",
+  "traits": []
+ },
+ {
   "id": "DA_19_IllBeatsCirclet",
   "category": "trait",
   "comp_style": "any",

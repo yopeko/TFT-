@@ -34,6 +34,12 @@ def _raw_options() -> dict[str, list[str]]:
 
 
 @pytest.fixture(autouse=True)
+def _not_demo(monkeypatch):
+    """預設測一般版；就算在有 DEMO_MODE 檔的 demo 分支跑也一樣。"""
+    monkeypatch.setenv("TFT_DEMO", "0")
+
+
+@pytest.fixture(autouse=True)
 def _apptest_format_func_workaround(monkeypatch):
     """Streamlit 1.32 AppTest 的已知限制：有 format_func 的選單，回傳狀態時會用顯示文字找索引而失敗。"""
     raw = _raw_options()
@@ -75,12 +81,31 @@ def test_component_plus_minus():
     assert btn(at, f"sub_{BF}").disabled          # 0 個時 − 不能按
 
 
+def _start_with_two_sets() -> AppTest:
+    """加兩組能合出推薦陣容主力裝的散件。陣容每天更新，不寫死哪一件（例如無盡之刃可能剛好沒人推薦）。"""
+    db = MetaDB.load(ROOT / "data/daily_meta.json", ROOT / "data/augment_tags.json",
+                     ROOT / "data/augment_tiers.json", ROOT / "data/augments/augments_all.json")
+    tried = []
+    for comp in db.comps:
+        for u in comp.units:
+            for item in u.bis_items:
+                pair = db.item_recipes.get(item)
+                if not pair or pair in tried or len(tried) >= 8:
+                    continue
+                tried.append(pair)
+                at = start()
+                if not all(any(b.key == f"add_{c}" for b in at.button) for c in pair):
+                    continue
+                for c in pair * 2:
+                    click(at, btn(at, f"add_{c}"))
+                if btns(at, "slam_"):
+                    return at
+    pytest.fail(f"試了 {tried} 都沒有出現可合成按鈕")
+
+
 def test_slam_consumes_and_remove_refunds():
-    at = start()
-    for c in (BF, BF, GLOVES, GLOVES):
-        click(at, btn(at, f"add_{c}"))
+    at = _start_with_two_sets()
     slams = btns(at, "slam_")
-    assert slams, "有兩組散件時應該有可合成按鈕"
     item = slams[0].key.split("_DA_", 1)[1]
     click(at, slams[0])
     ss = at.session_state
@@ -209,15 +234,19 @@ def _fake_stream(monkeypatch, tmp_path, make_advice):
 
 def test_ai_coach_button_streams_structured_advice(monkeypatch, tmp_path):
     import json
-    seen, log = _fake_stream(monkeypatch, tmp_path, lambda ctx: {
-        "pick": ctx["recommendations"][0]["comp"], "why": "裝備最合",
-        "actions": ["先合無盡之刃"], "augment": "", "tempo": "3-2 前別把錢花光"})
+    first_item = {}
+
+    def advice(ctx):    # 講一件推薦資料裡真的有的裝備（陣容每天變，不寫死哪一件）
+        first_item["name"] = next(i for items in ctx["recommendations"][0]["core_items"].values() for i in items)
+        return {"pick": ctx["recommendations"][0]["comp"], "why": "裝備最合",
+                "actions": [f"先合{first_item['name']}"], "augment": "", "tempo": "3-2 前別把錢花光"}
+    seen, log = _fake_stream(monkeypatch, tmp_path, advice)
     at = start()
     click(at, btn(at, f"add_{BF}"))
     at.text_input(key="stage").set_value("3-2").run()
     click(at, btn(at, "ask_ai"))
     md = [x.value for x in at.markdown]
-    assert any("無盡之刃" in x and "👉" in x for x in md)
+    assert any(first_item["name"] in x and "👉" in x for x in md)
     assert any("✅ 已核對" in x for x in md)
     assert any(c.value.startswith("模型：") and "結構化 JSON" in c.value for c in at.caption)
     assert seen["ctx"]["player"]["stage"] == "3-2" and seen["ctx"]["recommendations"][0]["units"]
@@ -274,6 +303,17 @@ def test_stale_data_shows_update_hint(monkeypatch):
 def test_fresh_data_has_no_stale_warning(monkeypatch):
     at = _start_with_updated_at(monkeypatch, datetime.now(timezone.utc) - timedelta(hours=3))
     assert not any("更新資料.bat" in w.value for w in at.warning)
+
+
+def test_demo_mode_shows_snapshot_and_hides_coach(monkeypatch):
+    """Demo 版：舊資料不警告、改顯示快照日期；就算環境裡有金鑰也不開放 AI 教練。"""
+    monkeypatch.setenv("TFT_DEMO", "1")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    at = _start_with_updated_at(monkeypatch, datetime(2026, 12, 9, 10, tzinfo=timezone.utc))
+    assert not any("更新資料.bat" in w.value for w in at.warning)
+    assert any("Demo 展示版" in i.value and "2026-12-09" in i.value for i in at.info)
+    assert not any(b.key == "ask_ai" for b in at.button)
+    assert any("Demo 版未開放" in c.value for c in at.caption)
 
 
 def test_forecast_inputs_and_unit_counts():

@@ -97,6 +97,7 @@ PAGE = ROOT / "pages/1_斯米奇九羈絆.py"
 
 @pytest.fixture()
 def at(tmp_path, monkeypatch):
+    monkeypatch.setenv("TFT_DEMO", "0")
     state = ROOT / "data/smeech_state.json"
     backup = state.read_bytes() if state.exists() else None
     if state.exists():
@@ -134,3 +135,23 @@ def test_page_full_flow(at):
     btn(at, "sm_new").click().run()
     assert at.session_state.sm_board == [] and at.session_state.sm_emblems == {}
     assert not at.exception
+
+
+def test_demo_mode_does_not_touch_save_file(monkeypatch):
+    """Demo 版多人共用伺服器：不讀也不寫 smeech_state.json。"""
+    monkeypatch.setenv("TFT_DEMO", "1")
+    state = ROOT / "data/smeech_state.json"
+    backup = state.read_bytes() if state.exists() else None
+    state.write_text('{"sm_board": ["DA_Taric19"]}', encoding="utf-8")
+    try:
+        a = AppTest.from_file(str(PAGE), default_timeout=60).run()
+        assert not a.exception
+        assert a.session_state.sm_board == []                       # 沒讀別人的存檔
+        btn(a, "sm_pool_DA_Zoe19").click().run()
+        assert a.session_state.sm_board == ["DA_Zoe19"]
+        assert state.read_text(encoding="utf-8") == '{"sm_board": ["DA_Taric19"]}'   # 也沒寫回去
+    finally:
+        if backup is not None:
+            state.write_bytes(backup)
+        else:
+            state.unlink()

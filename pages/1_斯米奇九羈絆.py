@@ -13,12 +13,14 @@ from pathlib import Path
 import streamlit as st
 from streamlit.errors import StreamlitAPIException
 
+from core.demo import is_demo
 from core.smeech import (KDA, TARGET, Roster, Team, active_traits, count_traits, decode_team_code,
                          encode_team_code, near_traits, solve)
 
 ROOT = Path(__file__).resolve().parents[1]
 LOOKUP = ROOT / "data/metatft_lookup_zh_tw.json"
 STATE_FILE = ROOT / "data/smeech_state.json"      # 重新整理或重開面板後還記得上次的局（.gitignore 排除）
+SAVE = not is_demo()   # Demo 版是多人共用的伺服器：不讀寫存檔，各訪客的局只留在自己的分頁
 CDN = "https://cdn.metatft.com/cdn-cgi/image/width={w},height={w},format=auto/https://cdn.metatft.com/file/metatft/{kind}/{key}.png"
 PER_PAGE = 5
 KEYS = ("sm_board", "sm_bench", "sm_stars", "sm_locked", "sm_emblems", "sm_collab", "sm_collab_skip",
@@ -81,7 +83,7 @@ def init_state() -> None:
     """每個 callback 先呼叫：伺服器重啟後在舊分頁點按鈕，callback 會比主程式先跑。"""
     if "sm_loaded" not in ss:
         saved = {}
-        if STATE_FILE.exists():
+        if SAVE and STATE_FILE.exists():
             try:
                 saved = json.loads(STATE_FILE.read_text(encoding="utf-8"))
             except (OSError, ValueError):
@@ -97,6 +99,8 @@ def init_state() -> None:
 
 
 def save_state() -> None:
+    if not SAVE:
+        return
     try:
         STATE_FILE.write_text(json.dumps({k: ss[k] for k in KEYS if k in ss}, ensure_ascii=False), encoding="utf-8")
     except OSError:

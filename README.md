@@ -4,7 +4,7 @@
 
 ```powershell
 cd <專案資料夾>
-.venv\Scripts\python.exe -m pytest -q  # 應顯示 155 passed（含面板整局模擬、AI 教練假連線測試）
+.venv\Scripts\python.exe -m pytest -q  # 應顯示 157 passed（含面板整局模擬、AI 教練假連線測試）
 .venv\Scripts\python.exe demo.py       # 看範例局面的 Top 3 推薦
 .\啟動面板.bat                          # 副螢幕面板，瀏覽器開 http://localhost:8501
 
@@ -92,6 +92,18 @@ video\.venv\Scripts\python.exe video\make_video.py            # 全部重做；�
 ```
 工具裝在獨立的 `video/.venv`（edge-tts、playwright、imageio-ffmpeg、numpy、pillow），不影響面板的環境。
 `video/deck/` 是簡報頁的複本，影片的靜態畫面從這裡畫出來。
+
+### 線上 Demo 版（Streamlit Community Cloud）
+`demo` 分支是公開展示用的固定快照：資料停在建立分支那天，`main` 之後怎麼更新都不影響它。
+分支根目錄有 `DEMO_MODE` 檔（只在 `demo` 分支），面板看到它就進 Demo 模式（`core/demo.py`）：
+- 頂端顯示資料快照日期，取代「資料過期，請雙擊更新資料.bat」的警告
+- 不開放 AI 教練（不需要也不讀任何金鑰，訪客不會用掉額度）
+- 斯米奇頁不讀寫 `data/smeech_state.json`（雲端伺服器是所有訪客共用的，局面只留在各自分頁）
+
+部署（只要做一次）：用 GitHub 帳號登入 https://share.streamlit.io → Create app → 選這個 repo、分支 `demo`、
+主檔 `app.py` → Deploy。不用設定 secrets。之後 `demo` 分支有新 commit，Cloud 會自動重新部署。
+要換成新的快照：先跑 `更新資料.bat`、提交到 `main`，再把 `main` 合併進 `demo` 並推送。
+本機想看 Demo 模式：`$env:TFT_DEMO = "1"` 後再啟動面板（`TFT_DEMO=0` 則強制關閉）。
 
 ## 結構
 ```

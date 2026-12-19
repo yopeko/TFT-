@@ -1,4 +1,5 @@
 ﻿id,name,desc,traits,trait_ids
+DA_VIPAccess,盲盒,獲得一件隨機金級增幅裝置，但會失去5金錢。,,
 DA_VIPAccessII,盲盒II,獲得一件隨機稜鏡增幅裝置，但會損失8金錢。,,
 DA_VIPAccessIIPlus,盲盒II,獲得一件隨機稜鏡增幅裝置，但損失12金錢。,,
 DA_VIPAccessPlus,盲盒,獲得一件隨機金色增幅裝置，但會失去8金錢。,,

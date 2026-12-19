@@ -17,6 +17,7 @@ from html import escape as esc
 
 import streamlit as st
 
+from core.demo import is_demo
 from core.coach_output import check_grounding, game_vocab, log_run, normalize_advice, parse_partial_json
 from core.forecast import ForecastConfig, key_targets
 from core.llm_coach import CoachError, CoachInterrupted, GeminiCoach, find_api_key
@@ -29,6 +30,7 @@ DATA_FILES = {"MetaTFT 每日資料": "data/daily_meta.json", "測試 Mock（有
 ROLE_ZH = {"carry": "主C", "secondary_carry": "副C", "tank": "主坦", "flex": "掛件"}
 ROLE_ICON = {"carry": "🗡️", "secondary_carry": "✨", "tank": "🛡️", "flex": "·"}
 STALE_DAYS = 2   # 每日資料超過幾天沒更新就警告（排程沒跑、電腦一直沒開時）
+DEMO = is_demo()  # 公開展示版：資料是固定快照、不開放 AI 教練（見 core/demo.py）
 
 st.set_page_config(page_title="TFT 鐵頭輔助", page_icon="♟️", layout="wide", initial_sidebar_state="collapsed")
 st.markdown("""<style>
@@ -338,7 +340,11 @@ def sec(title: str) -> None:
 # ------------------------------------------------------------------ 版面
 
 _updated = updated_time(md.get("updated_at"))
-if DATA_FILES[src] == "data/daily_meta.json" and _updated:   # Mock 是固定的測試資料，不用提醒
+if DEMO:
+    _when = f"{_updated.astimezone():%Y-%m-%d}" if _updated else "部署當下"
+    st.info(f"Demo 展示版：陣容與海克斯資料是 {_when} 的快照，不會每日更新；AI 教練需要 Gemini 金鑰，請在本機執行。",
+            icon="🎬")
+elif DATA_FILES[src] == "data/daily_meta.json" and _updated:   # Mock 是固定的測試資料，不用提醒
     _age = (datetime.now(timezone.utc) - _updated).total_seconds() / 86400
     if _age > STALE_DAYS:
         st.warning(f"陣容資料是 {int(_age)} 天前（{_updated.astimezone():%m-%d %H:%M}）抓的，版本強度和出裝可能已經過時。"
@@ -555,7 +561,7 @@ def render_result(r) -> None:
     render_board(comp)
 
 
-API_KEY = find_api_key(st.secrets)
+API_KEY = None if DEMO else find_api_key(st.secrets)   # Demo 版不開放：訪客不會用掉任何人的額度
 COACH_TRIES = 3            # AI 回到一半斷線時整段重來，最多試幾次
 COACH_RETRY_WAIT = 1.0     # 重試前等幾秒
 
@@ -651,6 +657,9 @@ def run_coach(ordered) -> None:
 
 def render_coach(ordered) -> None:
     c2 = st.container()
+    if DEMO:
+        c2.caption("🧠 AI 教練：Demo 版未開放。下載專案、設定自己的 Gemini 金鑰後，在本機面板就能使用。")
+        return
     if not API_KEY:
         c2.caption("🧠 AI 教練：還沒設定 Gemini 金鑰（GEMINI_API_KEY）。到 aistudio.google.com/apikey 免費申請，"
                    "雙擊專案資料夾的「設定AI金鑰.bat」貼上，再重開面板即可。")
