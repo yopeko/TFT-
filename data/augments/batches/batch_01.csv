@@ -1,41 +1,42 @@
 ﻿id,name,desc,traits,trait_ids
-DA_18_FOURcing,四之力,獲得1名隨機4費英雄。該英雄每裝備1件道具，你的戰隊就會獲得100生命。,,
+DA_18_FOURcing,四之力,獲得1名隨機4費英雄。該英雄每裝備1件道具，你的戰隊就會獲得120生命。,,
 DA_18_WeightTheWorth,衡量價值,首次將英雄升到3星後，接下來每回合都會獲得1個該英雄的複製體，持續到這場遊戲結束。再次將同一名英雄升到3星後，獲得額外複製體。獲得1件初級英雄複製裝置。,,
-DA_19_AimHigh,志存高遠,前2次購買可解鎖的獨特5費英雄時，都會獲得1件該英雄的推薦道具。,,
-DA_19_ArcanistCirclet,奧術大師之環,獲得1枚奧術大師徽章、1滴女神之淚及1個斯溫。,奧術大師,DA_Arcanist19
-DA_19_ArcanistCrown,奧術大師之冠,獲得1枚奧術大師徽章、1副寶石手套及1個斯溫。,奧術大師,DA_Arcanist19
+DA_19_AimHigh,志存高遠,前2次購買可解鎖的獨特5費英雄時，都會獲得1件該英雄的推薦道具及7金錢。,,
+DA_19_ArcanistCirclet,奧術大師之環,獲得1枚奧術大師徽章、1滴女神之淚、1個斯溫及1個卡爾瑟斯。,奧術大師,DA_Arcanist19
+DA_19_ArcanistCrown,奧術大師之冠,獲得1枚奧術大師徽章、1副寶石手套、1個斯溫及1個希格斯。,奧術大師,DA_Arcanist19
 DA_19_ChoreographerCirclet,編舞者之環,獲得1枚編舞者徽章、1條巨人腰帶及1個蓋倫。,編舞者,DA_Choreographer19
 DA_19_ChoreographerCrown,編舞者之冠,獲得1枚編舞者徽章、1頂適性神盔及1個星朵拉。,編舞者,DA_Choreographer19
 DA_19_DemonVisionCirclet,搖滾樂之環,獲得1枚搖滾樂徽章、1把巨型魔棒及1個斯溫。,搖滾樂,DA_DemonVision19
 DA_19_DemonVisionCrown,搖滾樂之冠,獲得1枚搖滾樂徽章、1副正義手套及1個卡蜜兒。,搖滾樂,DA_DemonVision19
-DA_19_HeartsteelCirclet,心鋼之聲之環,獲得1枚心鋼之聲徽章、1副格鬥手套及1個卡桑帝。,心鋼之聲,DA_Heartsteel19
-DA_19_HeartsteelCrown,心鋼之聲之冠,獲得1枚心鋼之聲徽章、1個堅定之心及1個卡桑帝。,心鋼之聲,DA_Heartsteel19
-DA_19_HeartsteelPrismaticTour,心鋼之聲稜鏡巡演,獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、1個幸運道具寶箱及7金錢。 啟動(7)心鋼之聲時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！,心鋼之聲,DA_Heartsteel19
-DA_19_HeartsteelPrismaticTourPlus,心鋼之聲稜鏡巡演+,獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、3個組件及2金錢。 啟動(7)心鋼之聲時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！,心鋼之聲,DA_Heartsteel19
-DA_19_HitmakerCirclet,金曲製造機之環,獲得1枚金曲製造機徽章、1把暴風之劍及1個姍娜。,金曲製造機,DA_Hitmaker19
-DA_19_HitmakerCrown,金曲製造機之冠,獲得1枚金曲製造機徽章、1把無盡之刃及1個姍娜。,金曲製造機,DA_Hitmaker19
+DA_19_HeartsteelCirclet,心鋼之聲之環,獲得1枚心鋼之聲徽章、1副格鬥手套、1個卡桑帝及1個伊澤瑞爾。,心鋼之聲,DA_Heartsteel19
+DA_19_HeartsteelCrown,心鋼之聲之冠,獲得1枚心鋼之聲徽章、1個堅定之心、1個卡桑帝及1個慨影。,心鋼之聲,DA_Heartsteel19
+DA_19_HeartsteelPrismaticTour,心鋼之聲稜鏡巡演,獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、1個幸運道具寶箱及7金錢。 在隊伍中有7名心鋼之聲單位時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！,心鋼之聲,DA_Heartsteel19
+DA_19_HeartsteelPrismaticTourPlus,心鋼之聲稜鏡巡演+,獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、3個組件及2金錢。 在隊伍中有7名心鋼之聲單位時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！,心鋼之聲,DA_Heartsteel19
+DA_19_HitmakerCirclet,金曲製造機之環,獲得1枚金曲製造機徽章、1把暴風之劍、1個姍娜及1個路西恩。,金曲製造機,DA_Hitmaker19
+DA_19_HitmakerCrown,金曲製造機之冠,獲得1枚金曲製造機徽章、1把無盡之刃、1個姍娜及1個路西恩。,金曲製造機,DA_Hitmaker19
+DA_19_HundredPercentChanceOfSlay,驚豔全場 機率百分百,獲得1個凱莎及1個伊芙琳。我方最強大的凱莎普攻時，她和我方最強大的伊芙琳會獲得3%暴擊率。達100%時，伊芙琳會處決生命低於12%的敵軍。,,
 DA_19_IllBeatsCirclet,Illbeats之環,獲得1枚Illbeats徽章、1個女神之淚及1個達瑞文。,IllBeats,DA_Illbeats19
-DA_19_IllBeatsCrown,Illbeats之冠,獲得1枚Illbeats徽章、1把精進之矛及1個達瑞文。,IllBeats,DA_Illbeats19
+DA_19_IllBeatsCrown,Illbeats之冠,獲得1枚Illbeats徽章、1把暴風之劍及1個達瑞文。,IllBeats,DA_Illbeats19
 DA_19_IonicSparkCirclet,Ionic Spark之環,獲得1枚Ionic Spark徽章、1把巨型魔棒及1個布蕾爾。,Ionic Spark,DA_IonicSpark19
-DA_19_IonicSparkCrown,Ionic Spark之冠,獲得1枚Ionic Spark徽章、1件負極斗篷及1個伊莉絲。,Ionic Spark,DA_IonicSpark19
-DA_19_IonicSparkPrismaticTour,Ionic Spark稜鏡巡演,獲得離子星火稜鏡任務、3名離子星火英雄、1個幸運道具寶箱與7金錢。 啟動(7)離子星火時，持續10回合收集專輯簽名，然後部署(10)離子星火！,Ionic Spark,DA_IonicSpark19
-DA_19_IonicSparkPrismaticTourPlus,Ionic Spark稜鏡巡演+,獲得Ionic Spark稜鏡任務、3名Ionic Spark英雄、2個組件與10金錢。 啟用7 Ionic Spark時，持續10回合收集專輯簽名，然後部署10個Ionic Spark！,Ionic Spark,DA_IonicSpark19
-DA_19_JazzCirclet,爵士樂之環,獲得1枚爵士樂徽章、1把反曲弓及1個巴德。,爵士樂,DA_Jazz19
-DA_19_JazzCrown,爵士樂之冠,獲得1枚爵士樂徽章、1副振奮盔甲及1個加里歐。,爵士樂,DA_Jazz19
+DA_19_IonicSparkCrown,Ionic Spark之冠,獲得1枚Ionic Spark徽章、1件負極斗篷、1個伊莉絲及1個安妮。,Ionic Spark,DA_IonicSpark19
+DA_19_IonicSparkPrismaticTour,Ionic Spark稜鏡巡演,獲得Ionic Spark稜鏡任務、3名Ionic Spark英雄、1個幸運道具寶箱及7金錢。 在隊伍中有7名Ionic Spark單位時，持續10回合收集專輯簽名，然後部署10 Ionic Spark！,Ionic Spark,DA_IonicSpark19
+DA_19_IonicSparkPrismaticTourPlus,Ionic Spark稜鏡巡演+,獲得Ionic Spark稜鏡任務、3名Ionic Spark英雄、2個組件及10金錢。 在隊伍中有7名Ionic Spark單位時，持續10回合收集專輯簽名，然後部署10 Ionic Spark！,Ionic Spark,DA_IonicSpark19
+DA_19_JazzCirclet,爵士樂之環,獲得1枚爵士樂徽章、1把反曲弓、1個巴德及1個2星路西恩。,爵士樂,DA_Jazz19
+DA_19_JazzCrown,爵士樂之冠,獲得1枚爵士樂徽章、1副振奮盔甲、1個加里歐及1個路西恩。,爵士樂,DA_Jazz19
 DA_19_KDACirclet,K/DA之環,獲得1枚K/DA徽章、1把巨型魔棒及1個凱莎。,K/DA,DA_KDA19
-DA_19_KDACrown,K/DA之冠,獲得1枚K/DA徽章、1把巨型魔棒及1個妮可。,K/DA,DA_KDA19
+DA_19_KDACrown,K/DA之冠,獲得1枚K/DA徽章、1把巨型魔棒、1個妮可及1個古拉格斯。,K/DA,DA_KDA19
 DA_19_KDAPrismaticTour,K/DA 稜鏡巡演,獲得K/DA稜鏡任務、3名K/DA英雄、2個小小複製裝置、1個初級英雄複製裝置及10金錢。 K/DA英雄總星等達到21！,K/DA,DA_KDA19
-DA_19_KDAPrismaticTourPlus,K/DA稜鏡巡演+,獲得K/DA稜鏡任務、3名K/DA英雄、1個小小複製裝置、1個初級英雄複製裝置及6次免費重抽。 K/DA英雄總星等達到21！,K/DA,DA_KDA19
+DA_19_KDAPrismaticTourPlus,K/DA稜鏡巡演+,獲得K/DA稜鏡任務、3名K/DA英雄、1個初級英雄複製裝置及8次免費重抽。 K/DA英雄總星等達到21！,K/DA,DA_KDA19
 DA_19_MosherCirclet,殺戮者之環,獲得1枚殺戮者徽章、1件鎖子甲及1個布蕾爾。,殺戮者,DA_Mosher19
 DA_19_MosherCrown,殺戮者之冠,獲得1枚殺戮者徽章、1個泰坦的決意及1個卡蜜兒。,殺戮者,DA_Mosher19
-DA_19_OceanSongCirclet,海灘流行樂之環,獲得1枚海灘流行樂徽章、1副格鬥手套及1個星朵拉。,海灘流行樂,DA_OceanSong19
-DA_19_OceanSongCrown,海灘流行樂之冠,獲得1枚海灘流行樂徽章、1個藍Buff及1個星朵拉。,海灘流行樂,DA_OceanSong19
-DA_19_PentakillCirclet,殺五社之環,獲得1枚殺五社徽章、1件負極斗篷及1個維爾戈。,殺五社,DA_Pentakill19
+DA_19_OceanSongCirclet,海灘流行樂之環,獲得1枚海灘流行樂徽章、1副格鬥手套及1個雷尼克頓。,海灘流行樂,DA_OceanSong19
+DA_19_OceanSongCrown,海灘流行樂之冠,獲得1枚海灘流行樂徽章、1個女神之淚及1個星朵拉。,海灘流行樂,DA_OceanSong19
+DA_19_PentakillCirclet,殺五社之環,獲得1枚殺五社徽章、1件負極斗篷及1個卡爾瑟斯。,殺五社,DA_Pentakill19
 DA_19_PentakillCrown,殺五社之冠,獲得1枚殺五社徽章、1把反曲弓及1個吶兒。,殺五社,DA_Pentakill19
-DA_19_PentakillPrismaticTour,殺五社稜鏡巡演,獲得殺五社稜鏡任務、3名殺五社英雄、1個幸運道具寶箱及7金錢。 啟動7殺五社特性時，讓光之使者取得多次擊殺並達到等級10！,殺五社,DA_Pentakill19
-DA_19_PentakillPrismaticTourPlus,殺五社稜鏡巡演+,獲得殺五社稜鏡任務、3名殺五社英雄、2個組件及10金錢。 啟動7殺五社特性時，讓光之使者取得多次擊殺並達到等級10！,殺五社,DA_Pentakill19
-DA_19_PyramidScheme,金字塔計畫,和尚未加入金字塔計畫的對手對戰，就從他身上偷取3金錢，並給予對手此增幅裝置的弱化版本。 回合開始：計畫中每多一個玩家就可獲得1金錢，如所有玩家都在計劃中則可獲得10金錢。,,
-DA_19_PyramidScheme_Level2,金字塔計畫，等級2,戰鬥開始：如果你的對手尚未加入金字塔計畫，就會從對手身上偷取2金錢，並給予對手此增幅裝置的弱化版本。,,
+DA_19_PentakillPrismaticTour,殺五社稜鏡巡演,獲得殺五社稜鏡任務、3名殺五社英雄、1個幸運道具寶箱及7金錢。 在隊伍中有7名殺五社單位時，讓光之使者取得多次擊殺並達到等級10！,殺五社,DA_Pentakill19
+DA_19_PentakillPrismaticTourPlus,殺五社稜鏡巡演+,獲得殺五社稜鏡任務、3名殺五社英雄、2個組件及6金錢。 在隊伍中有7名殺五社單位時，讓光之使者取得多次擊殺並達到等級10！,殺五社,DA_Pentakill19
+DA_19_PyramidScheme,金字塔計畫,和尚未加入金字塔計畫的對手對戰，就從他身上偷取1金錢，並給予對手此增幅裝置的弱化版本。 回合開始：計畫中每多一個玩家就可獲得1金錢，如所有玩家都在計劃中則可獲得10金錢。,,
+DA_19_PyramidScheme_Level2,金字塔計畫，等級2,戰鬥開始：如果你的對手尚未加入金字塔計畫，就會從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。,,
 DA_19_PyramidScheme_Level3,金字塔計畫，等級3,戰鬥開始：如果對手尚未加入金字塔計畫，就從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。,,
 DA_19_PyramidScheme_Level4,金字塔計畫，等級4,戰鬥開始：如果對手尚未加入金字塔計畫，就從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。,,
 DA_19_PyramidScheme_Level5,金字塔計畫，等級5,戰鬥開始：如果對手尚未加入金字塔計畫，就從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。,,
@@ -44,8 +45,7 @@ DA_19_PyramidScheme_Level7,金字塔計畫，等級7,戰鬥開始：如果對手
 DA_19_PyramidScheme_Level8,金字塔計畫，等級8,戰鬥開始：如果對手尚未加入金字塔計畫，就從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。,,
 DA_19_RareCollection,稀有收藏,每部署一名不同的可解鎖英雄，我方隊伍獲得40生命及3%攻速。,,
 DA_19_RenegadeCirclet,叛徒之環,獲得1枚叛徒徽章、1副格鬥手套及1個2星姬亞娜。,叛徒,DA_Renegade19
-DA_19_RenegadeCrown,叛徒之冠,獲得1枚叛徒徽章、1副正義手套及1個姬亞娜。,叛徒,DA_Renegade19
-DA_19_SwiftstrikerCirclet,迅捷先鋒之環,獲得1枚迅捷先鋒徽章、1把反曲弓及1個巴德。,迅捷先鋒,DA_Swiftstriker19
-DA_19_SwiftstrikerCrown,迅捷先鋒之冠,獲得1枚迅捷先鋒徽章、1頂死亡之帽及1個巴德。,迅捷先鋒,DA_Swiftstriker19
-DA_19_TrueDamageCirclet,True Damage之環,獲得1枚True Damage徽章、1條巨人腰帶及1個艾克。,True Damage,DA_TrueDamage19
-DA_19_TrueDamageCrown,True Damage之冠,獲得1枚True Damage徽章、1把無盡之刃及1個姍娜。,True Damage,DA_TrueDamage19
+DA_19_RenegadeCrown,叛徒之冠,獲得1枚叛徒徽章、1副正義手套及2個姬亞娜。,叛徒,DA_Renegade19
+DA_19_SwiftstrikerCirclet,迅捷先鋒之環,獲得1枚迅捷先鋒徽章、1把反曲弓、1個巴德及1個2星尤娜拉。,迅捷先鋒,DA_Swiftstriker19
+DA_19_SwiftstrikerCrown,迅捷先鋒之冠,獲得1枚迅捷先鋒徽章、1頂死亡之帽、1個巴德及1個賈克斯。,迅捷先鋒,DA_Swiftstriker19
+DA_19_TrueDamageCirclet,True Damage之環,獲得1枚True Damage徽章、1條巨人腰帶、1個艾克及1個姬亞娜。,True Damage,DA_TrueDamage19

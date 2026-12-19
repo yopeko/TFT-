@@ -1,4 +1,5 @@
 ﻿id,name,desc,traits,trait_ids
+DA_Heavenscale19_TheImmortalJourney,無盡旅程,獲得1個剎雅、1把精進之矛及10金錢。,古風,DA_Heavenscale19
 DA_HedgeFund,避險基金,獲得22金錢。利息上限提升至10。,,
 DA_HeroicGrabBag,英雄禮包,獲得2件初級英雄複製裝置。獲得6金錢。,,
 DA_HeroicGrabBagPlus,英雄禮包+,獲得2件初級英雄複製裝置。獲得8金錢。,,
@@ -16,7 +17,7 @@ DA_IonicSpark19_OurHeartsAligned,我們心心相印,每當Ionic Spark英雄總�
 DA_IronAssets,鋼鐵素材,獲得1個組件鐵砧及3金錢。,,
 DA_ItemGrabBag,道具組合包,獲得1件隨機完整道具。,,
 DA_ItsMeBaby,是我，寶貝,右下角獲得1個冠軍賽棋格。聚光燈下的英雄獲得15%傷害增幅和1.15攻速，且每參與擊殺5次，掉落1金錢。 2026「英雄棋譚」Tactician's Crown,,
-DA_Jazz19_DigOnThis,全心享受,我方爵士樂英雄透過爵士樂特性獲得1.5額外生命和傷害增幅。獲得1個路西恩及1個加里歐。,爵士樂,DA_Jazz19
+DA_Jazz19_DigOnThis,全心享受,我方爵士樂英雄透過爵士樂特性獲得2.2額外生命和傷害增幅。獲得1個路西恩及1個加里歐。,爵士樂,DA_Jazz19
 DA_JeweledLotus_I,珠光蓮花,我方隊伍增加15%暴擊率並獲得精準。 精準：技能傷害可以暴擊。額外精準會賦予10%暴擊傷害。,,
 DA_JeweledLotus_II,珠光蓮花II,我方隊伍增加25%暴擊率、10%暴擊傷害，並獲得精準。 精準：技能傷害可以暴擊。額外精準會賦予10%暴擊傷害。,,
 DA_KDA19_RunningWild,猛禽走獸,戰鬥開始時，我方最強大且沒有3道具的2名K/DA英雄，會暫時獲得一個推薦道具及30生命。獲得1個妮可及1個莉莉亞。,K/DA,DA_KDA19
@@ -30,17 +31,17 @@ DA_LateGameScaling,大器晚成,玩家戰鬥回合開始時，獲得2經驗值�
 DA_LateGameSpecialist,專打後期,達到9級時，獲得27金錢。,,
 DA_LatentForge,潛在火爐,在8個玩家戰鬥回合後，獲得1個神器鐵砧。,,
 DA_LegionOfThrees,「三」之軍團,獲得1枚隨機徽章。我方3費英雄及所有裝備徽章的友軍獲得150生命及1.12攻速。 2021《最終審判》冠軍賽,,
-DA_LevelUp,升級！,購買經驗值時，額外獲得2經驗值。立即獲得10經驗值。,,
+DA_LevelUp,升級！,購買經驗值時，額外獲得2經驗值。立即獲得8經驗值。,,
 DA_Lillia19_HeroAugment,舞動炫步,獲得1個莉莉亞。我方最強大的的莉莉亞變成魔攻鬥士，在盤面上輕盈穿梭，並持續造成疊加的魔法傷害。,,
 DA_LivingForge,活火爐,立即獲得1個神器鐵砧，且每打10場玩家戰鬥可獲得1個神器鐵砧。,,
 DA_LoadedDice,灌鉛骰子,你的骰子和硬幣變得更幸運。 擲骰子，獲得等同於擲出點數的金錢。接著擲硬幣，若擲出正面，獲得1金錢。,,
 DA_LuckyGloves,好運手套,竊賊手套必定給予我方英雄理想的道具。獲得2副格鬥手套和4金錢。,,
 DA_LuckyGlovesPlus,好運手套+,竊賊手套必定給予我方英雄理想的道具。立即獲得2副格鬥手套，4場玩家戰鬥後再獲得一副。,,
 DA_LuxurySubscription,訂購奢侈品,獲得1個組合包，內含1名5費英雄，1名2星1費英雄及5金錢。 接下來2個階段開始時，再次獲得組合包。,,
-DA_MadScience,瘋狂科學,每個友軍會隨機變大或變小。 巨大單位獲得1.12最大生命與20%物攻和魔攻。迷你單位獲得0.89續戰力與1.2攻速,,
+DA_MadScience,瘋狂科學,每個友軍會隨機變大或變小。 大型友軍獲得1.12最大生命與16%物攻和魔攻。小型友友獲得0.89續戰力和1.16攻速,,
 DA_MagicRoll,魔法擲骰,擲3顆骰子。根據總數獲得獎勵。 {Augment.Variant.MagicRoll.Reward},,
 DA_MakeshiftArmorI,臨時戰甲,未裝備道具的英雄增加30雙防。,,
-DA_MakeshiftArmorII,臨時戰甲II,未裝備道具的英雄增加50雙防。,,
+DA_MakeshiftArmorII,臨時戰甲II,未裝備道具的英雄增加55雙防。,,
 DA_MaliciousMonetization,惡性經營,獲得6金錢。接下來2個回合，敵方英雄死亡時會掉落2金錢。,,
 DA_MarksmanApprentice,射手弟子,獲得1把反曲弓。3場玩家戰鬥後，獲得1把暴風之劍。,,
 DA_MaxBuild,頂裝,獲得10次免費商店重抽機會。升至等級9時，獲得3次免費商店重抽以及1件英雄複製裝置。 2020「浩瀚星河」冠軍賽,,
@@ -48,4 +49,3 @@ DA_Min_Max,最大最小化,獲得1台黃金裝備移除器、4個隨機組件及
 DA_MissedConnections,就差你一個,獲得所有1費英雄的複製體。,,
 DA_MoneyHungryPlus,貪財+,立即獲得13金錢，並在每階段開始時獲得7金錢。撿起金錢會讓我方聯盟棋手變大。,,
 DA_MoneyHungry_NotBroken,貪財,立即獲得7金錢，並在每階段開始時獲得7金錢。撿起金錢會讓我方聯盟棋手變大。,,
-DA_MoneyMonsoon,天外橫財,現在與每個回合獲得7金錢，持續到遊戲結束。,,

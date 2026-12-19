@@ -2,7 +2,7 @@
  {
   "id": "DA_18_FOURcing",
   "name": "四之力",
-  "desc": "獲得1名隨機4費英雄。該英雄每裝備1件道具，你的戰隊就會獲得100生命。",
+  "desc": "獲得1名隨機4費英雄。該英雄每裝備1件道具，你的戰隊就會獲得120生命。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -36,7 +36,7 @@
  {
   "id": "DA_19_AimHigh",
   "name": "志存高遠",
-  "desc": "前2次購買可解鎖的獨特5費英雄時，都會獲得1件該英雄的推薦道具。",
+  "desc": "前2次購買可解鎖的獨特5費英雄時，都會獲得1件該英雄的推薦道具及7金錢。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -53,7 +53,7 @@
  {
   "id": "DA_19_ArcanistCirclet",
   "name": "奧術大師之環",
-  "desc": "獲得1枚奧術大師徽章、1滴女神之淚及1個斯溫。",
+  "desc": "獲得1枚奧術大師徽章、1滴女神之淚、1個斯溫及1個卡爾瑟斯。",
   "trait_ids": [
    "DA_Arcanist19"
   ],
@@ -75,7 +75,7 @@
  {
   "id": "DA_19_ArcanistCrown",
   "name": "奧術大師之冠",
-  "desc": "獲得1枚奧術大師徽章、1副寶石手套及1個斯溫。",
+  "desc": "獲得1枚奧術大師徽章、1副寶石手套、1個斯溫及1個希格斯。",
   "trait_ids": [
    "DA_Arcanist19"
   ],
@@ -182,7 +182,7 @@
  {
   "id": "DA_19_HeartsteelCirclet",
   "name": "心鋼之聲之環",
-  "desc": "獲得1枚心鋼之聲徽章、1副格鬥手套及1個卡桑帝。",
+  "desc": "獲得1枚心鋼之聲徽章、1副格鬥手套、1個卡桑帝及1個伊澤瑞爾。",
   "trait_ids": [
    "DA_Heartsteel19"
   ],
@@ -204,7 +204,7 @@
  {
   "id": "DA_19_HeartsteelCrown",
   "name": "心鋼之聲之冠",
-  "desc": "獲得1枚心鋼之聲徽章、1個堅定之心及1個卡桑帝。",
+  "desc": "獲得1枚心鋼之聲徽章、1個堅定之心、1個卡桑帝及1個慨影。",
   "trait_ids": [
    "DA_Heartsteel19"
   ],
@@ -225,7 +225,7 @@
  {
   "id": "DA_19_HeartsteelPrismaticTour",
   "name": "心鋼之聲稜鏡巡演",
-  "desc": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、1個幸運道具寶箱及7金錢。 啟動(7)心鋼之聲時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！",
+  "desc": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、1個幸運道具寶箱及7金錢。 在隊伍中有7名心鋼之聲單位時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！",
   "trait_ids": [
    "DA_Heartsteel19"
   ],
@@ -246,7 +246,7 @@
  {
   "id": "DA_19_HeartsteelPrismaticTourPlus",
   "name": "心鋼之聲稜鏡巡演+",
-  "desc": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、3個組件及2金錢。 啟動(7)心鋼之聲時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！",
+  "desc": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、3個組件及2金錢。 在隊伍中有7名心鋼之聲單位時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！",
   "trait_ids": [
    "DA_Heartsteel19"
   ],
@@ -268,7 +268,7 @@
  {
   "id": "DA_19_HitmakerCirclet",
   "name": "金曲製造機之環",
-  "desc": "獲得1枚金曲製造機徽章、1把暴風之劍及1個姍娜。",
+  "desc": "獲得1枚金曲製造機徽章、1把暴風之劍、1個姍娜及1個路西恩。",
   "trait_ids": [
    "DA_Hitmaker19"
   ],
@@ -290,7 +290,7 @@
  {
   "id": "DA_19_HitmakerCrown",
   "name": "金曲製造機之冠",
-  "desc": "獲得1枚金曲製造機徽章、1把無盡之刃及1個姍娜。",
+  "desc": "獲得1枚金曲製造機徽章、1把無盡之刃、1個姍娜及1個路西恩。",
   "trait_ids": [
    "DA_Hitmaker19"
   ],
@@ -303,6 +303,23 @@
    "2-1"
   ],
   "en_name": "Hitmaker Crown",
+  "auto": {
+   "comp_style": "any",
+   "units": []
+  }
+ },
+ {
+  "id": "DA_19_HundredPercentChanceOfSlay",
+  "name": "驚豔全場 機率百分百",
+  "desc": "獲得1個凱莎及1個伊芙琳。我方最強大的凱莎普攻時，她和我方最強大的伊芙琳會獲得3%暴擊率。達100%時，伊芙琳會處決生命低於12%的敵軍。",
+  "trait_ids": [],
+  "traits": [],
+  "generic": false,
+  "rarity": "Gold",
+  "rounds": [
+   "3-2"
+  ],
+  "en_name": "100% Chance of Slay",
   "auto": {
    "comp_style": "any",
    "units": []
@@ -333,7 +350,7 @@
  {
   "id": "DA_19_IllBeatsCrown",
   "name": "Illbeats之冠",
-  "desc": "獲得1枚Illbeats徽章、1把精進之矛及1個達瑞文。",
+  "desc": "獲得1枚Illbeats徽章、1把暴風之劍及1個達瑞文。",
   "trait_ids": [
    "DA_Illbeats19"
   ],
@@ -376,7 +393,7 @@
  {
   "id": "DA_19_IonicSparkCrown",
   "name": "Ionic Spark之冠",
-  "desc": "獲得1枚Ionic Spark徽章、1件負極斗篷及1個伊莉絲。",
+  "desc": "獲得1枚Ionic Spark徽章、1件負極斗篷、1個伊莉絲及1個安妮。",
   "trait_ids": [
    "DA_IonicSpark19"
   ],
@@ -397,7 +414,7 @@
  {
   "id": "DA_19_IonicSparkPrismaticTour",
   "name": "Ionic Spark稜鏡巡演",
-  "desc": "獲得離子星火稜鏡任務、3名離子星火英雄、1個幸運道具寶箱與7金錢。 啟動(7)離子星火時，持續10回合收集專輯簽名，然後部署(10)離子星火！",
+  "desc": "獲得Ionic Spark稜鏡任務、3名Ionic Spark英雄、1個幸運道具寶箱及7金錢。 在隊伍中有7名Ionic Spark單位時，持續10回合收集專輯簽名，然後部署10 Ionic Spark！",
   "trait_ids": [
    "DA_IonicSpark19"
   ],
@@ -418,7 +435,7 @@
  {
   "id": "DA_19_IonicSparkPrismaticTourPlus",
   "name": "Ionic Spark稜鏡巡演+",
-  "desc": "獲得Ionic Spark稜鏡任務、3名Ionic Spark英雄、2個組件與10金錢。 啟用7 Ionic Spark時，持續10回合收集專輯簽名，然後部署10個Ionic Spark！",
+  "desc": "獲得Ionic Spark稜鏡任務、3名Ionic Spark英雄、2個組件及10金錢。 在隊伍中有7名Ionic Spark單位時，持續10回合收集專輯簽名，然後部署10 Ionic Spark！",
   "trait_ids": [
    "DA_IonicSpark19"
   ],
@@ -440,7 +457,7 @@
  {
   "id": "DA_19_JazzCirclet",
   "name": "爵士樂之環",
-  "desc": "獲得1枚爵士樂徽章、1把反曲弓及1個巴德。",
+  "desc": "獲得1枚爵士樂徽章、1把反曲弓、1個巴德及1個2星路西恩。",
   "trait_ids": [
    "DA_Jazz19"
   ],
@@ -462,7 +479,7 @@
  {
   "id": "DA_19_JazzCrown",
   "name": "爵士樂之冠",
-  "desc": "獲得1枚爵士樂徽章、1副振奮盔甲及1個加里歐。",
+  "desc": "獲得1枚爵士樂徽章、1副振奮盔甲、1個加里歐及1個路西恩。",
   "trait_ids": [
    "DA_Jazz19"
   ],
@@ -505,7 +522,7 @@
  {
   "id": "DA_19_KDACrown",
   "name": "K/DA之冠",
-  "desc": "獲得1枚K/DA徽章、1把巨型魔棒及1個妮可。",
+  "desc": "獲得1枚K/DA徽章、1把巨型魔棒、1個妮可及1個古拉格斯。",
   "trait_ids": [
    "DA_KDA19"
   ],
@@ -547,7 +564,7 @@
  {
   "id": "DA_19_KDAPrismaticTourPlus",
   "name": "K/DA稜鏡巡演+",
-  "desc": "獲得K/DA稜鏡任務、3名K/DA英雄、1個小小複製裝置、1個初級英雄複製裝置及6次免費重抽。 K/DA英雄總星等達到21！",
+  "desc": "獲得K/DA稜鏡任務、3名K/DA英雄、1個初級英雄複製裝置及8次免費重抽。 K/DA英雄總星等達到21！",
   "trait_ids": [
    "DA_KDA19"
   ],
@@ -611,7 +628,7 @@
  {
   "id": "DA_19_OceanSongCirclet",
   "name": "海灘流行樂之環",
-  "desc": "獲得1枚海灘流行樂徽章、1副格鬥手套及1個星朵拉。",
+  "desc": "獲得1枚海灘流行樂徽章、1副格鬥手套及1個雷尼克頓。",
   "trait_ids": [
    "DA_OceanSong19"
   ],
@@ -633,7 +650,7 @@
  {
   "id": "DA_19_OceanSongCrown",
   "name": "海灘流行樂之冠",
-  "desc": "獲得1枚海灘流行樂徽章、1個藍Buff及1個星朵拉。",
+  "desc": "獲得1枚海灘流行樂徽章、1個女神之淚及1個星朵拉。",
   "trait_ids": [
    "DA_OceanSong19"
   ],
@@ -654,7 +671,7 @@
  {
   "id": "DA_19_PentakillCirclet",
   "name": "殺五社之環",
-  "desc": "獲得1枚殺五社徽章、1件負極斗篷及1個維爾戈。",
+  "desc": "獲得1枚殺五社徽章、1件負極斗篷及1個卡爾瑟斯。",
   "trait_ids": [
    "DA_Pentakill19"
   ],
@@ -697,7 +714,7 @@
  {
   "id": "DA_19_PentakillPrismaticTour",
   "name": "殺五社稜鏡巡演",
-  "desc": "獲得殺五社稜鏡任務、3名殺五社英雄、1個幸運道具寶箱及7金錢。 啟動7殺五社特性時，讓光之使者取得多次擊殺並達到等級10！",
+  "desc": "獲得殺五社稜鏡任務、3名殺五社英雄、1個幸運道具寶箱及7金錢。 在隊伍中有7名殺五社單位時，讓光之使者取得多次擊殺並達到等級10！",
   "trait_ids": [
    "DA_Pentakill19"
   ],
@@ -718,7 +735,7 @@
  {
   "id": "DA_19_PentakillPrismaticTourPlus",
   "name": "殺五社稜鏡巡演+",
-  "desc": "獲得殺五社稜鏡任務、3名殺五社英雄、2個組件及10金錢。 啟動7殺五社特性時，讓光之使者取得多次擊殺並達到等級10！",
+  "desc": "獲得殺五社稜鏡任務、3名殺五社英雄、2個組件及6金錢。 在隊伍中有7名殺五社單位時，讓光之使者取得多次擊殺並達到等級10！",
   "trait_ids": [
    "DA_Pentakill19"
   ],
@@ -740,7 +757,7 @@
  {
   "id": "DA_19_PyramidScheme",
   "name": "金字塔計畫",
-  "desc": "和尚未加入金字塔計畫的對手對戰，就從他身上偷取3金錢，並給予對手此增幅裝置的弱化版本。 回合開始：計畫中每多一個玩家就可獲得1金錢，如所有玩家都在計劃中則可獲得10金錢。",
+  "desc": "和尚未加入金字塔計畫的對手對戰，就從他身上偷取1金錢，並給予對手此增幅裝置的弱化版本。 回合開始：計畫中每多一個玩家就可獲得1金錢，如所有玩家都在計劃中則可獲得10金錢。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -757,7 +774,7 @@
  {
   "id": "DA_19_PyramidScheme_Level2",
   "name": "金字塔計畫，等級2",
-  "desc": "戰鬥開始：如果你的對手尚未加入金字塔計畫，就會從對手身上偷取2金錢，並給予對手此增幅裝置的弱化版本。",
+  "desc": "戰鬥開始：如果你的對手尚未加入金字塔計畫，就會從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -902,7 +919,7 @@
  {
   "id": "DA_19_RenegadeCrown",
   "name": "叛徒之冠",
-  "desc": "獲得1枚叛徒徽章、1副正義手套及1個姬亞娜。",
+  "desc": "獲得1枚叛徒徽章、1副正義手套及2個姬亞娜。",
   "trait_ids": [
    "DA_Renegade19"
   ],
@@ -923,7 +940,7 @@
  {
   "id": "DA_19_SwiftstrikerCirclet",
   "name": "迅捷先鋒之環",
-  "desc": "獲得1枚迅捷先鋒徽章、1把反曲弓及1個巴德。",
+  "desc": "獲得1枚迅捷先鋒徽章、1把反曲弓、1個巴德及1個2星尤娜拉。",
   "trait_ids": [
    "DA_Swiftstriker19"
   ],
@@ -945,7 +962,7 @@
  {
   "id": "DA_19_SwiftstrikerCrown",
   "name": "迅捷先鋒之冠",
-  "desc": "獲得1枚迅捷先鋒徽章、1頂死亡之帽及1個巴德。",
+  "desc": "獲得1枚迅捷先鋒徽章、1頂死亡之帽、1個巴德及1個賈克斯。",
   "trait_ids": [
    "DA_Swiftstriker19"
   ],
@@ -966,7 +983,7 @@
  {
   "id": "DA_19_TrueDamageCirclet",
   "name": "True Damage之環",
-  "desc": "獲得1枚True Damage徽章、1條巨人腰帶及1個艾克。",
+  "desc": "獲得1枚True Damage徽章、1條巨人腰帶、1個艾克及1個姬亞娜。",
   "trait_ids": [
    "DA_TrueDamage19"
   ],
@@ -1009,7 +1026,7 @@
  {
   "id": "DA_19_TrueDamagePrismaticTour",
   "name": "True Damage稜鏡巡演",
-  "desc": "獲得True Damage稜鏡任務、3名True Damage英雄、3個組件和2金錢。 在5名True Damage成員位於隊伍中時，達成正確的勝負順序！",
+  "desc": "獲得True Damage稜鏡任務、3名True Damage英雄、3個組件及2金錢。 在隊伍中有5名True Damage單位時，達成正確的勝負順序！",
   "trait_ids": [
    "DA_TrueDamage19"
   ],
@@ -1030,7 +1047,7 @@
  {
   "id": "DA_19_VirtuososCirclet",
   "name": "古典樂之環",
-  "desc": "獲得1枚經典徽章、1滴女神之淚及1個2星睿娜妲。",
+  "desc": "獲得1枚古典樂徽章、1滴女神之淚及1個2星睿娜妲。",
   "trait_ids": [
    "DA_Virtuosos19"
   ],
@@ -1215,7 +1232,7 @@
  {
   "id": "DA_Ascension",
   "name": "飛昇",
-  "desc": "戰鬥開始12秒後，我方單位獲得35%傷害增幅。",
+  "desc": "戰鬥開始12秒後，我方隊伍增加35%傷害增幅。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -1256,7 +1273,7 @@
  {
   "id": "DA_Augment19_Heartsteel_SmallSquad",
   "name": "小分隊",
-  "desc": "部署3名以下心鋼之聲英雄時，其加成會提升125%。獲得1個賽特及1個伊澤瑞爾。",
+  "desc": "部署3名以下心鋼之聲英雄時，其加成會提升140%。獲得1個賽特及1個伊澤瑞爾。",
   "trait_ids": [
    "DA_Heartsteel19"
   ],
@@ -1300,7 +1317,7 @@
  {
   "id": "DA_Augment19_Manager_ManagementTrackPlus",
   "name": "管理進度+",
-  "desc": "獲得1枚經紀人徽章及1個雷歐娜。當英雄從經紀人獲得加成時，有50%機率獲得1金錢。 從經紀人特性取得25金錢後，獲得1個蒙多醫生和1件好戰者鎧甲。",
+  "desc": "獲得1枚經紀人徽章及1個雷歐娜。當英雄從經紀人獲得加成時，有50%機率獲得1金錢。 從經紀人特性取得20金錢後，獲得1個蒙多醫生和1件好戰者鎧甲。",
   "trait_ids": [
    "DA_Manager19"
   ],
@@ -1641,7 +1658,7 @@
  {
   "id": "DA_BonusGift",
   "name": "額外禮物",
-  "desc": "開啟戰利品晶球時，有0.35機率獲得1顆灰色戰利品晶球。獲得1顆灰色戰利品晶球。",
+  "desc": "開啟戰利品晶球時，有0.35機率獲得1顆灰色戰利品晶球。獲得1顆灰色戰利品晶球。 非野怪掉落戰利品晶球的機率較低。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -1658,7 +1675,7 @@
  {
   "id": "DA_BonusGiftPlus",
   "name": "額外禮物+",
-  "desc": "開啟戰利品晶球時，有0.35機率獲得1顆灰色戰利品晶球。獲得2顆灰色戰利品晶球。",
+  "desc": "開啟戰利品晶球時，有0.35機率獲得1顆灰色戰利品晶球。獲得2顆灰色戰利品晶球。 非野怪掉落戰利品晶球的機率較低。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -2357,7 +2374,7 @@
  {
   "id": "DA_CognitiveOverload",
   "name": "認知超載",
-  "desc": "獲得7金錢、1個2星1費英雄、1個2費英雄、2個3費英雄、1經驗值，以及1次商店重抽機會。",
+  "desc": "獲得11金錢、1個2星1費英雄、1個2費英雄、2個3費英雄、1經驗值，以及1次商店重抽機會。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -2782,7 +2799,7 @@
  {
   "id": "DA_Dummify",
   "name": "鈍化",
-  "desc": "失去我方盤面和備戰區中所有英雄。獲得1個訓練假人，生命為所有英雄生命總和的60%。假人在每個階段都會獲得1150生命。獲得1名隨機非坦克的2星2費英雄。",
+  "desc": "失去我方盤面和備戰區中所有英雄。獲得1個訓練假人，生命為所有英雄生命總和的75%。假人在每個階段都會獲得1150生命。獲得1名隨機非坦克的2星2費英雄。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -2924,7 +2941,7 @@
  {
   "id": "DA_Epoch",
   "name": "紀元",
-  "desc": "現在以及每個階段開始時，獲得4經驗值與2次免費重抽。",
+  "desc": "現在以及每個階段開始時，獲得4經驗值與3次免費重抽。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -2941,7 +2958,7 @@
  {
   "id": "DA_EpochPlus",
   "name": "紀元+",
-  "desc": "現在以及每個階段開始時獲得8經驗值與2次免費重抽機會。",
+  "desc": "現在以及每個階段開始時獲得8經驗值與3次免費重抽機會。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -3981,7 +3998,7 @@
  {
   "id": "DA_Jazz19_DigOnThis",
   "name": "全心享受",
-  "desc": "我方爵士樂英雄透過爵士樂特性獲得1.5額外生命和傷害增幅。獲得1個路西恩及1個加里歐。",
+  "desc": "我方爵士樂英雄透過爵士樂特性獲得2.2額外生命和傷害增幅。獲得1個路西恩及1個加里歐。",
   "trait_ids": [
    "DA_Jazz19"
   ],
@@ -4070,9 +4087,7 @@
   ],
   "generic": false,
   "rarity": "Gold",
-  "rounds": [
-   "2-1"
-  ],
+  "rounds": [],
   "en_name": "Star Power",
   "auto": {
    "comp_style": "any",
@@ -4236,7 +4251,7 @@
  {
   "id": "DA_LevelUp",
   "name": "升級！",
-  "desc": "購買經驗值時，額外獲得2經驗值。立即獲得10經驗值。",
+  "desc": "購買經驗值時，額外獲得2經驗值。立即獲得8經驗值。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -4358,7 +4373,7 @@
  {
   "id": "DA_MadScience",
   "name": "瘋狂科學",
-  "desc": "每個友軍會隨機變大或變小。 巨大單位獲得1.12最大生命與20%物攻和魔攻。迷你單位獲得0.89續戰力與1.2攻速",
+  "desc": "每個友軍會隨機變大或變小。 大型友軍獲得1.12最大生命與16%物攻和魔攻。小型友友獲得0.89續戰力和1.16攻速",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -4410,7 +4425,7 @@
  {
   "id": "DA_MakeshiftArmorII",
   "name": "臨時戰甲II",
-  "desc": "未裝備道具的英雄增加50雙防。",
+  "desc": "未裝備道具的英雄增加55雙防。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -4743,7 +4758,7 @@
  },
  {
   "id": "DA_PandorasBox",
-  "name": "潘朵拉的寶盒",
+  "name": "超級重整裝置",
   "desc": "我方盤面上的英雄永久變成高1費的隨機英雄(上限為5費)。隨後重鑄所有道具，獲得一個隨機金級增幅裝置，並獲得一個隨機完整道具。",
   "trait_ids": [],
   "traits": [],
@@ -4752,7 +4767,7 @@
   "rounds": [
    "3-2"
   ],
-  "en_name": "Pandora's Box",
+  "en_name": "Supercombobulator",
   "auto": {
    "comp_style": "any",
    "units": []
@@ -4849,7 +4864,7 @@
  {
   "id": "DA_PartialAscension",
   "name": "不完全飛昇",
-  "desc": "戰鬥開始12秒後，我方單位獲得20%傷害增幅。",
+  "desc": "戰鬥開始12秒後，我方隊伍增加20%傷害增幅。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -4901,7 +4916,7 @@
  {
   "id": "DA_Pentakill19_GatheringStorm",
   "name": "天寒地凍",
-  "desc": "每次殺五社特性處決敵軍，我方殺五社英雄永久增加8生命。獲得1個歐拉夫、1個吶兒及1個卡爾瑟斯。",
+  "desc": "每次殺五社特性處決敵軍，我方殺五社英雄永久增加6生命。獲得1個歐拉夫、1個吶兒及1個卡爾瑟斯。",
   "trait_ids": [
    "DA_Pentakill19"
   ],
@@ -5046,7 +5061,7 @@
  {
   "id": "DA_PromisedProtection",
   "name": "誓言守護",
-  "desc": "獲得1個保衛者之誓。保衛者之誓的裝備者從所有來源額外獲得20%魔力和175最大生命。",
+  "desc": "獲得1個保衛者之誓。保衛者之誓的裝備者從所有來源額外獲得15%魔力和175最大生命。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -5118,7 +5133,7 @@
  {
   "id": "DA_RanduinsOmenAugment",
   "name": "蘭頓之兆",
-  "desc": "獲得蘭頓之兆，這個道具會賦予裝備者以及1格內的友軍33雙防。",
+  "desc": "獲得蘭頓之兆，這個道具會賦予裝備者以及1格內的友軍40雙防。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -5801,7 +5816,7 @@
  {
   "id": "DA_SubmitToThePit",
   "name": "進入衝撞區",
-  "desc": "你和對手的前兩排是衝撞區。友軍位於衝撞區時，每秒獲得3%物攻與魔攻。",
+  "desc": "你和對手的前兩排是衝撞區。友軍位於衝撞區時，每秒獲得2.5%物攻與魔攻。",
   "trait_ids": [],
   "traits": [],
   "generic": false,
@@ -5837,7 +5852,7 @@
  {
   "id": "DA_Swiftstriker19_DeathByAThousandCuts",
   "name": "千刀萬剮",
-  "desc": "經過250與1000次迅捷先鋒普攻後，獲得1個完整道具鐵砧及12金錢。獲得1個希格斯及1個尤娜拉。",
+  "desc": "經過250與1000次迅捷先鋒普攻後，獲得1個完整道具鐵砧及7金錢。獲得1個希格斯及1個尤娜拉。",
   "trait_ids": [
    "DA_Swiftstriker19"
   ],
@@ -6017,7 +6032,7 @@
  {
   "id": "DA_TheGoldenDragon",
   "name": "黃金巨龍",
-  "desc": "獲得1件權貴之甲。持有權貴之甲的英雄會占用1個隊伍人口，但會增加600生命與15%續戰力。 權貴之甲會賦予金錢及戰鬥力。 2022「龍之國度」冠軍賽",
+  "desc": "獲得1件權貴之甲。持有權貴之甲的英雄會占用 +1個隊伍人口，但會增加600生命與15%續戰力。 權貴之甲會賦予金錢及戰鬥力。 2022「龍之國度」冠軍賽",
   "trait_ids": [],
   "traits": [],
   "generic": false,
